@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgBadge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#133A52"/>
+      <stop offset="60%" stop-color="#185168"/>
+      <stop offset="100%" stop-color="#0E2C3E"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D27A"/>
+      <stop offset="50%" stop-color="#C99A3B"/>
+      <stop offset="100%" stop-color="#F2D27A"/>
+    </linearGradient>
+    <linearGradient id="greenRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#229C70"/>
+      <stop offset="100%" stop-color="#0F5F43"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular Campus Emblem Crest -->
+  <circle cx="128" cy="128" r="118" fill="url(#bgBadge)" stroke="url(#goldRing)" stroke-width="8"/>
+  <circle cx="128" cy="128" r="106" fill="none" stroke="#E5C56B" stroke-width="1.8" opacity="0.65"/>
+
+  <!-- Subtle Horizon Sun Glow Behind Qunxian Hall -->
+  <circle cx="128" cy="120" r="66" fill="#F2D27A" opacity="0.14"/>
+
+  <!-- Stylized Jiageng Qunxian Hall Silhouette -->
+  <!-- Wings -->
+  <rect x="34" y="138" width="54" height="42" fill="#EFECE2"/>
+  <rect x="168" y="138" width="54" height="42" fill="#EFECE2"/>
+  <path d="M26 140 Q46 131 60 119 Q74 127 90 119 L90 140 Z" fill="url(#greenRoof)"/>
+  <path d="M230 140 Q210 131 196 119 Q182 127 166 119 L166 140 Z" fill="url(#greenRoof)"/>
+  <path d="M27 140 L89 140" stroke="#DF8230" stroke-width="3.2"/>
+  <path d="M167 140 L229 140" stroke="#DF8230" stroke-width="3.2"/>
+
+  <!-- Central 3F Pavilion -->
+  <rect x="88" y="106" width="80" height="76" fill="#F7F4EC" stroke="#B6AFA0" stroke-width="1.5"/>
+  <!-- Crimson Windows & 3 Arches -->
+  <g fill="#9E2429">
+    <rect x="98" y="114" width="16" height="12" rx="1"/>
+    <rect x="120" y="114" width="16" height="12" rx="1"/>
+    <rect x="142" y="114" width="16" height="12" rx="1"/>
+    <rect x="100" y="136" width="12" height="15" rx="1"/>
+    <rect x="122" y="136" width="12" height="15" rx="1"/>
+    <rect x="144" y="136" width="12" height="15" rx="1"/>
+  </g>
+  <g fill="#3E181A">
+    <path d="M100 182 L100 163 A6 6 0 0 1 112 163 L112 182 Z"/>
+    <path d="M122 182 L122 163 A6 6 0 0 1 134 163 L134 182 Z"/>
+    <path d="M144 182 L144 163 A6 6 0 0 1 156 163 L156 182 Z"/>
+  </g>
+
+  <!-- Double-Eave Central Roof -->
+  <path d="M72 108 Q88 102 96 93 L160 93 Q168 102 184 108 Z" fill="url(#greenRoof)"/>
+  <path d="M73 108 L183 108" stroke="#DF8230" stroke-width="3.4"/>
+  <rect x="94" y="84" width="68" height="10" fill="#A62428"/>
+  <path d="M75 86 Q96 76 104 58 Q128 66 152 58 Q160 76 181 86 Z" fill="url(#greenRoof)"/>
+  <path d="M76 86 L180 86" stroke="#DF8230" stroke-width="3.4"/>
+  <path d="M98 52 Q106 60 118 59 Q128 55 138 59 Q150 60 158 52" fill="none" stroke="#F4F8FC" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Wing Arches -->
+  <g fill="#421C1D">
+    <rect x="42" y="160" width="9" height="20" rx="4.5"/>
+    <rect x="56" y="160" width="9" height="20" rx="4.5"/>
+    <rect x="70" y="160" width="9" height="20" rx="4.5"/>
+    <rect x="177" y="160" width="9" height="20" rx="4.5"/>
+    <rect x="191" y="160" width="9" height="20" rx="4.5"/>
+    <rect x="205" y="160" width="9" height="20" rx="4.5"/>
+  </g>
+
+  <!-- Foreground Crimson Banner Ribbon -->
+  <rect x="52" y="184" width="152" height="26" rx="13" fill="#9E2226" stroke="#EBC96C" stroke-width="2.2"/>
+  <text x="128" y="202" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="3" fill="#F8E4A6">XMU · 1921</text>
+</svg>

@@ -1,0 +1,29 @@
+# Blender backup & autosave files
+*.blend1
+*.blend2
+*.blend@
+*.tmp
+
+# Large working binary sources (recommend releasing .cok via GitHub Releases; use Git LFS if tracking .blend/.psd/.arm)
+*.psd
+*.arm
+*.pur
+*.cok
+*.cok.cid
+03_Texture_Sources/**/*.png
+03_Texture_Sources/**/*.tga
+03_Texture_Sources/**/*.tif
+01_Reference_Design/**/M*Photos/**
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep folder skeletons & lightweight config/scripts
+!04_ProjectFiles/**/settings.json
+!05_UI_Localization/**/*.svg
+!05_UI_Localization/**/*.json
+!06_Scripts/**/*

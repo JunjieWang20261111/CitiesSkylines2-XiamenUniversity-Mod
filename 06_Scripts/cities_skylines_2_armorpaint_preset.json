@@ -1,0 +1,9 @@
+{
+	"textures": [
+		{ "name": "BaseColor", "channels": ["base_r", "base_g", "base_b", "1.0"], "color_space": "linear" },
+		{ "name": "Normal", "channels": ["nor_r", "nor_g", "nor_b", "1.0"], "color_space": "linear" },
+		{ "name": "MaskMap", "channels": ["metal", "0.0", "0.0", "smooth"], "color_space": "linear" },
+		{ "name": "ControlMask", "channels": ["0.0", "0.0", "0.0", "0.0"], "color_space": "linear" },
+		{ "name": "Emissive", "channels": ["emis", "emis", "emis", "1.0"], "color_space": "linear" }
+	]
+}

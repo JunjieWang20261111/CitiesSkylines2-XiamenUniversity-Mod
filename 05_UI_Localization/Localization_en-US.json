@@ -1,0 +1,13 @@
+{
+  "locale": "en-US",
+  "description": "English (US) localization strings for Xiamen University (M1) CS2 Asset Editor & Paradox Mods",
+  "entries": {
+    "Assets.NAME[XMUQunxianHall]": "Xiamen University - Qunxian Hall",
+    "Assets.DESCRIPTION[XMUQunxianHall]": "Founded in 1921 by Tan Kah Kee, Qunxian Hall is the historic centerpiece of Xiamen University, renowned for its iconic Jiageng architectural style blending Southern Fujian curved glazed-tile swallowtail roofs with Western white granite colonnades. Expand the campus with modular university upgrades.",
+    "Assets.NAME[XMUTanKahKeeStatue]": "Tan Kah Kee Bronze Statue & Flowerbed",
+    "Assets.DESCRIPTION[XMUTanKahKeeStatue]": "Monumental bronze statue of Xiamen University founder Tan Kah Kee (1874-1961), standing atop a red-brown granite pedestal inscribed with 'Banner of Overseas Chinese, Glory of the Nation' and encircled by a manicured crimson campus flowerbed.",
+    "Mod.DISPLAY_NAME": "Xiamen University Campus Pack (M1: Qunxian Hall)",
+    "Mod.SHORT_DESCRIPTION": "100% original Jiageng-style Xiamen University landmark campus featuring Qunxian Hall and the Tan Kah Kee Bronze Statue.",
+    "Mod.LONG_DESCRIPTION": "Bring the historic Jiageng architectural heritage of Xiamen University (founded 1921) into Cities: Skylines II.\n\nIncluded in Milestone 1 (M1):\n- Xiamen University - Qunxian Hall (12x12 University Building, 1,000 student capacity, vanilla-balanced cost & upkeep, 3D parallax interior windows, custom LOD1/LOD2, night lighting & snow mask)\n- Tan Kah Kee Bronze Statue & Circular Flowerbed (standalone custom campus prop)\n\nPlanned Modular Upgrades (M2-M6): Old South Gate (attached extension), Yanwu Field, Jiannan Auditorium, Songen Building, and Xiamen Shimao Strait Towers."
+  }
+}
