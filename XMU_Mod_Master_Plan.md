@@ -1,74 +1,114 @@
-# 《城市：天际线 2》厦门大学教育建筑模组开发总规划（v3.0 终稿锁定版）
+# 《城市：天际线 2》厦门大学（思明校区）全校复刻模组开发总规划（v4.0 重构定稿版）
 
-> **纯英文正式工作区**：`E:\work\Cities Skylines 2\Mod Development\School\XMU`（已初始化 Git 仓库 `main` 分支，彻底规避 CS2 导入器中文路径报错）  
-> **目标游戏**：Cities: Skylines II（`v1.7.0f1`，官方 Asset Editor + Asset Importer 纯资产 `.cok` 路线）  
-> **创作原则**：100% 从零原创｜方案 C 模块化校园套装｜贴近原版平衡性｜面向本地自用 + Paradox Mods + GitHub 发布
-
----
-
-## 1. 全套工具链核验清单（全部已安装就绪 ✅）
-
-| 类别 | 工具 | 实测路径与版本 | 状态 |
-| :--- | :--- | :--- | :---: |
-| **游戏与编辑** | Cities: Skylines II | `F:\SteamLibrary\steamapps\common\Cities Skylines II` (`v1.7.0f1`) | ✅ |
-| **Mod 隔离管理** | Skyve for CS2 | `v1.4` | ✅ |
-| **3D 建模** | Blender | `E:\Blender\blender.exe` (`v5.3.1`) | ✅ |
-| **3D PBR 材质** | ArmorPaint | `E:\ArmorPaint\ArmorPaint.exe` | ✅ |
-| **2D 贴图精修** | Adobe Photoshop 2026 | `D:\PS2026\...` (`v27.2`) | ✅ |
-| **矢量图标** | Inkscape | `E:\Inkscape\bin\inkscape.exe` (`v1.4.4`) | ✅ |
-| **参考图看板** | PureRef | `E:\PureRef\PureRef.exe` | ✅ |
-| **版本控制** | Git for Windows | `E:\Git for Windows\cmd\git.exe` (`v2.56.1`) | ✅ |
-| **自动化脚本** | Python + Pillow + NumPy | `Python 3.14.8` (`PIL 12.3.0`, `NumPy 2.5.4`) | ✅ |
-
-**当前无需再安装任何额外软件！**
+> **纯英文权威工作区**：`E:\work\Cities Skylines 2\Mod Development\School\XMU`（Git `main` 分支，M1 已打标签 `v0.1.0-m1`）  
+> **目标游戏**：Cities: Skylines II（`v1.7.0f1`，官方 Asset Editor + Asset Importer 纯资产 `.cok` 路线，零 C# 代码依赖）  
+> **创作定位**：100% 从零原创｜**全校思明校区方案 2 紧凑复刻**｜骨架主建筑 + 3 级资产库 + 5 固定位扩展 + 1 自由摆地标｜**写实超大型大学数值体系**｜面向本地自用 + Paradox Mods + GitHub（MIT License）发布  
+> **权威工程蓝图（Single Source of Truth）**：  
+> - 地理测绘基准：`01_Reference_Design/Campus_Master_Map/厦门大学思明校区.svg`（Astra V1.2，WGS84 OSM `aeqd` 1u = 1m）  
+> - CS2 锁定蓝图：`01_Reference_Design/Campus_Master_Map/CS2_Campus_Blueprint_v4.json` & `CS2_Campus_Blueprint_v4.svg`（由 `06_Scripts/generate_campus_blueprint.py` 自动生成，**`0` 冲突、`100%` 落于地块内**）
 
 ---
 
-## 2. 已锁定的 6 里程碑模块化校园路线图
+## 1. 为什么从 v3.0 重构为 v4.0（架构演进摘要）
 
-| 里程碑 | 资产内部名（严禁含下划线 `_`） | 建筑与范围 | CS2 挂载类型 | 建议地块（1格=8m） | 数值定位（对标原版平衡） | 状态 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :---: |
-| **M1（MVP）** | `XMUQunxianHall` + 独立 Prop `XMUTanKahKeeStatue` | **群贤楼主楼（现貌翠绿三川脊）+ 混合精修花岗岩广场/原生四季草坪 + 独立陈嘉庚铜像 Prop（路线A）**（正南预留 M2 校门槽位） | 主建筑 `BuildingPrefab` + 自定义 Prop | `12×12`（96m×96m） | 初始容量 **1,000**｜造价 **₡800,000**｜月维护 **₡55,000** | ✅ 已完成并实机验收通过（`.cok` 已归档至 `07_Build_Releases/M1_v0.1.0/`） |
-| **M2（升级1）** | `XMUOldSouthGate` | **老“大南校门”**（白色花岗岩门柱 + 校名石碑） | 附着扩展 `BuildingExtensionPrefab` | 嵌入 M1 正门槽位 | 造价 **₡50,000**｜月维护 **₡2,000**｜校园吸引力 + 地标幸福度 | ⬜ 待启动 |
-| **M3（升级2）** | `XMUYanwuField` | **演武场**（蓝色标准跑道 + 足球场 + 特色看台） | 独立子建筑 `Sub-Building` | `24×16`（192m×128m） | 容量 **+200**｜造价 **₡250,000**｜月维护 **₡8,000**｜大幅休闲健康与吸引力 | ⬜ 待启动 |
-| **M4（升级3）** | `XMUJiannanAuditorium` | **建南大会堂**（爱奥尼柱廊 + 宏伟重檐歇山顶） | 独立子建筑 `Sub-Building` | `10×12`（80m×96m） | 容量 **+300**｜造价 **₡300,000**｜月维护 **₡15,000**｜显著提升学生毕业率 | ⬜ 待启动 |
-| **M5（升级4）** | `XMUSongenBuilding` | **颂恩楼**（21 层嘉庚主楼） | 独立子建筑 `Sub-Building` | `12×12`（96m×96m） | 容量 **+1,000**｜造价 **₡450,000**｜月维护 **₡30,000**｜核心扩容教学与科研 | ⬜ 待启动 |
-| **M6（升级5）** | `XMUShimaoTwinTowers` | **厦门世茂海峡大厦（世茂双子塔）**（300m 双风帆地标） | 独立子建筑 `Sub-Building` | `18×16`（144m×128m） | 造价 **₡1,200,000**｜月维护 **₡35,000**｜强力旅游吸引力与滨海地价加成 | ⬜ 待启动 |
-
-> **总容量汇总**：M1~M5 全部教育建筑落成后总容量 **2,500 人**、教育维护费总计 **₡110,000/月**，与 CS2 原版 `University`（2,000 人 / ₡100K）及特种大学（3,000 人 / ₡120K）完美衔接；M6 作为可选滨海压轴地标升级，可在演武场外重现“演武场望双子塔”经典天际线。
+- **目标跃迁**：由早期的“6 栋标志建筑独立组合”升级为 **“初版即完整思明校区基础包 + 6 大核心地标升级包”** 的全校复刻工程。
+- **M1 资产 100% 零返工复用**：已完成并实机验收的 **`XMUQunxianHall`（群贤楼 1:1 精模 + `_Win` + 2K PBR + LOD1/2）** 与 **`XMUTanKahKeeStatue`（陈嘉庚铜像 + AO 烘焙 + LOD1/2）** 将直接作为核心 Hero 资产装配进全校基础包 `XMUCampusBase` 的群贤楼群正中位置；原 `v0.1.0-m1` 的 `12×12` 独立紧凑版保留作为独立“群贤楼迷你版”归档。
+- **核心架构锁定（规避单网格 65,535 顶点上限与贴图稀释）**：
+  1. **主建筑 `XMUCampusBase`（`BuildingPrefab`）**：锁定整座大学地块尺寸 **`104 × 92` 格（`832m × 736m` = `0.612 km²`）**，逆时针旋转 `10°` 使**南侧大学路/环岛南路**成为 CS2 主接驳道路（`Front / +Z = +368m`），面朝演武大桥与白城沙滩；承载校内道路网（`SubNets`）、铺装/草坪（`SubAreas`）、树木景观及 **167 栋基础校园建筑（通过 `ObjectSubObjects` 组合实例化挂载）**；
+  2. **升级 1–5（`BuildingExtensionPrefab` 固定位自动长出）**：全部落在 `104 × 92` 主地块预留槽位内，玩家点击升级按钮即在对应真实方位精准长出，**无需手动摆放**；
+  3. **升级 6 世茂双子塔（`Sub-Building` 大半径自由放置升级）**：玩家点击升级后可自由拖拽到校外西南海滨任意位置放下，重现“演武场望双子塔”经典天际线。
 
 ---
 
-## 3. 单资产标准 7 步工业化闭环
+## 2. 方案 2 紧凑蓝图锁死规格（数据驱动基线）
 
-每个里程碑严格复用同一流水线：
-1. **测绘建板（协作约定）**：由我列出所需视角清单，**由你自行搜集高清参考图**并放入对应照片目录，再由我核验覆盖度并整理精准长宽高与开间表；随后在 **PureRef** 排成参考看板。
-2. **白模进游戏验比例**：用 `06_Scripts` 生成 1:1 比例白模 FBX + 占位贴图，直接导入 CS2 Asset Editor 放路边实测尺寸、朝向与高度。
-3. **Blender 精模 + 子网格 + LOD**：
-   - 公制 `1 单位 = 1 米`，原点在底面正中心，建筑正面朝向 **`-Y`**，导出前 `Ctrl+A` Apply All Transforms，法线全蓝，单网格顶点 `< 65,536`；
-   - 拆分无材质子网格：`_Win`（视差窗户）、`_Gls`（透明玻璃，双面厚度）；
-   - 制作 `LOD1`（<50% 面数）与 `LOD2`（远景极简剪影，UV 严格落在 `0–1` 且不重叠）。
-4. **UV 与原创 PBR 贴图**：
-   - Blender UV 展开 → **ArmorPaint** 3D 涂装花岗岩/嘉庚红瓦/风化 → **Photoshop 2026** 制作牌匾与 `_Emissive` 夜景；
-   - 运行 `06_Scripts/pack_cs2_textures.py` 打包并校验官方 5 张 PNG（`_BaseColor` / OpenGL `_Normal` / `_MaskMap`[R金属·G清漆·B黑·A光滑度] / `_ControlMask`[RGB染色·A除雪] / `_Emissive`）。
-5. **Asset Editor 组装**：Skyve 纯净 Playset 启动 → Asset Importer 指向 `E:\work\Cities Skylines 2\Mod Development\School\XMU\04_ProjectFiles` → 挂载原版大学/升级组件 → 布置原版树木/广场/路径 → 配置 Inkscape SVG 图标与 `en-US` + `zh-HANS` 本地化。
-6. **沙盒实机验收**：验证建造、招生、教职工、升级附着、昼夜灯光、四季积雪、LOD 过渡与 `Player.log` 无报错。
-7. **`.cok` 打包与双平台发布**：打包 `.cok` 归档至 `07_Build_Releases/` → 发布 **Paradox Mods** + 推送 **GitHub** Release。
+| 核心参数 | 锁死数值 | 设计依据与校验结果 |
+| :--- | :--- | :--- |
+| **CS2 主地块尺寸** | **`104 × 92` 格（`832m × 736m`）** | 原 1:1 全校需 `140×118` 格（`1.025 km²`）；方案 2 保留所有 Tier 1/2 建筑、体育场与芙蓉湖 **100% 1:1 真实物理尺寸**，仅收紧外围北区/东区冗余空地与山坡宿舍间距，占地减少 40%，普通海滨地图轻松平整落地 |
+| **坐标系范围** | `X ∈ [-416, +416] m`，`Z ∈ [-368, +368] m` | 实占范围 `X ∈ [-408.0, +408.0]`、`Z ∈ [-359.8, +357.2]`，四周留足 `≥8m` 边界安全带 |
+| **主接驳道路侧** | **南侧（`Front / +Z = +368m`）** | 对齐大学路 / 环岛南路（白城校门—上弦场—演武场一线），海滨视野与校外双子塔摆放最自然 |
+| **校园地物总数** | **`182` 处实体 + `3` 座校门 + `1` 座铜像 + 校外双子塔** | 初版基础包 **`167` 栋**（10 栋 Tier 1 + 22 栋 Tier 2 + 135 栋 Tier 3）+ 升级 2–5 共 **`15` 处** + 升级 1 **`3` 座校门** |
+| **自动碰撞检测** | **`0` 处重叠冲突（SAT 实测通过）** | `generate_campus_blueprint.py` 已在 JSON 中固化每栋楼的精确 `(cs2_x, cs2_z, rot_y_deg, length_m, width_m)` |
 
 ---
 
-## 4. 关键技术规范速查（CS2 官方 Asset Pipeline 实测校准版）
+## 3. 初版基础包 + 6 大升级包全景路线图与写实数值体系
 
-- **网格基准**：1 Blender 单位 = 1 米；1 CS2 地块格 = 8m × 8m；人物身高基准 = 1.8m。
-- **资产命名铁律（实测排雷）**：**基础资产名绝对不能包含下划线 `_`**（必须用纯英文驼峰如 `XMUQunxianHall`）！下划线在 CS2 AssetPipeline 中是保留后缀分隔符，若写成 `XMU_QunxianHall_BaseColor.png`，游戏会把 `_QunxianHall` 误判为着色器属性后缀而**丢弃全部 5 张贴图**！
-- **FBX 缩放与朝向铁律（实测排雷）**：CS2 官方 `FBXImporter` 默认内置 `"scale": 0.01`（按厘米单位解析 FBX 顶点）。在 Blender 导出 FBX 时必须使用：**`Apply Scalings = All Local`（脚本参数 `apply_scale_options='FBX_SCALE_NONE'`）+ 勾选 `Apply Transform`（`bake_space_transform=True`）+ `Scale = 1.0` + `-Z Forward / Y Up`**，使顶点以厘米写入（1m → 100），进游戏乘以 0.01 后精准还原 1:1 米数！**切勿使用 `FBX_SCALE_ALL`**（否则模型会缩成 1/100 蚂蚁大小）。
-- **材质槽硬性规则**：
-  - 主网格：必须且仅挂载 **1 个材质**，材质名与主网格名完全一致（如 `XMUQunxianHall`）。
-  - 子网格（`_Win` / `_Wim` / `_Gls` / `_Gra`）：**禁止挂载任何材质**。
-- **贴图硬性规则**：PNG 格式（512–4096px），文件名大小写严格匹配：
-  - `<AssetName>_BaseColor.png`（RGB 反照率，A 不透明度）
-  - `<AssetName>_Normal.png`（**OpenGL** 法线，+Y 向上）
-  - `<AssetName>_MaskMap.png`（R=Metallic，G=Coat，B=纯黑，A=**Glossiness = 1 - Roughness**）
-  - `<AssetName>_ControlMask.png`（R/G/B=染色变体，A=**除雪遮罩：白不积雪/黑正常积雪**）
-  - `<AssetName>_Emissive.png`（RGB 夜间自发光）
-- **开源协议**：全仓库采用宽松的 **MIT License**（见根目录 `LICENSE`）。
+> **数值定位（写实超大型大学）**：对标现实厦门大学思明校区约 2 万名在校生体量。初版基础包即具备完整综合性大学核心办学能力（**10,000 名学生**），随着 6 大升级包逐步落成，全校总容量扩展至 **20,000 名学生**，并获得强大的毕业率、市民健康、文化地标与海滨旅游加成。
+
+### 3.1 总体包结构与游戏平衡数值表
+
+| 包编号 | 资产内部名（严禁含 `_`） | 挂载类型 | 核心内容与范围 | 学生容量 | 建造成本 | 月维护费 | 核心增益 / 定位 | 状态 |
+| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: |
+| **Base（初版）** | `XMUCampusBase` | `BuildingPrefab` (`104×92` 格) | 整座大学骨架（路网/草坪/绿化）+ **群贤楼群 5 栋**（含已完 M1 群贤楼 & 陈嘉庚铜像）+ 其余 **162 栋**基础教学/学院/食堂/宿舍建筑（3 级资产库） | **10,000** | **₡3,500,000** | **₡220,000** | 完整思明校区基础格局、教职工 `~850` 人 | 🔄 M1 群贤楼/铜像已完成；基础包待建 |
+| **U1（升级1）** | `XMUGatesUpgrade` | `BuildingExtensionPrefab`（固定位） | **大南校门** `(-51.7, -203.0)` + **厦大西村校门** `(-390.0, +28.4)` + **厦大白城校门** `(+328.9, +340.0)` | `+0` | **₡180,000** | **₡6,000** | 校园吸引力、历史地标幸福度、三向门户入口美化 | ⬜ 待启动 |
+| **U2（升级2）** | `XMUSongenCluster` | `BuildingExtensionPrefab`（固定位） | **嘉庚楼群 5 栋**（保欣丽英/成枫/21层**颂恩楼**/祖营/钟铭选）+ **芙蓉湖**（`173m×149m` `_Wtr` 静态水面 + 驳岸栈道） | **+4,500** | **₡1,600,000** | **₡85,000** | 核心教学科研大幅扩容 + 芙蓉湖景观休闲与地价提升 | ⬜ 待启动 |
+| **U3（升级3）** | `XMUSportsComplex` | `BuildingExtensionPrefab`（固定位） | **明培体育馆** + **王清明游泳馆** + **演武场**（标志性蓝色跑道）+ **上弦场**（双田径场 + 球场群） | **+1,000** | **₡950,000** | **₡38,000** | 大幅提升全市市民体育健康、休闲娱乐与校园活力 | ⬜ 待启动 |
+| **U4（升级4）** | `XMULibrary` | `BuildingExtensionPrefab`（固定位） | **厦门大学图书馆**（`132m×97m` 校园北中轴核心大单体） | **+2,500** | **₡1,100,000** | **₡42,000** | 显著提升全校**学生毕业率**与科研效率加成 | ⬜ 待启动 |
+| **U5（升级5）** | `XMUJiannanComplex` | `BuildingExtensionPrefab`（固定位） | **建南大会堂** + **成义楼** + **南安楼** + **南光楼**（4 栋环抱上弦场的嘉庚礼仪建筑群） | **+2,000** | **₡1,250,000** | **₡49,000** | 高阶学术礼堂、极高文化吸引力与额外毕业率加成 | ⬜ 待启动 |
+| **U6（升级6）** | `XMUShimaoTwinTowers` | `Sub-Building`（大半径自由放置） | **厦门世茂海峡大厦（世茂双子塔）**（300m 滨海双风帆地标），玩家点击升级后**自由指定放置位置** | `+0` | **₡2,800,000** | **₡65,000** | 顶级滨海旅游吸引力、商业地价与天际线压轴地标 | ⬜ 待启动 |
+| **合计（满级）** | — | 1 主建筑 + 5 固定扩展 + 1 自由子建筑 | 完整思明校区 182 处地物 + 3 校门 + 铜像 + 世茂双子塔 | **20,000** | **₡11,380,000** | **₡505,000** | 超级旗舰高校城（教育维护 `₡440K` + 双子塔 `₡65K`） | — |
+
+### 3.2 初版基础包 `167` 栋建筑的 3 级精细度生产策略（核心防烂尾设计）
+
+所有建筑均做为独立静态资产（`StaticObject` / 合并片区 Mesh，单 Mesh 严格 `< 65,535` 顶点），在 `XMUCampusBase` 中由 `ObjectSubObjects` 按 `CS2_Campus_Blueprint_v4.json` 精确坐标装配，**彻底避免显存爆炸并自动享受 GPU Instancing 合批**：
+
+| 精细度等级 | 涵盖数量 | 生产方式与资产范围 |
+| :--- | :---: | :--- |
+| **Tier 1：英雄级 1:1 精雕（Hero）** | **10 栋 + 1 铜像**（基础包）<br>*(+ 升级 1–6 全部 19 处)* | 实景照片逐一测绘、专属 2K PBR 5 贴图 + `_Win` 视差窗 + 定制 LOD1/LOD2：<br>• **群贤楼群 5 栋**：`群贤楼`（✅ M1 已完成直接复用）、`囊萤楼`、`同安楼`、`集美楼`、`映雪楼` + `陈嘉庚铜像`（✅ 已完成复用）<br>• **公共与学院地标 5 栋**：`科学艺术中心`、`经济学院`、`化学楼`、`化学报告厅`、`人类博物馆` |
+| **Tier 2：半定制特色楼（Semi-Custom）** | **22 栋**（基础包） | 按 OSM 真实平面轮廓程序化生成准确层数、屋顶形式与立面节奏，共享高精 **嘉庚公共建筑材质图集（Trim Sheet 4K/2K）**：<br>• `南强楼群 3 排`（庄汉水楼/南强二、中排、南排）、`国光楼群 3 栋`（1–3 号楼）、`科学楼`、`建文楼`、`克立楼`、`逸夫楼`、`亦玄楼`、`卢嘉锡楼`、`基金楼`、`自钦楼`、`同安二 / 群贤二 / 集美二`、`勤业餐厅`、`芙蓉餐厅`、`东苑餐厅`、`南光餐厅`、`芙蓉三` |
+| **Tier 3：嘉庚模块化母版库（Instanced Kit）** | **8 大母版 → 实例化覆盖 135 栋** | 精心制作 **8 套高质量、自带嘉庚红瓦歇山顶/白花岗岩/现代宿舍立面变体与 LOD1/2 的标准化静态母版**，按蓝图 JSON 自动旋转缩放实例化布置到凌峰、大南、敬贤、凌云、勤业、芙蓉、南光、石井、白城 9 大片区：<br>• `Kit_AcademicComplex_L` (1处) · `Kit_AcademicHall_M` (4处) · `Kit_JiagengDormBar_L` (3处)<br>• `Kit_JiagengDormBar_M` (17处) · `Kit_CampusBlock_M` (10处) · `Kit_JiagengDormBar_S` (32处)<br>• `Kit_CampusPavilion_S` (7处) · `Kit_CampusVilla_XS` (61处，可配 2–3 种立面皮肤防单调) |
+
+---
+
+## 4. 全周期分阶段实施路线图（适合多智能体并行）
+
+| 阶段 | 里程碑代号 | 核心交付内容 | 可量化验收门禁 | 并行协作建议 |
+| :---: | :---: | :--- | :--- | :--- |
+| **Phase 0** | **P0 · 蓝图与全校白模验证** | ✅ 已锁定 `CS2_Campus_Blueprint_v4.json/.svg`；下一步编写 Blender 全校白模生成脚本，导出轻量 `104×92` 布局体量进 CS2 实机验尺度、地形平整表现与南侧接路 | 1. 蓝图 `0` 冲突（✅ 已通过）<br>2. 白模在 CS2 沙盒可正常放置且比例观感满意 | 单人/单 Agent 快速验证 |
+| **Phase 1** | **P1 · 基础包 Tier 3 母版库 + 共享嘉庚材质库** | 制作 1 套通用 2K/4K 嘉庚建筑 Trim Sheet 5 贴图 + **8 套 Tier 3 标准化母版**（含 LOD1/2 与 `_Win`） | 全部 8 套母版通过 `pack_cs2_textures.py --validate` 与背面剔除 Cycles QA | 建模 Agent + 贴图 Agent 并行 |
+| **Phase 2** | **P2 · 基础包群贤楼群 5 栋 + Tier 1 学院地标** | 复用 M1 `群贤楼` & `陈嘉庚铜像`，补全 `囊萤/同安/集美/映雪` 4 栋 + `科学艺术中心/经济学院/化学楼/化学报告厅/人类博物馆` 5 栋 | 每栋通过实景参考核验、5 贴图验证与 LOD QA | 可拆分 2–3 个建模子 Agent 并行 |
+| **Phase 3** | **P3 · 基础包 Tier 2（22 栋）+ 全校初版 `XMUCampusBase` 总装发布 (`v0.2.0-base`)** | 完成 22 栋 Tier 2 半定制楼；按蓝图 JSON 组装 `104×92` 主建筑路网/草坪/树木/167 栋建筑；打包初版基础包 `.cok` 并沙盒实机验收（10,000 人招生/零报错/流畅帧率） | **初版里程碑交付！** `XMUCampusBase.cok` 完整可玩，6 大升级槽位平整预留清晰 | 组装 Agent + QA Agent 验收 |
+| **Phase 4** | **P4 · 升级 1（校门群）& 升级 4（图书馆）** | 制作 `XMUGatesUpgrade`（大南/西村/白城三校门）与 `XMULibrary`（图书馆），作为固定位 `BuildingExtensionPrefab` 验收 | 点击升级即精准长在三校门与图书馆槽位，零穿模 | 2 个子 Agent 并行（互不冲突） |
+| **Phase 5** | **P5 · 升级 2（颂恩楼群 + 芙蓉湖）** | 制作 `XMUSongenCluster`（嘉庚一~五含 21 层颂恩楼 + 芙蓉湖 `_Wtr` 静态水面与驳岸广场） | 点击升级长出完整嘉庚五楼与碧波芙蓉湖，容量 `+4,500` 正常生效 | 建模 Agent + 湖岸/水面贴图 Agent |
+| **Phase 6** | **P6 · 升级 3（体育建筑群）& 升级 5（建南大会堂楼群）** | 制作 `XMUSportsComplex`（明培/游泳馆/蓝跑道演武场/上弦场）与 `XMUJiannanComplex`（建南大会堂/成义/南安/南光 4 栋） | 演武场蓝跑道 + 上弦场 + 建南半圆楼群一键长出，全校达 `20,000` 容量 | 2 个子 Agent 并行 |
+| **Phase 7** | **P7 · 升级 6（世茂双子塔）与全套装正式发布 (`v1.0.0`)** | 制作 300m `XMUShimaoTwinTowers`（`Sub-Building` 自由摆放升级 + `_Gls` 幕墙玻璃 + 夜景灯光）；全套实机终验、发布 Paradox Mods & GitHub Release | 玩家可在演武场外海滨自由放置双子塔，`Player.log` 全程零报错 | 终验 + 宣发图/文档打包 |
+
+---
+
+## 5. 全套工具链与目录结构（v4.0）
+
+### 5.1 工具链核验清单（全部已安装就绪 ✅）
+- **Cities: Skylines II** (`v1.7.0f1`) + **Skyve** (`v1.4`)
+- **Blender** (`E:\Blender\blender.exe`, `v5.3.1`) · **Python** (`py`, `3.14.8`, PIL + NumPy)
+- **Inkscape** (`E:\Inkscape\bin\inkscape.exe`, `v1.4.4`) · **ArmorPaint** · **Photoshop 2026** · **PureRef** · **Git** (`v2.56.1`)
+
+### 5.2 仓库目录结构（纯英文，防 CS2 导入器路径报错）
+```text
+XMU/
+├── XMU_Mod_Master_Plan.md               # 全校复刻总规划（本文件 v4.0）
+├── HANDOFF.md                           # 多智能体协作交接与技术契约手册
+├── README.md                            # 仓库主页与源码复现说明
+├── 01_Reference_Design/
+│   ├── Campus_Master_Map/               # [核心基准] Astra V1.2 OSM 地图 + CS2 v4.0 蓝图 JSON/SVG
+│   ├── M1_QunxianHall_Spec.md           # M1 规格书（已完）& M1_CS2_Editor_Assembly_Guide.md
+│   ├── M1_QunxianHall_Photos/           # (.gitignore) M1 21 张精选参考图
+│   └── Base_*_Photos / U1..U6_*_Photos/ # (.gitignore) 各片区与升级包参考图
+├── 02_Blender_Models/                   # 按包隔离：M1_QunxianHall / Base_Kits / Base_Hero / U1..U6
+├── 03_Texture_Sources/                  # (.gitignore PNG) 共享嘉庚 Trim Sheet 与专属 PBR 源图
+├── 04_ProjectFiles/                     # 严格纯英文无下划线，直接对接 CS2 Asset Importer
+├── 05_UI_Localization/                   # Inkscape SVG/PNG 图标 + en-US / zh-HANS 本地化 JSON
+├── 06_Scripts/                          # 蓝图生成、Blender 程序化建模/LOD、贴图校验脚本
+└── 07_Build_Releases/                   # 正式归档 .cok (.gitignore) 与 SHA-256 发布说明
+```
+
+---
+
+## 6. CS2 官方 Asset Pipeline 实测技术铁律（不可违背）
+
+1. **命名铁律**：`04_ProjectFiles` 下**基础资产名绝对不能包含下划线 `_`**（必须纯英文驼峰如 `XMUCampusBase`、`XMUSongenCluster`），否则下划线会被引擎误判为贴图后缀导致全部贴图丢失。
+2. **FBX 缩放与朝向铁律**：Blender 公制 `1u = 1m`，正面朝 `-Y`；导出必设 `global_scale=1.0`、`apply_unit_scale=True`、`apply_scale_options='FBX_SCALE_NONE'`、`axis_forward='-Z'`、`axis_up='Y'`、`bake_space_transform=True`（**禁止 `FBX_SCALE_ALL`**）。
+3. **坐标系与顶点上限**：CS2 `X`=东、`Y`=高、`Z`=南（正面道路侧 `+Z`），1 格 = `8m`；单个 FBX 网格顶点严格 **`< 65,535`**，法线全朝外（必过单面剔除渲染质检）。
+4. **材质与特殊子网格**：主网格仅 1 个同名材质；特殊子网格 `_Win`（视差窗）、`_Gls`（双面透明玻璃）、`_Wtr`（静态水面，用于芙蓉湖）**严禁挂载材质**；LOD1/LOD2 统一用 `settings.json` 的 `sharedAssets` 共享主贴图。
+5. **5 张 PBR 贴图通道铁律**：`_BaseColor`（RGBA）、`_Normal`（OpenGL `+Y`）、`_MaskMap`（R金属/G清漆/B黑/A光滑度 `1-Roughness`）、`_ControlMask`（RGB染色/A除雪 `255`=不积雪）、`_Emissive`（夜间自发光），导入前必跑 `py 06_Scripts/pack_cs2_textures.py --validate`。
+6. **编辑器组装铁律**：主建筑通过 `Existing Prefab in Project` 继承原版 `University01`；`ObjectSubAreas` 的 `Parent Meshes` 必须保持 `0`；`ObjectSubNets` 贝塞尔控制柄不重合且交汇 `Node Index` 一致；覆写导入前彻底关闭 CS2。

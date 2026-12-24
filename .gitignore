@@ -14,6 +14,7 @@
 03_Texture_Sources/**/*.tga
 03_Texture_Sources/**/*.tif
 01_Reference_Design/**/M*Photos/**
+01_Reference_Design/Campus_Master_Map/raw_refs/**
 
 # Python & OS artifacts
 __pycache__/

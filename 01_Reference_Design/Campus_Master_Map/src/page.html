@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>校园测距 · 厦门大学思明校区</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;background:#f7f5ed;color:#173f3d;font:14px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;border-radius:9px}button:focus-visible,input:focus-visible{outline:3px solid #df844d}button:disabled{opacity:.4;cursor:default}button:enabled:hover{background:#e3efe9}button svg,.search svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+aside{width:326px;flex:none;background:#fffefa;padding:26px 23px 20px;display:flex;flex-direction:column;overflow:auto;border-right:1px solid #d6ded4;z-index:2}
+header{display:flex;align-items:center;gap:13px}header svg{width:54px;height:54px;color:#b9593d}header small{font:bold 10px Arial;letter-spacing:2px;color:#a4563c}
+h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:1px}h2{font-size:15px;letter-spacing:1px;margin-bottom:12px}
+.search{position:relative;margin:26px 0}.search>svg{position:absolute;left:13px;top:12px;stroke:#687d75}.search input{padding:10px 12px 10px 40px;background:#f6f7f3;border:1px solid #dce3db;width:100%;border-radius:10px}
+#matches{position:absolute;top:48px;left:0;right:0;z-index:5;background:white;border-radius:10px;box-shadow:0 4px 20px #264f4128;max-height:240px;overflow:auto}#matches button,#matches p{display:block;padding:9px 14px;width:100%;text-align:left}
+nav{display:flex;background:#eff2ee;padding:4px;border-radius:12px;gap:4px}nav button{height:42px;flex:1;font-weight:600;font-size:14px}nav svg{margin-right:5px}nav button[aria-pressed=true],nav button[aria-pressed=true]:hover,#finish,#finish:hover{color:white;background:#155954}
+#tip{font-size:13px;color:#526b66;min-height:59px;padding:12px 1px}
+.card{background:#edf4ef;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.caption,.row{display:flex;justify-content:space-between;align-items:center}.caption{font-size:13px;color:#476661}#status{font-size:12px}#total{font:600 42px/1.5 'Segoe UI',Arial;color:#104f4b;font-variant-numeric:tabular-nums}
+#km{margin-left:10px;font-size:13px}#details{padding-top:10px;border-top:1px solid #d2e0d9;display:flex;gap:8px;font-size:13px;justify-content:space-between}
+.actions{display:flex;gap:8px}.actions button{height:39px;flex:1;border:1px solid #d6dfd8;font-size:13px}.actions svg{width:16px;margin-right:3px}
+#history{max-height:150px;overflow:auto;margin:10px 0;font-size:13px;color:#4e6965}#history .row{padding:4px;border-bottom:1px solid #ebefea}
+footer{margin-top:auto;padding-top:19px}.key{display:grid;grid-template-columns:repeat(3,1fr);row-gap:9px;color:#546a63;font-size:12px}
+.key i{display:inline-block;width:19px;height:11px;border-radius:2px;margin-right:7px;vertical-align:middle}.source{font-size:11px;color:#647973;line-height:1.9;border-top:1px solid #e2e6dd;padding-top:13px;margin-top:18px}
+#download{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:13px;font-weight:bold;color:#155954}
+main{position:relative;flex:1;overflow:hidden;min-width:0}#campus{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:crosshair}
+#campus[data-pan=true]{cursor:grab}#campus.drag{cursor:grabbing}#margins{display:none}#campus.small [data-level="2"]{display:none}#campus.hideText #labels,#campus.hideText #gates,#campus.hideText #directions{display:none}
+.controls{position:absolute;right:20px;bottom:28px;background:#fffefa;box-shadow:0 2px 14px #25443920;border:1px solid #d7dfd3;border-radius:12px;display:grid;padding:3px}
+.controls button{height:40px;width:40px}.controls button+button{border-top:1px solid #e0e5de;border-radius:4px}.controls button[aria-pressed=false]{color:#a8b3aa;text-decoration:line-through}
+#scale{pointer-events:none;position:absolute;bottom:22px;left:22px;padding:6px 12px 10px;border-radius:7px;background:#fffefaed;font-size:12px;font-weight:600;text-align:center}
+#ruler{height:7px;background:linear-gradient(90deg,#15433c 25%,white 25% 50%,#15433c 50% 75%,white 75%);border:1.5px solid #15433c}
+.north{position:absolute;right:26px;top:23px;text-align:center;font:bold 14px Arial;pointer-events:none}.north svg{display:block;width:30px;margin-top:5px}
+#selection{position:absolute;top:22px;left:20px;display:flex;gap:10px;padding:8px 14px;border-radius:9px;background:white;box-shadow:0 1px 9px #18372d20}#selection:empty{display:none}
+#mouse{position:absolute;pointer-events:none;background:#163f3a;color:white;font-size:12px;border-radius:6px;padding:4px 10px;display:none}
+#credit{position:absolute;bottom:0;right:0;background:#fffefaee;font-size:10px;color:#435d57;padding:1px 7px}
+@media(max-width:760px){body{flex-direction:column-reverse}aside{width:100%;padding:12px 15px max(12px,env(safe-area-inset-bottom));border-top:1px solid #ddd;overflow:visible}header,footer,h2,#history{display:none}.search{position:fixed;top:10px;left:12px;width:min(69vw,285px);margin:0}.search input{background:white;box-shadow:0 2px 10px #213f3b10;font-size:14px}#matches{max-height:36vh}#tip{min-height:0;padding:7px 0;font-size:12px}.card{padding:8px 13px;margin:0 0 8px;display:flex;align-items:center;gap:10px;justify-content:space-between}.caption{display:block;font-size:12px}#status{display:block}#total{font-size:26px}#details{display:block;border:0;padding:0;font-size:11px}#details span{display:block}#km{display:none}.controls{bottom:24px;right:7px}.controls button{width:33px;height:34px}.north{right:13px;top:14px}.north svg{width:21px}#scale{left:8px;bottom:12px;padding:4px 7px}#selection{top:60px;left:12px;font-size:12px}#credit{font-size:9px}nav button{height:35px}}
+@media(max-height:560px) and (min-width:761px){aside{padding:12px;width:280px}header,footer{display:none}.search{margin:0 0 10px}}
+#mobileName{display:none;pointer-events:none;position:absolute;top:78px;left:20px;font-size:18px;font-weight:bold}#mobileName small{display:block;font-size:11px;font-weight:normal;color:#6a7974}
+#campus.phoneFit+#mobileName{display:block}
+#campus.tiny [data-level="1"]:not(.priority){display:none}
+@media(max-width:760px){#km{display:block;font-size:10px;margin:0;text-align:right}.card{min-height:61px}#tip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+</style>
+<aside>
+<header><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 51h54M8 46V31m44 15V31M4 29q12 2 18-7h16q6 9 18 7l-4 5H8Z M17 24v-8m26 8v-8M11 12q12 4 19-6 7 10 19 6l-5 5H16ZM22 46v-7h16v7M14 39v7m32-7v7M30 39v7M25 18v4m10-4v4M5 46h50"/></svg>
+<div><small>XIAMEN UNIVERSITY</small><h1>厦门大学 · 思明校区</h1></div></header>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="查找校门、楼宇或地标" aria-label="查找地点" autocomplete="off"><div id="matches"></div></div>
+<h2>地图测距</h2>
+<nav><button data-mode="pan"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3"/></svg>浏览</button>
+<button data-mode="straight"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M7.5 16 16.5 8"/></svg>直线</button>
+<button data-mode="poly"><svg viewBox="0 0 24 24"><circle cx="4" cy="18" r="2.5"/><circle cx="11" cy="5" r="2.5"/><circle cx="20" cy="16" r="2.5"/><path d="m5 16 5-9m3 0 5 7"/></svg>折线</button></nav>
+<p id="tip"></p>
+<div class="card" aria-live="polite"><div class="caption"><strong id="kind">直线距离</strong><span id="status"></span></div>
+<div><span id="total">0</span> 米<span id="km"></span></div>
+<div id="details"><span id="last"></span><span id="count"></span></div></div>
+<div class="actions"><button id="undo"><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 1 1 0 12h-4"/></svg>撤销</button><button id="clear">清空</button><button id="finish">完成</button></div>
+<div id="history"></div>
+<footer><h2>图例</h2>
+<div class="key"><span><i style="background:#dc9476"></i>建筑</span><span><i style="background:#b3d2a7"></i>绿地</span><span><i style="background:#9cd4de"></i>水域</span>
+<span><i style="background:#88bd95"></i>运动场</span><span><i style="border:1px solid #bdb894;background:white"></i>主路</span><span><i style="border-top:3px dashed #718b7c;height:3px"></i>隧道</span></div>
+<p class="source">读数为平面估算值，折线按手动选点累加。<br>滚轮或双指缩放，拖动平移。按回车完成折线。</p>
+<button id="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>保存原图 SVG</button>
+</footer>
+</aside>
+<main>
+<!--MAP-->
+<div id="mobileName">厦门大学 · 思明校区<small>校园平面图　/　双指缩放查看地标</small></div><div class="north">N<svg viewBox="0 0 32 48"><path d="M16 2 3 44 16 36 29 44Z" fill="white" stroke="#184a41" stroke-width="2"/><path d="M16 2 3 44 16 36Z" fill="#184a41"/></svg></div>
+<div id="selection"></div>
+<div class="controls">
+<button id="textToggle" title="显示或隐藏标注" aria-label="显示或隐藏标注" aria-pressed="true"><b>字</b></button>
+<button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+<button id="fit" title="回到全图" aria-label="回到全图"><svg viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div id="scale"><span id="scaleLabel"></span><div id="ruler"></div></div>
+<div id="credit">平面估算 · © <a style="color:inherit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL</div>
+<div id="mouse"></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), map=$('campus'),ns='http://www.w3.org/2000/svg';
+const original=new XMLSerializer().serializeToString(map);
+const overlay=document.createElementNS(ns,'g');map.append(overlay);overlay.setAttribute('pointer-events','none');
+let mode='straight',type='straight',pts=[],done=false,mark=null,cx=720,cy=1025,r=1,z=1,W=1,H=1;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function meters(t){return Math.round(t).toLocaleString('zh-CN')}
+const segments=()=>pts.slice(1).map((q,i)=>dist(q,pts[i]));
+const lengthOf=()=>segments().reduce((a,b)=>a+b,0);
+function at(x,y){return new DOMPoint(x,y).matrixTransform(map.getScreenCTM().inverse())}
+function draw(){
+ const ink='#ac3925',paper='#fffcf4';
+ const path=pts.map(p=>p.x+','+p.y).join(' ');
+ let html='';
+ if(mark?.building)html+='<path d="'+$(mark.building).getAttribute('d')+'" fill="none" stroke="#114e4a" stroke-width="'+3/r+'"/>';
+ else if(mark)html+='<circle cx="'+mark.x+'" cy="'+mark.y+'" r="'+16/r+'" fill="#ec9b4326" stroke="#b8532c" stroke-width="'+2/r+'"/>';
+ if(pts.length>1)for(const [color,w] of [[paper,6],[ink,3.5]])html+='<polyline points="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+w/r+'"/>';
+ pts.forEach((q,i)=>{
+ let label=i===0?'起':i===pts.length-1&&done?'终':i+1;
+ html+='<g transform="translate('+q.x+' '+q.y+') scale('+1/r+')"><circle r="6" fill="'+ink+'" stroke="white" stroke-width="2"/><circle cy="-19" r="10" fill="'+ink+'"/><text text-anchor="middle" y="-15" font-size="11" fill="white">'+label+'</text></g>';
+ });
+ if(pts.length>1){
+ let q=pts.at(-1), s=meters(lengthOf())+' 米',w=8*s.length+22;
+ let x=Math.max(-W/2+w/2+4,Math.min(W/2-w/2-4,(q.x-cx)*r)),y=(q.y-cy)*r;
+ if(Math.abs(y)<H/2 && Math.abs((q.x-cx)*r)<W/2)html+='<g transform="translate('+(cx+x/r)+' '+(q.y+(y>H/2-48?-47:25)/r)+') scale('+1/r+')"><rect x="'+(-w/2)+'" y="-13" width="'+w+'" height="26" rx="7" fill="#173f3d"/><text text-anchor="middle" y="5" font-size="13" fill="white">'+s+'</text></g>';
+ }
+ overlay.innerHTML=html;
+}
+const labelSet=[...map.querySelectorAll('#labels text')];
+labelSet.forEach(el=>el.classList.toggle('priority',/^(图书馆|芙蓉湖|群贤楼|颂恩楼|思源谷|建南大会堂|上弦场|演武场|芙蓉餐厅|南普陀寺)$/.test(el.textContent)));
+function view(){
+ W=map.clientWidth;H=map.clientHeight;if(!W||!H)return;
+ r=Math.min(W/1580,H/1225)*z;
+ cx=Math.max(-85,Math.min(1525,cx));cy=Math.max(405,Math.min(1665,cy));
+ map.setAttribute('viewBox',[cx-W/2/r,cy-H/2/r,W/r,H/r].join(' '));
+ map.classList.toggle('small',r<.84);
+ map.classList.toggle('phoneFit',W<740&&H/2-620*r>138&&z===1);
+ map.classList.toggle('tiny',r<.45);
+ for(const el of labelSet){
+  if(el.dataset.overview)el.style.display=r<.66?'inline':'none';
+  const overview=el.dataset.building&&r<.84;
+  if(el.dataset.building){
+   el.style.display=r>=.66?'inline':el.dataset.group==='南强楼群'?'none':'';
+   el.parentElement.style.transform=overview?'translate('+el.dataset.location.split(',').join('px,')+'px)':'';
+  }
+  const baseSize=Number(el.getAttribute('font-size'));
+  const compactSize=el.dataset.group==='南强楼群'?12:(el.dataset.level==='1'?19:12);
+  const size=overview?compactSize:baseSize;
+  const caption=el.dataset.offset;
+  el.style.fontSize=(Math.min((caption?17:25)/r,Math.max(size,Math.min(10/r,size*(r<.45?1.65:1.14)))))+'px';
+  const stroke=Number(el.getAttribute('stroke-width'))||2.6;
+  el.style.strokeWidth=Math.min(!overview&&(el.dataset.building||caption)?stroke:4.5,5/r)+'px';
+  el.style.translate='0px '+((parseFloat(el.style.fontSize)-baseSize)*.35)+'px'
+  if(caption)el.setAttribute('y',Math.max(Number(caption),-21/r));
+ }
+ map.querySelectorAll('#gates text').forEach(el=>{
+  const factor=r<.45?1.55:Math.min(1,1.35/r);
+  const x=+el.getAttribute('x'),y=+el.getAttribute('y')-6;
+  for(const child of [el,el.previousElementSibling])child.setAttribute('transform','translate('+x+' '+y+')scale('+factor+')translate('+(-x)+' '+(-y)+')');
+ });
+ const max=Math.min(170,W*.33)/r;
+ const bar=[.5,1,2,5,10,20,25,50,100,200,250,500,1000,2000].filter(n=>n<=max).at(-1)||.5;
+ $('ruler').style.width=bar*r+'px';$('scaleLabel').textContent=bar+' 米';
+ $('minus').disabled=z<=1;$('plus').disabled=z>=24;
+ $('mouse').style.display='none';draw()
+}
+function zoom(f,x,y){
+ const box=map.getBoundingClientRect(),dx=(x??box.left+W/2)-box.left-W/2,dy=(y??box.top+H/2)-box.top-H/2;
+ const next=Math.max(1,Math.min(24,z*f));cx+=dx/r*(1-z/next);cy+=dy/r*(1-z/next);z=next;
+ if(z===1){cx=720;cy=1025}view()
+}
+$('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5);
+$('fit').onclick=()=>{cx=720;cy=1025;z=1;clearMark();view()};
+$('textToggle').onclick=()=>{$('textToggle').setAttribute('aria-pressed',!map.classList.toggle('hideText'))};
+map.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-Math.sign(e.deltaY)*.2),e.clientX,e.clientY)},{passive:false});
+new ResizeObserver(view).observe(map);
+function refresh(){
+ const len=lengthOf(),n=pts.length,pan=mode==='pan',segs=segments();
+ map.dataset.pan=pan;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ $('kind').textContent=type==='straight'?'直线距离':'折线总长';
+ $('status').textContent=done?'已完成':n?'测量中':'待选点';
+ $('total').textContent=meters(len);$('km').textContent=len>=1000?(len/1000).toFixed(2)+' 公里':'';
+ $('last').textContent='上段 '+(segs.length?meters(segs.at(-1))+' 米':'—');
+ $('count').textContent=n+' 个点 · '+segs.length+' 段';
+ $('tip').textContent=pan?'拖动浏览地图，选择直线或折线开始测量。':done?'结果已保留。点击地图重测，或撤销末点。':mode==='straight'?(n?'点击终点，查看两点间的水平距离。':'点击起点和终点，测量直线距离。'):'沿路逐点点击转弯处，最后点击“完成”。';
+ $('undo').disabled=$('clear').disabled=!n;
+ $('finish').disabled=n<2||done||pan;
+ $('finish').textContent=done?'重测':'完成';if(done)$('finish').disabled=false;
+ $('history').innerHTML=type==='poly'?segs.map((s,i)=>'<div class="row"><span>第 '+(i+1)+' 段</span><b>'+meters(s)+' 米</b></div>').reverse().join(''):'';
+ $('mouse').style.display='none';draw()
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.mode;if(mode!=='pan'&&mode!==type){type=mode;pts=[];done=false}refresh()
+});
+$('undo').onclick=()=>{pts.pop();done=false;mode=type;refresh()};
+$('clear').onclick=()=>{pts=[];done=false;refresh()};
+$('finish').onclick=()=>{mode=type;if(done)pts=[];done=!done;refresh()};
+function addPoint(q){
+ if(mode==='pan'||q.x< -85||q.x>1525||q.y<405||q.y>1665)return;
+ if(done){pts=[];done=false}
+ if(pts.length&&dist(q,pts.at(-1))*r<2)return;
+ pts.push(q);if(mode==='straight'&&pts.length===2)done=true;
+ refresh()
+}
+const pointers=new Map();let moved=false,start,initial;
+const pos=e=>({x:e.clientX,y:e.clientY});
+const mid=([a,b])=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+map.onpointerdown=e=>{
+ if(e.button!==0)return;
+ map.setPointerCapture(e.pointerId);pointers.set(e.pointerId,pos(e));
+ if(pointers.size===1){moved=false;start=pos(e);initial={cx,cy}}
+ else moved=true;
+ $('mouse').style.display='none'
+};
+map.onpointermove=e=>{
+ const p=pos(e);
+ if(!pointers.has(e.pointerId)){
+  if(!done&&pts.length&&mode!=='pan'&&e.pointerType==='mouse'){
+   const m=$('mouse'),rect=map.getBoundingClientRect();
+   m.textContent='本段 '+meters(dist(pts.at(-1),at(p.x,p.y)))+' 米';
+   Object.assign(m.style,{display:'block',left:Math.min(W-128,p.x-rect.left+15)+'px',top:Math.max(5,p.y-rect.top-40)+'px'})
+  }return
+ }
+ const old=[...pointers.values()];pointers.set(e.pointerId,p);
+ if(pointers.size===2){
+  const now=[...pointers.values()],a=mid(old),b=mid(now);
+  zoom(dist(...now)/Math.max(1,dist(...old)),a.x,a.y);
+  cx-=(b.x-a.x)/r;cy-=(b.y-a.y)/r;view();return
+ }
+ if(pointers.size!==1)return;
+ if(dist(start,p)>4)moved=true;
+ if(moved){map.classList.add('drag');cx=initial.cx-(p.x-start.x)/r;cy=initial.cy-(p.y-start.y)/r;view()}
+};
+map.onpointerleave=()=>$('mouse').style.display='none';
+function release(e){
+ if(!pointers.has(e.pointerId))return;
+ if(e.type==='pointerup'&&!moved&&dist(start,pos(e))<=4)addPoint(at(e.clientX,e.clientY));
+ pointers.delete(e.pointerId);map.classList.remove('drag');
+ if(pointers.size===1){start=[...pointers.values()][0];initial={cx,cy};moved=true}
+}
+map.onpointerup=map.onpointercancel=map.onlostpointercapture=release;
+function clearMark(){mark=null;$('selection').replaceChildren();draw()}
+const places=[...map.querySelectorAll('[data-name]')].map(el=>{
+ const xy=el.dataset.location?.split(',').map(Number)||[+el.getAttribute('x'),+el.getAttribute('y')-Number(el.getAttribute('font-size'))*.35];
+ const {name,building,group,number}=el.dataset;
+ const title=number?name+'（'+number+'）':name;
+ return {name,title,building,group,number,x:xy[0],y:xy[1]}
+});
+const input=$('find'),list=$('matches');
+function search(){
+ const query=input.value.replace(/[\s·]/g,'').replace(/^(嘉庚|国光|南强)第?([1-5一二三四五])(?:号楼?|楼)?$/,(_,prefix,n)=>prefix+('一二三四五'[Number(n)-1]||n));
+ list.replaceChildren();
+ const results=places.filter(p=>query?p.title.replaceAll('·','').includes(query)||p.group===query:['芙蓉湖','厦大西村校门','大南校门','白城校门','建南大会堂'].includes(p.name));
+ const priority=p=>Number(p.name===query||p.number===query||p.group===query&&['群贤楼','颂恩楼','庄汉水楼'].includes(p.name));
+ if(query)results.sort((a,b)=>priority(b)-priority(a));
+ if(!results.length){list.innerHTML='<p>没有找到该地名</p>';return}
+ results.slice(0,12).forEach(p=>{
+  const b=document.createElement('button');b.textContent=p.title;
+  b.onclick=()=>{cx=p.x;cy=p.y;z=p.building?Math.min(24,Math.max(1,2.6/Math.min(W/1580,H/1225))):Math.min(10,Math.max(2.5,1550/W*1.45));mark=p;
+   list.replaceChildren();input.value='';input.blur();$('selection').textContent=p.title;
+   let close=document.createElement('button');close.textContent='✕';close.onclick=clearMark;$('selection').append(close);view()
+  };list.append(b)
+ })
+}
+input.oninput=input.onfocus=search;
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))list.replaceChildren()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){list.replaceChildren();input.blur();clearMark();return}
+ if(e.target===input){if(e.key==='Enter')list.querySelector('button')?.click();return}
+ if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&!done)$('finish').click();
+ if(e.ctrlKey&&e.key==='z'){$('undo').click();e.preventDefault()}
+});
+$('download').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([original],{type:'image/svg+xml;charset=utf-8'}));
+ a.download='厦门大学思明校区.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+view();refresh();
+</script></html>
