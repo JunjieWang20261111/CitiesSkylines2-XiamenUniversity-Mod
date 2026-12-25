@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUChemistryLectureHall_LOD1_BaseColor.png": "XMUChemistryLectureHall_BaseColor.png",
+    "XMUChemistryLectureHall_LOD1_ControlMask.png": "XMUChemistryLectureHall_ControlMask.png",
+    "XMUChemistryLectureHall_LOD1_Emissive.png": "XMUChemistryLectureHall_Emissive.png",
+    "XMUChemistryLectureHall_LOD1_MaskMap.png": "XMUChemistryLectureHall_MaskMap.png",
+    "XMUChemistryLectureHall_LOD1_Normal.png": "XMUChemistryLectureHall_Normal.png",
+    "XMUChemistryLectureHall_LOD2_BaseColor.png": "XMUChemistryLectureHall_BaseColor.png",
+    "XMUChemistryLectureHall_LOD2_ControlMask.png": "XMUChemistryLectureHall_ControlMask.png",
+    "XMUChemistryLectureHall_LOD2_Emissive.png": "XMUChemistryLectureHall_Emissive.png",
+    "XMUChemistryLectureHall_LOD2_MaskMap.png": "XMUChemistryLectureHall_MaskMap.png",
+    "XMUChemistryLectureHall_LOD2_Normal.png": "XMUChemistryLectureHall_Normal.png"
+  }
+}

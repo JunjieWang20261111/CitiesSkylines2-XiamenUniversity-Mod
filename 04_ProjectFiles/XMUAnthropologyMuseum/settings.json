@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUAnthropologyMuseum_LOD1_BaseColor.png": "XMUAnthropologyMuseum_BaseColor.png",
+    "XMUAnthropologyMuseum_LOD1_ControlMask.png": "XMUAnthropologyMuseum_ControlMask.png",
+    "XMUAnthropologyMuseum_LOD1_Emissive.png": "XMUAnthropologyMuseum_Emissive.png",
+    "XMUAnthropologyMuseum_LOD1_MaskMap.png": "XMUAnthropologyMuseum_MaskMap.png",
+    "XMUAnthropologyMuseum_LOD1_Normal.png": "XMUAnthropologyMuseum_Normal.png",
+    "XMUAnthropologyMuseum_LOD2_BaseColor.png": "XMUAnthropologyMuseum_BaseColor.png",
+    "XMUAnthropologyMuseum_LOD2_ControlMask.png": "XMUAnthropologyMuseum_ControlMask.png",
+    "XMUAnthropologyMuseum_LOD2_Emissive.png": "XMUAnthropologyMuseum_Emissive.png",
+    "XMUAnthropologyMuseum_LOD2_MaskMap.png": "XMUAnthropologyMuseum_MaskMap.png",
+    "XMUAnthropologyMuseum_LOD2_Normal.png": "XMUAnthropologyMuseum_Normal.png"
+  }
+}

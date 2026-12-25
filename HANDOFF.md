@@ -1,7 +1,7 @@
 # 厦门大学 CS2 全校复刻模组 — 项目交接与多智能体协作手册（HANDOFF · v4.1）
 
 > **最后更新**：2026-12-25  
-> **当前阶段**：**Phase 0（`104×92` 紧凑白模实机满意）与 Phase 1（嘉庚 2K 共享 Trim Sheet + Tier 3 8 大标准化母版库）均已完成验收**；M1（群贤楼 + 陈嘉庚铜像）已实机验收并归档 `v0.1.0-m1`；下一步进入 **Phase 2（群贤楼群其余 4 栋 + 5 栋 Tier 1 学院地标精模）**。  
+> **当前阶段**：**Phase 0（`104×92` 白模实机满意）、Phase 1（嘉庚 2K Trim Sheet + Tier 3 8 套母版实机保存）及 Phase 2（全部 9 栋 Tier 1 英雄建筑精雕 + 9/9 CS2 校验与 Cycles 背面剔除视觉 QA）均已完成**；M1（群贤楼 + 陈嘉庚铜像）已归档 `v0.1.0-m1`；下一步待用户在 CS2 编辑器中抽检保存 Phase 2 资产并提交 Git 后，立即进入 **Phase 3（Tier 2 22 栋半定制建筑 + `XMUCampusBase` `104×92` 初版基础包总装发布 `v0.2.0-base`）**。  
 > **适用读者**：后续接棒的单一智能体、多智能体并行团队（规划 / 建模 / 贴图 / 组装 / QA）及项目负责人。
 
 ---
@@ -10,7 +10,7 @@
 
 ### 1.1 仓库与核心事实源（Single Source of Truth）
 - **唯一权威 Git 仓库（纯英文路径）**：`E:\work\Cities Skylines 2\Mod Development\School\XMU`
-  - **Git 分支**：`main`（基线提交 `2bef3cf` / 标签 `v0.1.0-m1`；当前工作区含未提交的 v4.0 蓝图、Astra V1.2 地图并入及规划文档更新）
+  - **Git 分支**：`main`（已提交：`2bef3cf` `v0.1.0-m1`、`591da76` v4.0 蓝图基线、`9652188` Phase 0 白模与 v4.1、`037151b` Phase 1 八大母版；当前工作区含待用户抽检后提交的 Phase 2 全部 9 栋 Tier 1 精模）
 - **已废弃旧路径（禁止写入）**：`E:\work\城市天际线2\模组开发\学校\厦门大学`
 - **全校测绘与 CS2 布局三大权威文件**：
   1. `01_Reference_Design/Campus_Master_Map/厦门大学思明校区.svg`（Astra V1.2，OSM WGS84 `aeqd` 1u = 1m，187 栋建筑已拆分群贤/嘉庚/南强/国光单体）
@@ -74,10 +74,23 @@
 2. **Phase 0 全校白模与 v4.1 蓝图（已实机验收满意，`9652188`）**：
    - Astra V1.2 地图已并入 `01_Reference_Design/Campus_Master_Map/`，`CS2_Campus_Blueprint_v4.json/.svg` 锁死 `104×92` 地块（193 处实体 + 3 校门 + 铜像，`0` 冲突）；
    - `XMUCampusMassing` 已通过 CS2 编辑器实机验证（含大南校门 `-77.6°` 修正、演武场东侧主席台与南普陀寺升级槽位）。
-3. **Phase 1 嘉庚共享材质库与 Tier 3 八大母版库（已完成质检与背面剔除 QA）**：
+3. **Phase 1 嘉庚共享材质库与 Tier 3 八大母版库（已通过实机抽检保存，`037151b`）**：
    - 主材质源：`03_Texture_Sources/Base_Kits/XMUJiagengTrim_*.png`（2048×2048 5 贴图，13 大嘉庚建筑材质区 + OpenGL 法线）；
    - 8 套 CS2 资产目录：`04_ProjectFiles/XMUKit{AcademicComplexL,AcademicHallM,CampusBlockM,DormBarL,DormBarM,DormBarS,PavilionS,VillaXS}/`（全部含 LOD0 + `_Win` + LOD1 + LOD2 + `settings.json` + 1K 超采样 5 贴图，`pack_cs2_textures.py --validate` 8/8 PASS）；
    - 规格书与 QA 图：`01_Reference_Design/P1_Tier3_Kits_Spec.md`、`02_Blender_Models/Base_Kits/previews/p1_01_all_8_kits_front.png` & `p1_02_all_8_kits_rear_lods.png`；双语本地化已同步至 `05_UI_Localization/`。
+4. **Phase 2 初版基础包 9 栋 Tier 1 英雄建筑精雕（4 路多智能体并行完成，9/9 校验 `0 error(s)` + 全量 Cycles 背面剔除主控复审通过）**：
+   - 全部 9 套资产均具备 2048×2048 5 贴图、LOD0（单材质）+ 零材质 `_Win.fbx`（部分含 `_Gls.fbx`）+ LOD1（<50% 面）+ LOD2（<250 面）+ `settings.json` `sharedAssets` + 双语本地化，并记录了 Phase 3 总装精确 OBB 坐标与朝向：
+     | 通道 | 资产内部名 | 中文名 | 实测尺寸 `(W×D×H)` | LOD0 面 / 顶点 | LOD1 / LOD2 面 | Phase 3 总装定位 `(X, Z, Rot_Y)` | 规格书 |
+     | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+     | 2A | `XMUNangyingHall` | 囊萤楼 | `54.83×19.45×14.91m` | `7,107 / 11,371` | `1,737 / 89` | `(-352.5, +11.4, +15.1°)` | `P2A_QunxianWings_Spec.md` |
+     | 2A | `XMUTonganHall` | 同安楼 | `62.84×17.13×15.42m` | `5,722 / 7,785` | `1,527 / 66` | `(-285.4, +27.2, +16.3°)` | `P2A_QunxianWings_Spec.md` |
+     | 2A | `XMUJimeiHall` | 集美楼（鲁迅纪念馆） | `62.04×17.13×15.42m` | `5,722 / 7,785` | `1,527 / 66` | `(-129.4, +70.7, +15.5°)` | `P2A_QunxianWings_Spec.md` |
+     | 2A | `XMUYingxueHall` | 映雪楼 | `54.53×18.13×14.91m` | `6,992 / 10,486` | `1,682 / 89` | `(-65.5, +93.9, +16.5°)` | `P2A_QunxianWings_Spec.md` |
+     | 2B-1 | `XMUScienceArtCenter` | 科学艺术中心（恩明楼） | `105.10×64.83×25.35m` | `8,424 / 8,280` | `1,455 / 170` | `(+43.8, +107.2, +14.0°)` *(相对质心 `+5.13, +5.55`)* | `P2B_ScienceArt_Museum_Spec.md` |
+     | 2B-1 | `XMUAnthropologyMuseum` | 人类博物馆（博学楼） | `50.45×19.85×15.94m` | `3,837 / 5,797` | `982 / 77` | `(+81.4, +150.7, +172.1°)` *(`-7.9°+180°` 门廊朝北)* | `P2B_ScienceArt_Museum_Spec.md` |
+     | 2B-2 | `XMUSchoolOfEconomics` | 经济学院大楼 | `117.80×68.47×24.47m` | `6,106 / 12,680` | `2,309 / 88` | `(-333.52, -179.87, +10.7°)` *(精确 OBB)* | `P2B_SchoolOfEconomics_Spec.md` |
+     | 2B-3 | `XMUChemistryBuilding` | 化学楼（化学化工学院） | `146.90×59.33×23.14m` | `12,442 / 18,034` | `780 / 82` | `(-266.50, -89.50, -10.4°)` *(精确 OBB)* | `P2B_Chemistry_Spec.md` |
+     | 2B-3 | `XMUChemistryLectureHall` | 化学报告厅 | `48.00×48.40×14.51m` | `1,168 / 1,996` | `353 / 163` | `(-319.07, -37.53, -74.1°)` *(`+15.9°-90°` 大台阶朝东南)* | `P2B_Chemistry_Spec.md` |
 
 ---
 
@@ -87,8 +100,11 @@
 2. **FBX 缩放与朝向**：Blender `1u = 1m`、正面朝 `-Y`；导出固定使用 `global_scale=1.0`、`apply_unit_scale=True`、`apply_scale_options='FBX_SCALE_NONE'`、`axis_forward='-Z'`、`axis_up='Y'`、`bake_space_transform=True`（参考 `build_m1_qunxian_detailed.py::export_cs2_fbx`）。**严禁 `FBX_SCALE_ALL`**。
 3. **坐标系映射**：CS2 `X`=东、`Y`=高、`Z`=南（即 Blender `-Y`），1 格 = `8.0m`；单网格顶点 `< 65,535`，法线全朝外。
 4. **材质槽与子网格**：主网格仅 1 个同名材质；`_Win`（视差窗）、`_Gls`（双面透明玻璃）、`_Wtr`（静态水面）**严禁挂材质**；LOD1/2 通过 `settings.json` 的 `sharedAssets` 共享主贴图。
-5. **5 贴图规范**：`_BaseColor`(RGBA)、`_Normal`(OpenGL `+Y`)、`_MaskMap`(R金属/G清漆/B黑/A光滑度 `1-Roughness`)、`_ControlMask`(RGB染色/A除雪 `255`=不积雪)、`_Emissive`(夜景)。每次修改贴图后必跑 `py 06_Scripts/pack_cs2_textures.py --validate`。
-6. **编辑器避坑**：主建筑以 `Existing Prefab in Project` 继承原版 `University01`；`ObjectSubAreas.ParentMeshes` 必须保持 `0`；`ObjectSubNets` 贝塞尔控制柄不重合且交汇 `Node Index` 一致；覆写导入前先彻底关闭 CS2；`AccessType = Front` 不要给大学加 `Car Spawn Location`。
+5. **5 贴图规范**：`_BaseColor`(RGBA)、`_Normal`(OpenGL `+Y`)、`_MaskMap`(R金属/G清漆/B黑/A光滑度 `1-Roughness`)、`_ControlMask`(RGB染色/A除雪 `255`=不积雪)、`_Emissive`(RGB)。每次修改贴图后必跑 `py 06_Scripts/pack_cs2_textures.py --validate`。
+6. **⚠️ CS2 实机灯光与昼夜铁律（Phase 2 实机排查血泪经验，后续所有阶段强制遵守）**：
+   - CS2 `v1.7.0f1` 资产导入器在识别到 `_Emissive.png` 后，会自动给 `RenderPrefab` 写入 `EmissiveProperties.SingleLights[0]` 的默认 **`Purpose = DecorativeLight (34)`（Static Object 白天 24 小时常亮不熄灭！）** 与 **`Intensity = 5.0`（500% HDR 泛光，会把牌匾和墙面直接过曝成刺眼白黄块！）**。
+   - **唯一正确做法**：对于作为 `Static Object` 导入的校园子建筑，**`_Emissive.png` 必须保持纯黑 `(0, 0, 0)`（`max == 0`）**，严禁往牌匾、墙体、柱廊或玻璃背板上刷自发光像素；**全部窗户、玻璃大堂、门廊玻璃门与楼梯间玻璃统一放入原生零材质 `_Win.fbx` 子网格**，由引擎自动实现**白天 100% 熄灭、夜晚自然亮起温暖室内灯光**。如需给个别地标外立面补夜间景观洗墙灯，在 Phase 3 总装 `XMUCampusBase` 时统一在编辑器挂接 CS2 原生夜间物理光源。
+7. **编辑器避坑**：主建筑以 `Existing Prefab in Project` 继承原版 `University01`；`ObjectSubAreas.ParentMeshes` 必须保持 `0`；`ObjectSubNets` 贝塞尔控制柄不重合且交汇 `Node Index` 一致；覆写导入前先彻底关闭 CS2；`AccessType = Front` 不要给大学加 `Car Spawn Location`。
 
 ---
 
@@ -111,9 +127,8 @@
 - [ ] 中英双语词条已补充至 `05_UI_Localization/`。
 
 ### 5.3 立即可执行的下一步（Next Actions）
-1. **Git 提交 Phase 1 成果**：提交 `generate_p1_jiageng_trimsheet.py`、`build_p1_tier3_kits.py`、8 套 `XMUKit*` CS2 资产、`XMUTier3Kits_Master.blend`、QA 图与本地化更新。
-2. **启动 Phase 2（初版基础包 Tier 1 英雄建筑精雕 — 共 9 栋待建，群贤楼与铜像直接复用 M1）**：
-   - **子批次 2A（群贤楼群 4 翼楼）**：`囊萤楼`、`同安楼`、`集美楼`、`映雪楼`（风格与 M1 群贤楼一脉相承：白花岗岩券廊 + 翠绿/暖红嘉庚歇山顶）；
-   - **子批次 2B（公共与学院 5 大地标）**：`科学艺术中心`、`经济学院`、`化学楼`、`化学报告厅`、`人类博物馆`。
-   - *(注：遵循既定协作约定，进入每栋 Hero 精雕前先向用户列出所需实景参考视角清单，或直接基于公开资料+校方导览图先出白模/初稿供用户审校！)*
-3. **随后进入 Phase 3（Tier 2 22 栋半定制楼复用 2K 嘉庚 Trim Sheet + `XMUCampusBase` 初版基础包总装发布 `v0.2.0-base`）**。
+1. **用户在 CS2 编辑器中抽检并保存 Phase 2 全部 9 栋 Tier 1 英雄建筑**（均选 **`Static Object` / `Prop`** 空模板导入并保存，供 Phase 3 `ObjectSubObjects` 引用；验收通过后立即执行 Phase 2 Git 提交）。
+2. **启动 Phase 3（Tier 2 22 栋半定制建筑 + `XMUCampusBase` `104×92` 初版基础包总装发布 `v0.2.0-base`）**：
+   - 复用 2K 嘉庚 Trim Sheet（及少量定制牌匾/特色屋顶贴图）快速批量构建 22 栋 Tier 2 学院/教学/食堂楼（含联兴楼、卢嘉锡楼、南强二号、法学院、克立楼、勤业餐厅、芙蓉餐厅等）；
+   - 构建 `XMUCampusBase` 地面硬质铺装/草坪/校园路网骨架网格 + 生成精确的 `XMUCampusBase_Assembly_Guide.md` 与 `ObjectSubObjects` 坐标清单（整合 10 栋 Tier 1 含 M1 群贤楼 + 陈嘉庚铜像 + 22 栋 Tier 2 + 135 栋 Tier 3 实例化），以 `University01` 为父模板组装并打包初版 **`v0.2.0-base` `.cok`**。
+3. **随后按批次推进 7 大模块化升级包（Phase 4–6）**：U1 校门、U2 颂恩+芙蓉湖、U3 体育、U4 图书馆、U5 建南、U6 南普陀寺（固定位 `BuildingExtensionPrefab`）及 U7 世茂双子塔（自由摆放 `Sub-Building`）。

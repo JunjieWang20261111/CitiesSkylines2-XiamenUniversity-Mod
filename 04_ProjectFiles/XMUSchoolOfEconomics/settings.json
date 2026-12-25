@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUSchoolOfEconomics_LOD1_BaseColor.png": "XMUSchoolOfEconomics_BaseColor.png",
+    "XMUSchoolOfEconomics_LOD1_ControlMask.png": "XMUSchoolOfEconomics_ControlMask.png",
+    "XMUSchoolOfEconomics_LOD1_Emissive.png": "XMUSchoolOfEconomics_Emissive.png",
+    "XMUSchoolOfEconomics_LOD1_MaskMap.png": "XMUSchoolOfEconomics_MaskMap.png",
+    "XMUSchoolOfEconomics_LOD1_Normal.png": "XMUSchoolOfEconomics_Normal.png",
+    "XMUSchoolOfEconomics_LOD2_BaseColor.png": "XMUSchoolOfEconomics_BaseColor.png",
+    "XMUSchoolOfEconomics_LOD2_ControlMask.png": "XMUSchoolOfEconomics_ControlMask.png",
+    "XMUSchoolOfEconomics_LOD2_Emissive.png": "XMUSchoolOfEconomics_Emissive.png",
+    "XMUSchoolOfEconomics_LOD2_MaskMap.png": "XMUSchoolOfEconomics_MaskMap.png",
+    "XMUSchoolOfEconomics_LOD2_Normal.png": "XMUSchoolOfEconomics_Normal.png"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUScienceArtCenter_LOD1_BaseColor.png": "XMUScienceArtCenter_BaseColor.png",
+    "XMUScienceArtCenter_LOD1_ControlMask.png": "XMUScienceArtCenter_ControlMask.png",
+    "XMUScienceArtCenter_LOD1_Emissive.png": "XMUScienceArtCenter_Emissive.png",
+    "XMUScienceArtCenter_LOD1_MaskMap.png": "XMUScienceArtCenter_MaskMap.png",
+    "XMUScienceArtCenter_LOD1_Normal.png": "XMUScienceArtCenter_Normal.png",
+    "XMUScienceArtCenter_LOD2_BaseColor.png": "XMUScienceArtCenter_BaseColor.png",
+    "XMUScienceArtCenter_LOD2_ControlMask.png": "XMUScienceArtCenter_ControlMask.png",
+    "XMUScienceArtCenter_LOD2_Emissive.png": "XMUScienceArtCenter_Emissive.png",
+    "XMUScienceArtCenter_LOD2_MaskMap.png": "XMUScienceArtCenter_MaskMap.png",
+    "XMUScienceArtCenter_LOD2_Normal.png": "XMUScienceArtCenter_Normal.png"
+  }
+}

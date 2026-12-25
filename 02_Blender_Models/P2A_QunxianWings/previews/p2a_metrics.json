@@ -1,0 +1,106 @@
+{
+  "XMUNangyingHall": {
+    "main_footprint": "50.4m x 18.4m",
+    "full_bbox_m": [
+      54.83,
+      19.45,
+      14.91
+    ],
+    "lod0": {
+      "verts": 11371,
+      "faces": 7107
+    },
+    "win": {
+      "verts": 481,
+      "faces": 134,
+      "materials": 0
+    },
+    "lod1": {
+      "verts": 3232,
+      "faces": 1737,
+      "ratio_pct": 24.4
+    },
+    "lod2": {
+      "verts": 258,
+      "faces": 89
+    }
+  },
+  "XMUTonganHall": {
+    "main_footprint": "54.3m x 13.5m",
+    "full_bbox_m": [
+      62.84,
+      17.13,
+      15.42
+    ],
+    "lod0": {
+      "verts": 7785,
+      "faces": 5722
+    },
+    "win": {
+      "verts": 236,
+      "faces": 59,
+      "materials": 0
+    },
+    "lod1": {
+      "verts": 2204,
+      "faces": 1527,
+      "ratio_pct": 26.7
+    },
+    "lod2": {
+      "verts": 150,
+      "faces": 66
+    }
+  },
+  "XMUJimeiHall": {
+    "main_footprint": "53.5m x 13.5m",
+    "full_bbox_m": [
+      62.04,
+      17.13,
+      15.42
+    ],
+    "lod0": {
+      "verts": 7785,
+      "faces": 5722
+    },
+    "win": {
+      "verts": 236,
+      "faces": 59,
+      "materials": 0
+    },
+    "lod1": {
+      "verts": 2204,
+      "faces": 1527,
+      "ratio_pct": 26.7
+    },
+    "lod2": {
+      "verts": 150,
+      "faces": 66
+    }
+  },
+  "XMUYingxueHall": {
+    "main_footprint": "50.1m x 17.1m",
+    "full_bbox_m": [
+      54.53,
+      18.13,
+      14.91
+    ],
+    "lod0": {
+      "verts": 10486,
+      "faces": 6992
+    },
+    "win": {
+      "verts": 336,
+      "faces": 84,
+      "materials": 0
+    },
+    "lod1": {
+      "verts": 2887,
+      "faces": 1682,
+      "ratio_pct": 24.1
+    },
+    "lod2": {
+      "verts": 258,
+      "faces": 89
+    }
+  }
+}
