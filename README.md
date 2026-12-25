@@ -7,7 +7,8 @@
 采用 **骨架主建筑（`BuildingPrefab` + `ObjectSubObjects` 3 级资产库）+ 6 个固定位自动扩展（`BuildingExtensionPrefab`，含南普陀寺）+ 1 个大半径自由摆放地标（`Sub-Building`）** 架构，写实超大型大学数值定位（初版 **10,000** → 满级 **20,000** 学生）：
 
 - [x] **M1 先行验收模块（`v0.1.0-m1` 已实机通过，将 100% 复用至初版基础包）**：**群贤楼**（`XMUQunxianHall`，`78m×33m×21.8m`，现貌翠绿三川脊 + `_Win` 视差窗 + LOD1/2）+ 独立 Prop **陈嘉庚铜像及圆形花坛**（`XMUTanKahKeeStatue`）（详见 [M1 发布说明](./07_Build_Releases/M1_v0.1.0/RELEASE_NOTES.md)）
-- [x] **Phase 0 基准与白模（v4.1）**：并入思明校区 OSM 实测校准底图（V1.2），生成无碰撞 CS2 `104×92` 工程蓝图（[CS2_Campus_Blueprint_v4.svg](./01_Reference_Design/Campus_Master_Map/CS2_Campus_Blueprint_v4.svg)）与 `XMUCampusMassing` 全校 3D 色块白模（含南普陀寺、已校准大南校门朝向与演武场东侧主席台）
+- [x] **Phase 0 基准与白模（v4.1 已实机验收满意）**：并入思明校区 OSM 实测校准底图（V1.2），生成无碰撞 CS2 `104×92` 工程蓝图（[CS2_Campus_Blueprint_v4.svg](./01_Reference_Design/Campus_Master_Map/CS2_Campus_Blueprint_v4.svg)）与 `XMUCampusMassing` 全校 3D 色块白模（含南普陀寺、已校准大南校门朝向与演武场东侧主席台）
+- [x] **Phase 1 共享嘉庚材质与 Tier 3 八大母版库（已通过 QA 与 CS2 校验）**：生成 `2048×2048` 嘉庚共享 PBR Trim Sheet 与 8 套带 `_Win` 视差窗 + LOD1/2 的标准化校园建筑母版（`XMUKit*`，覆盖 135 栋宿舍与通用楼，详见 [P1_Tier3_Kits_Spec.md](./01_Reference_Design/P1_Tier3_Kits_Spec.md)）
 - [ ] **初版基础包（`XMUCampusBase`，`104×92` 格 · 容量 10,000）**：确定整座大学完整尺寸，以**群贤楼群 5 栋**为基础，涵盖除 7 大升级包外的全部 **167 栋**基本教学/学院/食堂/宿舍建筑（Tier 1 精雕 + Tier 2 半定制 + Tier 3 8 套嘉庚模块化母版库实例化）、全校路网与绿化骨架
 - [ ] **升级 1（`XMUGatesUpgrade` · 固定位）**：**校门建筑**（大南校门、厦大西村校门、厦大白城校门）
 - [ ] **升级 2（`XMUSongenCluster` · 固定位 · +4,500）**：**颂恩楼群**（嘉庚一~五号楼含 21 层颂恩楼 + `_Wtr` 芙蓉湖）

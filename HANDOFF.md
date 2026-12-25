@@ -1,7 +1,7 @@
 # 厦门大学 CS2 全校复刻模组 — 项目交接与多智能体协作手册（HANDOFF · v4.1）
 
 > **最后更新**：2026-12-25  
-> **当前阶段**：**v4.1 全校复刻总规划与方案 2 紧凑蓝图已锁死（含新增升级 6 南普陀寺建筑群 + 已修复大南校门朝向与演武场东侧主席台）**；M1（群贤楼 + 陈嘉庚铜像）已实机验收并归档 `v0.1.0-m1`；Phase 0 白模 `XMUCampusMassing` 已更新完毕供 CS2 二次实机确认。  
+> **当前阶段**：**Phase 0（`104×92` 紧凑白模实机满意）与 Phase 1（嘉庚 2K 共享 Trim Sheet + Tier 3 8 大标准化母版库）均已完成验收**；M1（群贤楼 + 陈嘉庚铜像）已实机验收并归档 `v0.1.0-m1`；下一步进入 **Phase 2（群贤楼群其余 4 栋 + 5 栋 Tier 1 学院地标精模）**。  
 > **适用读者**：后续接棒的单一智能体、多智能体并行团队（规划 / 建模 / 贴图 / 组装 / QA）及项目负责人。
 
 ---
@@ -71,9 +71,13 @@
    - `XMUQunxianHall`（LOD0 `9,492` → LOD1 `4,330` → LOD2 `598` 面 + `_Win` + 2K 5 贴图 + `settings.json`）；
    - `XMUTanKahKeeStatue`（LOD0 `14,628` → LOD1 `3,272` → LOD2 `246` 面 + Cycles AO 烘焙 + 2K 5 贴图）。
    - 复现命令见 [README.md](./README.md)。
-2. **全校测绘与 v4.0 CS2 蓝图（已完成并视觉验收通过）**：
-   - Astra V1.2 地图已精简并入 `01_Reference_Design/Campus_Master_Map/`（含 `src/map.osm` 与 `.gitignore` 的 `raw_refs/`）；
-   - 运行 `py 06_Scripts/generate_campus_blueprint.py` 可随时一键重新生成 `CS2_Campus_Blueprint_v4.json` 与 `CS2_Campus_Blueprint_v4.svg`。
+2. **Phase 0 全校白模与 v4.1 蓝图（已实机验收满意，`9652188`）**：
+   - Astra V1.2 地图已并入 `01_Reference_Design/Campus_Master_Map/`，`CS2_Campus_Blueprint_v4.json/.svg` 锁死 `104×92` 地块（193 处实体 + 3 校门 + 铜像，`0` 冲突）；
+   - `XMUCampusMassing` 已通过 CS2 编辑器实机验证（含大南校门 `-77.6°` 修正、演武场东侧主席台与南普陀寺升级槽位）。
+3. **Phase 1 嘉庚共享材质库与 Tier 3 八大母版库（已完成质检与背面剔除 QA）**：
+   - 主材质源：`03_Texture_Sources/Base_Kits/XMUJiagengTrim_*.png`（2048×2048 5 贴图，13 大嘉庚建筑材质区 + OpenGL 法线）；
+   - 8 套 CS2 资产目录：`04_ProjectFiles/XMUKit{AcademicComplexL,AcademicHallM,CampusBlockM,DormBarL,DormBarM,DormBarS,PavilionS,VillaXS}/`（全部含 LOD0 + `_Win` + LOD1 + LOD2 + `settings.json` + 1K 超采样 5 贴图，`pack_cs2_textures.py --validate` 8/8 PASS）；
+   - 规格书与 QA 图：`01_Reference_Design/P1_Tier3_Kits_Spec.md`、`02_Blender_Models/Base_Kits/previews/p1_01_all_8_kits_front.png` & `p1_02_all_8_kits_rear_lods.png`；双语本地化已同步至 `05_UI_Localization/`。
 
 ---
 
@@ -107,6 +111,9 @@
 - [ ] 中英双语词条已补充至 `05_UI_Localization/`。
 
 ### 5.3 立即可执行的下一步（Next Actions）
-1. **Git 里程碑基线提交**：将本次新增的 Astra V1.2 地图、`CS2_Campus_Blueprint_v4.json/.svg`、`generate_campus_blueprint.py`、v4.0 `XMU_Mod_Master_Plan.md` 与 `HANDOFF.md` 统一提交为 `docs(v4): establish full Siming campus replica blueprint and master plan`。
-2. **Phase 0（全校 `104×92` 轻量白模进游戏验尺度）**：编写 `06_Scripts/build_p0_campus_massing.py` 读取 `CS2_Campus_Blueprint_v4.json`，一键生成整座 `104×92` 思明校区色块体量白模（区分初版 167 栋与 6 大升级槽位）导入 CS2 实机确认地图平整度、尺度感与接路效果。
-3. **Phase 1（启动初版基础包制作）**：并行启动 **嘉庚建筑共享 Trim Sheet + Tier 3 8 套母版库** 与 **群贤楼群其余 4 栋（囊萤/同安/集美/映雪）** 的参考图核验与精模制作。
+1. **Git 提交 Phase 1 成果**：提交 `generate_p1_jiageng_trimsheet.py`、`build_p1_tier3_kits.py`、8 套 `XMUKit*` CS2 资产、`XMUTier3Kits_Master.blend`、QA 图与本地化更新。
+2. **启动 Phase 2（初版基础包 Tier 1 英雄建筑精雕 — 共 9 栋待建，群贤楼与铜像直接复用 M1）**：
+   - **子批次 2A（群贤楼群 4 翼楼）**：`囊萤楼`、`同安楼`、`集美楼`、`映雪楼`（风格与 M1 群贤楼一脉相承：白花岗岩券廊 + 翠绿/暖红嘉庚歇山顶）；
+   - **子批次 2B（公共与学院 5 大地标）**：`科学艺术中心`、`经济学院`、`化学楼`、`化学报告厅`、`人类博物馆`。
+   - *(注：遵循既定协作约定，进入每栋 Hero 精雕前先向用户列出所需实景参考视角清单，或直接基于公开资料+校方导览图先出白模/初稿供用户审校！)*
+3. **随后进入 Phase 3（Tier 2 22 栋半定制楼复用 2K 嘉庚 Trim Sheet + `XMUCampusBase` 初版基础包总装发布 `v0.2.0-base`）**。
