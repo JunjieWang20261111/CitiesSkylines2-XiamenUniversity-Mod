@@ -10,6 +10,7 @@
 *.pur
 *.cok
 *.cok.cid
+*.Prefab.bak
 03_Texture_Sources/**/*.png
 03_Texture_Sources/**/*.tga
 03_Texture_Sources/**/*.tif

@@ -10,7 +10,7 @@
 - [x] **Phase 0 基准与白模（v4.1 已实机验收满意）**：并入思明校区 OSM 实测校准底图（V1.2），生成无碰撞 CS2 `104×92` 工程蓝图（[CS2_Campus_Blueprint_v4.svg](./01_Reference_Design/Campus_Master_Map/CS2_Campus_Blueprint_v4.svg)）与 `XMUCampusMassing` 全校 3D 色块白模（含南普陀寺、已校准大南校门朝向与演武场东侧主席台）
 - [x] **Phase 1 共享嘉庚材质与 Tier 3 八大母版库（已实机抽检保存）**：生成 `2048×2048` 嘉庚共享 PBR Trim Sheet 与 8 套带 `_Win` 视差窗 + LOD1/2 的标准化校园建筑母版（`XMUKit*`，覆盖 135 栋宿舍与通用楼，详见 [P1_Tier3_Kits_Spec.md](./01_Reference_Design/P1_Tier3_Kits_Spec.md)）
 - [x] **Phase 2 初版基础包 9 栋 Tier 1 英雄建筑精雕（9/9 校验 `0 error(s)` + Cycles 背面剔除视觉 QA 通过）**：含群贤四翼（`XMUNangyingHall`、`XMUTonganHall`、`XMUJimeiHall`、`XMUYingxueHall`）及五大公共与学院地标（`XMUScienceArtCenter`、`XMUAnthropologyMuseum`、`XMUSchoolOfEconomics`、`XMUChemistryBuilding`、`XMUChemistryLectureHall`），均配 2K 5 贴图、`_Win`/`_Gls`、LOD1/2 与中英双语本地化
-- [ ] **Phase 3 初版基础包总装（`XMUCampusBase`，`104×92` 格 · 容量 10,000）**：完成 22 栋 Tier 2 半定制学院/食堂楼并与全部 Tier 1（10 栋含群贤 5 栋 + 铜像）+ Tier 3（135 栋实例化）合装为 `v0.2.0-base` 基础包（共 **167 栋**建筑 + 全校路网与绿化骨架）
+- [x] **Phase 3 初版基础包已实机验收发布（`v0.2.0-base` · `XMUCampusBase`，`104×92` 格 · 容量 10,000）**：完成 `XMUCampusBase` 无闪烁校园骨架（移除 `Z=0` 假草坪、铺装抬升 `≥12cm` 配落地裙边 + 化学湖 `_Wtr`）、4 组 Tier 2 半定制片区群（22 栋）与 4 组 Tier 3 片区群（135 栋），全库 28 资产 `emis_max = 0`，经自动化总装脚本（[apply_p3_campus_base_prefab.py](./06_Scripts/apply_p3_campus_base_prefab.py)）合装导出 `155.76 MB` `XMUCampusBase.cok` 并通过 CS2 沙盒实机验收（详见 [Base_v0.2.0 发布说明](./07_Build_Releases/Base_v0.2.0/RELEASE_NOTES.md)）
 - [ ] **升级 1（`XMUGatesUpgrade` · 固定位）**：**校门建筑**（大南校门、厦大西村校门、厦大白城校门）
 - [ ] **升级 2（`XMUSongenCluster` · 固定位 · +4,500）**：**颂恩楼群**（嘉庚一~五号楼含 21 层颂恩楼 + `_Wtr` 芙蓉湖）
 - [ ] **升级 3（`XMUSportsComplex` · 固定位 · +1,000）**：**体育建筑**（明培体育馆、王清明游泳馆、蓝跑道演武场、上弦场）

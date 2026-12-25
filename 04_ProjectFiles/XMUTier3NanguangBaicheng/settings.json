@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUTier3NanguangBaicheng_LOD1_BaseColor.png": "XMUTier3NanguangBaicheng_BaseColor.png",
+    "XMUTier3NanguangBaicheng_LOD1_ControlMask.png": "XMUTier3NanguangBaicheng_ControlMask.png",
+    "XMUTier3NanguangBaicheng_LOD1_Emissive.png": "XMUTier3NanguangBaicheng_Emissive.png",
+    "XMUTier3NanguangBaicheng_LOD1_MaskMap.png": "XMUTier3NanguangBaicheng_MaskMap.png",
+    "XMUTier3NanguangBaicheng_LOD1_Normal.png": "XMUTier3NanguangBaicheng_Normal.png",
+    "XMUTier3NanguangBaicheng_LOD2_BaseColor.png": "XMUTier3NanguangBaicheng_BaseColor.png",
+    "XMUTier3NanguangBaicheng_LOD2_ControlMask.png": "XMUTier3NanguangBaicheng_ControlMask.png",
+    "XMUTier3NanguangBaicheng_LOD2_Emissive.png": "XMUTier3NanguangBaicheng_Emissive.png",
+    "XMUTier3NanguangBaicheng_LOD2_MaskMap.png": "XMUTier3NanguangBaicheng_MaskMap.png",
+    "XMUTier3NanguangBaicheng_LOD2_Normal.png": "XMUTier3NanguangBaicheng_Normal.png"
+  }
+}

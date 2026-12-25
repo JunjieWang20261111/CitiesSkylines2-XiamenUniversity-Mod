@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUTier3North_LOD1_BaseColor.png": "XMUTier3North_BaseColor.png",
+    "XMUTier3North_LOD1_ControlMask.png": "XMUTier3North_ControlMask.png",
+    "XMUTier3North_LOD1_Emissive.png": "XMUTier3North_Emissive.png",
+    "XMUTier3North_LOD1_MaskMap.png": "XMUTier3North_MaskMap.png",
+    "XMUTier3North_LOD1_Normal.png": "XMUTier3North_Normal.png",
+    "XMUTier3North_LOD2_BaseColor.png": "XMUTier3North_BaseColor.png",
+    "XMUTier3North_LOD2_ControlMask.png": "XMUTier3North_ControlMask.png",
+    "XMUTier3North_LOD2_Emissive.png": "XMUTier3North_Emissive.png",
+    "XMUTier3North_LOD2_MaskMap.png": "XMUTier3North_MaskMap.png",
+    "XMUTier3North_LOD2_Normal.png": "XMUTier3North_Normal.png"
+  }
+}

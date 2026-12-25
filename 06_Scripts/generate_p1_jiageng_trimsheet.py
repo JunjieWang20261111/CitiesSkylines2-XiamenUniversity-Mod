@@ -265,11 +265,11 @@ def main():
     grad = 0.55 + 0.45 * np.sin((yy / H) * np.pi)
     t = grad * (0.95 + (n_fine - 0.5) * 0.08)
     rgb = np.stack([168 * t, 152 * t, 134 * t], axis=-1)
-    # Subtle warm corridor ceiling lights + recessed dorm door hint in _Emissive
-    lamp = np.exp(-(((yy - H * 0.22) / 55.0) ** 2)) * (0.45 + 0.55 * np.cos((xx / W) * 4 * np.pi) ** 2)
-    em = np.stack([165 * lamp, 124 * lamp, 68 * lamp], axis=-1)
+    # CS2 v1.7.0f1 rule: keep _Emissive pure black (0,0,0) on StaticObject kits so
+    # daytime never glows under CS2's 24/7 DecorativeLight (Intensity=5.0) default;
+    # night illumination is driven natively by _Win.fbx parallax windows.
     hmap = np.full((H, W), 0.45, dtype=np.float32) + (n_fine - 0.5) * 0.06
-    put_region(0.75, 0.25, 1.0, 0.50, rgb, hmap, gloss=34, snow_rm=255, em=em)
+    put_region(0.75, 0.25, 1.0, 0.50, rgb, hmap, gloss=34, snow_rm=255)
 
     # ------------------------------------------------------------------
     # 10. RIDGE_SWALLOWTAIL (u: 0.00..0.25, v: 0.00..0.25) -> 512x512 px
@@ -319,10 +319,7 @@ def main():
     t = np.where(rib, 1.04, 0.86) * (0.95 + (n_fine - 0.5) * 0.08)
     rgb = np.stack([152 * t, 54 * t, 42 * t], axis=-1)
     hmap = np.where(rib, 0.70, 0.42)
-    em = np.zeros((H, W, 3), dtype=np.float32)
-    glow = (yy > H - 80)
-    em[glow] = (46, 30, 14)
-    put_region(0.50, 0.0, 0.75, 0.25, rgb, hmap, coat=12, gloss=70, snow_rm=255, em=em)
+    put_region(0.50, 0.0, 0.75, 0.25, rgb, hmap, coat=12, gloss=70, snow_rm=255)
 
     # ------------------------------------------------------------------
     # 13. DARK_METAL (u: 0.75..1.00, v: 0.00..0.25) -> 512x512 px
@@ -338,6 +335,7 @@ def main():
     put_region(0.75, 0.0, 1.0, 0.25, rgb, hmap, metal=175, gloss=138, snow_rm=255)
 
     # Compute OpenGL +Y normal map from unified heightfield
+    assert int(emis.max()) == 0, f"Phase 1 Trim Sheet _Emissive must be pure black, got max={emis.max()}"
     normal = height_to_opengl_normal(height, strength=3.4)
 
     master_imgs = {

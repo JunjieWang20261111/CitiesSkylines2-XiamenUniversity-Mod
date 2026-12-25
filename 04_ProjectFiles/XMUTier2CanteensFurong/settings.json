@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUTier2CanteensFurong_LOD1_BaseColor.png": "XMUTier2CanteensFurong_BaseColor.png",
+    "XMUTier2CanteensFurong_LOD1_ControlMask.png": "XMUTier2CanteensFurong_ControlMask.png",
+    "XMUTier2CanteensFurong_LOD1_Emissive.png": "XMUTier2CanteensFurong_Emissive.png",
+    "XMUTier2CanteensFurong_LOD1_MaskMap.png": "XMUTier2CanteensFurong_MaskMap.png",
+    "XMUTier2CanteensFurong_LOD1_Normal.png": "XMUTier2CanteensFurong_Normal.png",
+    "XMUTier2CanteensFurong_LOD2_BaseColor.png": "XMUTier2CanteensFurong_BaseColor.png",
+    "XMUTier2CanteensFurong_LOD2_ControlMask.png": "XMUTier2CanteensFurong_ControlMask.png",
+    "XMUTier2CanteensFurong_LOD2_Emissive.png": "XMUTier2CanteensFurong_Emissive.png",
+    "XMUTier2CanteensFurong_LOD2_MaskMap.png": "XMUTier2CanteensFurong_MaskMap.png",
+    "XMUTier2CanteensFurong_LOD2_Normal.png": "XMUTier2CanteensFurong_Normal.png"
+  }
+}

@@ -1,0 +1,515 @@
+[
+  {
+    "asset": "XMUQunxianHall",
+    "unity_x": 210.89,
+    "unity_y": 0.0,
+    "unity_z": 59.28,
+    "unity_rot_y_deg": 16.0,
+    "quat_xyzw": [
+      0.0,
+      0.139173,
+      0.0,
+      0.990268
+    ],
+    "world_x": [
+      -248.66,
+      -166.78
+    ],
+    "world_y_bl": [
+      -67.1,
+      -22.39
+    ],
+    "world_z": [
+      -0.0,
+      23.82
+    ],
+    "oob": false,
+    "note": "M1 Qunxian Hall (flush with Tongan/Jimei & Qunxian Plaza)"
+  },
+  {
+    "asset": "XMUTanKahKeeStatue",
+    "unity_x": 216.3,
+    "unity_y": 0.0,
+    "unity_z": 78.5,
+    "unity_rot_y_deg": 16.0,
+    "quat_xyzw": [
+      0.0,
+      0.139173,
+      0.0,
+      0.990268
+    ],
+    "world_x": [
+      -221.8,
+      -210.8
+    ],
+    "world_y_bl": [
+      -84.0,
+      -73.0
+    ],
+    "world_z": [
+      -0.0,
+      5.31
+    ],
+    "oob": false,
+    "note": "M1 Tan Kah Kee Bronze Statue facing SSW"
+  },
+  {
+    "asset": "XMUNangyingHall",
+    "unity_x": 352.5,
+    "unity_y": 0.0,
+    "unity_z": 11.4,
+    "unity_rot_y_deg": 15.1,
+    "quat_xyzw": [
+      0.0,
+      0.131391,
+      0.0,
+      0.991331
+    ],
+    "world_x": [
+      -379.58,
+      -323.75
+    ],
+    "world_y_bl": [
+      -27.32,
+      4.52
+    ],
+    "world_z": [
+      -0.0,
+      14.91
+    ],
+    "oob": false,
+    "note": "P2A Nangying Hall (Qunxian West Anchor)"
+  },
+  {
+    "asset": "XMUTonganHall",
+    "unity_x": 285.4,
+    "unity_y": 0.0,
+    "unity_z": 27.2,
+    "unity_rot_y_deg": 16.3,
+    "quat_xyzw": [
+      0.0,
+      0.141765,
+      0.0,
+      0.9899
+    ],
+    "world_x": [
+      -316.6,
+      -255.21
+    ],
+    "world_y_bl": [
+      -43.5,
+      -10.9
+    ],
+    "world_z": [
+      -0.0,
+      15.42
+    ],
+    "oob": false,
+    "note": "P2A Tongan Hall (Qunxian West Inner)"
+  },
+  {
+    "asset": "XMUJimeiHall",
+    "unity_x": 129.4,
+    "unity_y": 0.0,
+    "unity_z": 70.7,
+    "unity_rot_y_deg": 15.5,
+    "quat_xyzw": [
+      0.0,
+      0.134851,
+      0.0,
+      0.990866
+    ],
+    "world_x": [
+      -160.28,
+      -99.48
+    ],
+    "world_y_bl": [
+      -86.54,
+      -54.86
+    ],
+    "world_z": [
+      -0.0,
+      15.42
+    ],
+    "oob": false,
+    "note": "P2A Jimei Hall (Lu Xun Memorial Hall)"
+  },
+  {
+    "asset": "XMUYingxueHall",
+    "unity_x": 65.5,
+    "unity_y": 0.0,
+    "unity_z": 93.9,
+    "unity_rot_y_deg": 16.5,
+    "quat_xyzw": [
+      0.0,
+      0.143493,
+      0.0,
+      0.989651
+    ],
+    "world_x": [
+      -93.96,
+      -38.7
+    ],
+    "world_y_bl": [
+      -109.68,
+      -78.12
+    ],
+    "world_z": [
+      -0.0,
+      14.91
+    ],
+    "oob": false,
+    "note": "P2A Yingxue Hall (Qunxian East Anchor)"
+  },
+  {
+    "asset": "XMUScienceArtCenter",
+    "unity_x": -40.63,
+    "unity_y": 0.0,
+    "unity_z": 106.56,
+    "unity_rot_y_deg": 14.0,
+    "quat_xyzw": [
+      0.0,
+      0.121869,
+      0.0,
+      0.992546
+    ],
+    "world_x": [
+      -15.47,
+      98.97
+    ],
+    "world_y_bl": [
+      -132.89,
+      -62.82
+    ],
+    "world_z": [
+      -0.0,
+      25.35
+    ],
+    "oob": false,
+    "note": "P2B Science & Art Center (Enming Building)"
+  },
+  {
+    "asset": "XMUAnthropologyMuseum",
+    "unity_x": -81.4,
+    "unity_y": 0.0,
+    "unity_z": 150.7,
+    "unity_rot_y_deg": 172.1,
+    "quat_xyzw": [
+      0.0,
+      0.997625,
+      0.0,
+      0.068886
+    ],
+    "world_x": [
+      55.05,
+      107.75
+    ],
+    "world_y_bl": [
+      -164.0,
+      -137.4
+    ],
+    "world_z": [
+      -0.0,
+      15.94
+    ],
+    "oob": false,
+    "note": "P2B Museum of Anthropology (5-arch portico North)"
+  },
+  {
+    "asset": "XMUSchoolOfEconomics",
+    "unity_x": 333.52,
+    "unity_y": 0.0,
+    "unity_z": -179.87,
+    "unity_rot_y_deg": -10.7,
+    "quat_xyzw": [
+      0.0,
+      -0.093239,
+      0.0,
+      0.995644
+    ],
+    "world_x": [
+      -393.63,
+      -277.84
+    ],
+    "world_y_bl": [
+      140.46,
+      222.99
+    ],
+    "world_z": [
+      -0.0,
+      24.47
+    ],
+    "oob": false,
+    "note": "P2B School of Economics Complex"
+  },
+  {
+    "asset": "XMUChemistryBuilding",
+    "unity_x": 266.5,
+    "unity_y": 0.0,
+    "unity_z": -89.5,
+    "unity_rot_y_deg": -10.4,
+    "quat_xyzw": [
+      0.0,
+      -0.090633,
+      0.0,
+      0.995884
+    ],
+    "world_x": [
+      -344.11,
+      -189.13
+    ],
+    "world_y_bl": [
+      61.25,
+      124.47
+    ],
+    "world_z": [
+      -0.0,
+      23.14
+    ],
+    "oob": false,
+    "note": "P2B Chemistry Building (College of Chemistry)"
+  },
+  {
+    "asset": "XMUChemistryLectureHall",
+    "unity_x": 319.07,
+    "unity_y": 0.0,
+    "unity_z": -37.53,
+    "unity_rot_y_deg": -74.1,
+    "quat_xyzw": [
+      0.0,
+      -0.602512,
+      0.0,
+      0.79811
+    ],
+    "world_x": [
+      -348.86,
+      -293.92
+    ],
+    "world_y_bl": [
+      7.34,
+      55.53
+    ],
+    "world_z": [
+      -0.0,
+      14.51
+    ],
+    "oob": false,
+    "note": "P2B Chemistry Lecture Hall (5-gable front ESE)"
+  },
+  {
+    "asset": "XMUTier2WestAcademic",
+    "unity_x": 0.0,
+    "unity_y": 0.0,
+    "unity_z": 0.0,
+    "unity_rot_y_deg": 0.0,
+    "quat_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_x": [
+      -388.38,
+      -100.31
+    ],
+    "world_y_bl": [
+      -42.54,
+      187.91
+    ],
+    "world_z": [
+      -0.0,
+      24.55
+    ],
+    "oob": false,
+    "note": "P3 Tier 2 West Academic (6 buildings)"
+  },
+  {
+    "asset": "XMUTier2NanqiangCore",
+    "unity_x": 0.0,
+    "unity_y": 0.0,
+    "unity_z": 0.0,
+    "unity_rot_y_deg": 0.0,
+    "quat_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_x": [
+      -170.73,
+      218.33
+    ],
+    "world_y_bl": [
+      -87.43,
+      152.86
+    ],
+    "world_z": [
+      -0.0,
+      24.85
+    ],
+    "oob": false,
+    "note": "P3 Tier 2 Nanqiang & Core (5 buildings)"
+  },
+  {
+    "asset": "XMUTier2NorthGuoguang",
+    "unity_x": 0.0,
+    "unity_y": 0.0,
+    "unity_z": 0.0,
+    "unity_rot_y_deg": 0.0,
+    "quat_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_x": [
+      -58.72,
+      101.26
+    ],
+    "world_y_bl": [
+      178.29,
+      357.42
+    ],
+    "world_z": [
+      -0.0,
+      24.4
+    ],
+    "oob": false,
+    "note": "P3 Tier 2 North Guoguang & Science (6 buildings)"
+  },
+  {
+    "asset": "XMUTier2CanteensFurong",
+    "unity_x": 0.0,
+    "unity_y": 0.0,
+    "unity_z": 0.0,
+    "unity_rot_y_deg": 0.0,
+    "quat_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_x": [
+      103.22,
+      343.01
+    ],
+    "world_y_bl": [
+      -158.21,
+      194.56
+    ],
+    "world_z": [
+      -0.0,
+      16.9
+    ],
+    "oob": false,
+    "note": "P3 Tier 2 Canteens & Furong 3 (5 buildings)"
+  },
+  {
+    "asset": "XMUTier3North",
+    "unity_x": 0.0,
+    "unity_y": 0.0,
+    "unity_z": 0.0,
+    "unity_rot_y_deg": 0.0,
+    "quat_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_x": [
+      -72.91,
+      283.91
+    ],
+    "world_y_bl": [
+      200.16,
+      360.22
+    ],
+    "world_z": [
+      -0.0,
+      21.95
+    ],
+    "oob": false,
+    "note": "P3 Tier 3 North Belt (48 buildings)"
+  },
+  {
+    "asset": "XMUTier3CoreEast",
+    "unity_x": 0.0,
+    "unity_y": 0.0,
+    "unity_z": 0.0,
+    "unity_rot_y_deg": 0.0,
+    "quat_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_x": [
+      -407.81,
+      340.4
+    ],
+    "world_y_bl": [
+      -350.08,
+      261.02
+    ],
+    "world_z": [
+      -0.0,
+      22.33
+    ],
+    "oob": false,
+    "note": "P3 Tier 3 Core & Qinye East (27 buildings)"
+  },
+  {
+    "asset": "XMUTier3FurongShijing",
+    "unity_x": 0.0,
+    "unity_y": 0.0,
+    "unity_z": 0.0,
+    "unity_rot_y_deg": 0.0,
+    "quat_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_x": [
+      216.94,
+      407.56
+    ],
+    "world_y_bl": [
+      -294.3,
+      43.28
+    ],
+    "world_z": [
+      -0.0,
+      22.68
+    ],
+    "oob": false,
+    "note": "P3 Tier 3 Furong & Shijing (40 buildings)"
+  },
+  {
+    "asset": "XMUTier3NanguangBaicheng",
+    "unity_x": 0.0,
+    "unity_y": 0.0,
+    "unity_z": 0.0,
+    "unity_rot_y_deg": 0.0,
+    "quat_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_x": [
+      156.43,
+      313.68
+    ],
+    "world_y_bl": [
+      -318.42,
+      -145.09
+    ],
+    "world_z": [
+      0.0,
+      22.33
+    ],
+    "oob": false,
+    "note": "P3 Tier 3 Nanguang & Baicheng (20 buildings)"
+  }
+]

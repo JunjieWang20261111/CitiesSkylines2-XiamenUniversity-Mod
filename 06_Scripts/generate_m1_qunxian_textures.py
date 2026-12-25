@@ -11,14 +11,14 @@ University's Qunxian Hall verified from 21 curated real-world photographs:
     hanging lotus lantern brackets, and blue-white gable pendant
   - Crisp KaiTi stone plaque ("賢 群") & circular central medallion
   - Terracotta square tiles for the North flat-roof annex + snow-masked shaded arcades
-  - Tasteful warm architectural night lighting in _Emissive
+  - Strict pure-black _Emissive (max == 0) per CS2 v1.7.0f1 Static Object law; night windows use native _Win.fbx!
 
 Outputs (both to 04_ProjectFiles/XMUQunxianHall and backup in 03_Texture_Sources):
   XMUQunxianHall_BaseColor.png   (RGBA, Opacity in A)
   XMUQunxianHall_Normal.png      (RGB, OpenGL +Y)
   XMUQunxianHall_MaskMap.png     (R=Metallic, G=Coat, B=0, A=Glossiness)
   XMUQunxianHall_ControlMask.png (RGB=ColorMask=0, A=SnowRemove: 255=No Snow)
-  XMUQunxianHall_Emissive.png    (RGB, Night Illumination)
+  XMUQunxianHall_Emissive.png    (RGB, Pure Black max==0; night light via _Win.fbx)
 """
 
 import os
@@ -301,18 +301,18 @@ def build_textures():
     font_kai_sm = load_font([r"C:\Windows\Fonts\STKAITI.TTF", r"C:\Windows\Fonts\simkai.ttf"], 28)
 
     # Right-to-left: "賢" on left, "群" on right (verified from photo 03!)
-    d7.text((120, 52), "賢", font=font_kai_big, fill=(176, 146, 62))
-    d7.text((262, 52), "群", font=font_kai_big, fill=(176, 146, 62))
+    # Crisp engraved shadow + gilded gold calligraphy for clean daylight legibility without emissive bloom
+    d7.text((123, 55), "賢", font=font_kai_big, fill=(84, 68, 32))
+    d7.text((265, 55), "群", font=font_kai_big, fill=(84, 68, 32))
+    d7.text((120, 52), "賢", font=font_kai_big, fill=(176, 138, 44))
+    d7.text((262, 52), "群", font=font_kai_big, fill=(176, 138, 44))
     # Tiny vertical side seals matching photo 03 ("民國十年" right, "林文慶" left)
     for idx_ch, ch in enumerate("民國十年"):
-        d7.text((434, 48 + idx_ch * 34), ch, font=font_kai_sm, fill=(112, 104, 86))
+        d7.text((434, 48 + idx_ch * 34), ch, font=font_kai_sm, fill=(96, 88, 72))
     for idx_ch, ch in enumerate("林文慶"):
-        d7.text((52, 62 + idx_ch * 38), ch, font=font_kai_sm, fill=(112, 104, 86))
+        d7.text((52, 62 + idx_ch * 38), ch, font=font_kai_sm, fill=(96, 88, 72))
 
-    # Subtle warm gallery spotlight on the "賢 群" plaque at night
-    de7.rectangle([34, 36, 478, 220], fill=(56, 42, 20))
-    de7.text((120, 52), "賢", font=font_kai_big, fill=(160, 122, 52))
-    de7.text((262, 52), "群", font=font_kai_big, fill=(160, 122, 52))
+    # CS2 v1.7.0f1 Zero-Emissive Law: keep em_r7 pure black (0,0,0) so plaque never blooms in daylight!
 
     # 7b. MEDALLION [0:256, 256:512] -> Circular antique bronze emblem above central arch
     d7.rectangle([0, 256, 256, 512], fill=(206, 200, 184))
@@ -357,10 +357,8 @@ def build_textures():
     base[1792:2048, 1536:2048, 2] = np.clip(144 + (ns - 0.5) * 12, 0, 255).astype(np.uint8)
     height[1792:2048, 1536:2048] = 0.50 + (ns - 0.5) * 0.04
     snow_rm[1792:2048, 1536:2048] = 255  # Deep shaded arcades & eave undersides NEVER get snow!
-    # Warm inviting evening corridor/arcade illumination
-    emis[1792:2048, 1536:2048, 0] = 68
-    emis[1792:2048, 1536:2048, 1] = 48
-    emis[1792:2048, 1536:2048, 2] = 22
+    # CS2 v1.7.0f1 Zero-Emissive Law: keep arcade emissive at (0,0,0) so Static Object stays 100% dark by day!
+    assert int(emis.max()) == 0, f"Emissive must be pure black (0), got max={emis.max()}"
 
     # =========================================================================
     # COMPILE ALL 5 OFFICIAL CS2 PBR MAPS

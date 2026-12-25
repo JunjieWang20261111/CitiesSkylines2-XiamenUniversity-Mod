@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUTier2WestAcademic_LOD1_BaseColor.png": "XMUTier2WestAcademic_BaseColor.png",
+    "XMUTier2WestAcademic_LOD1_ControlMask.png": "XMUTier2WestAcademic_ControlMask.png",
+    "XMUTier2WestAcademic_LOD1_Emissive.png": "XMUTier2WestAcademic_Emissive.png",
+    "XMUTier2WestAcademic_LOD1_MaskMap.png": "XMUTier2WestAcademic_MaskMap.png",
+    "XMUTier2WestAcademic_LOD1_Normal.png": "XMUTier2WestAcademic_Normal.png",
+    "XMUTier2WestAcademic_LOD2_BaseColor.png": "XMUTier2WestAcademic_BaseColor.png",
+    "XMUTier2WestAcademic_LOD2_ControlMask.png": "XMUTier2WestAcademic_ControlMask.png",
+    "XMUTier2WestAcademic_LOD2_Emissive.png": "XMUTier2WestAcademic_Emissive.png",
+    "XMUTier2WestAcademic_LOD2_MaskMap.png": "XMUTier2WestAcademic_MaskMap.png",
+    "XMUTier2WestAcademic_LOD2_Normal.png": "XMUTier2WestAcademic_Normal.png"
+  }
+}

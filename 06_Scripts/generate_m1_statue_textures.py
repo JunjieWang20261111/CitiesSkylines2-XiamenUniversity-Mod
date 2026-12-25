@@ -9,8 +9,8 @@ Upgraded from v1 based on in-game CS2 visual review:
        - Warm luminous weathered bronze-gray BaseColor (158, 150, 134) -> (68, 64, 54) in crevices
        - Realistic oxidized Metallic ~ 102 (0.40) so diffuse sunlight reveals all sculpture detail
        - AO-modulated satin Glossiness ~ 92..146 for subtle sunlit bronze highlights
-  3. True metallic gilded gold lettering on granite pedestal (Metallic=215, Gloss=178)
-     with restrained night-only _Emissive (zero daytime neon glare!)
+  3. True metallic gilded gold lettering on granite pedestal (Metallic=210, Gloss=178)
+     with pure-black _Emissive (max == 0) per CS2 v1.7.0f1 Static Object law (zero daytime glare!)
   4. Richer, more natural crimson flowerbed & dark manicured boxwood hedge
 """
 
@@ -97,8 +97,8 @@ def build_statue_textures():
 
     gold_col = (214, 178, 72)
     gold_shadow = (76, 62, 26)
-    # Restrained gentle warm accent (no harsh daytime neon bloom!)
-    gold_glow = (46, 36, 14)
+    # CS2 v1.7.0f1 Zero-Emissive Law: pure black (0,0,0) prevents 24/7 DecorativeLight daytime bloom!
+    gold_glow = (0, 0, 0)
 
     def draw_centered(draw_obj, y, text, font, fill, shadow=None):
         bbox = draw_obj.textbbox((0, 0), text, font=font)
@@ -249,6 +249,7 @@ def build_statue_textures():
     ctrl_rgba = np.zeros((SIZE, SIZE, 4), dtype=np.uint8)
     ctrl_rgba[:, :, 3] = snow_rm
 
+    assert int(emis.max()) == 0, f"Emissive must be pure black (0), got max={emis.max()}"
     outputs = {
         f"{ASSET_NAME}_BaseColor.png": Image.fromarray(base, mode="RGBA"),
         f"{ASSET_NAME}_Normal.png": Image.fromarray(normal_rgb, mode="RGB"),
