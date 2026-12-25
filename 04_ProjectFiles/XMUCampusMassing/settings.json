@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUCampusMassing_LOD1_BaseColor.png": "XMUCampusMassing_BaseColor.png",
+    "XMUCampusMassing_LOD1_ControlMask.png": "XMUCampusMassing_ControlMask.png",
+    "XMUCampusMassing_LOD1_Emissive.png": "XMUCampusMassing_Emissive.png",
+    "XMUCampusMassing_LOD1_MaskMap.png": "XMUCampusMassing_MaskMap.png",
+    "XMUCampusMassing_LOD1_Normal.png": "XMUCampusMassing_Normal.png",
+    "XMUCampusMassing_LOD2_BaseColor.png": "XMUCampusMassing_BaseColor.png",
+    "XMUCampusMassing_LOD2_ControlMask.png": "XMUCampusMassing_ControlMask.png",
+    "XMUCampusMassing_LOD2_Emissive.png": "XMUCampusMassing_Emissive.png",
+    "XMUCampusMassing_LOD2_MaskMap.png": "XMUCampusMassing_MaskMap.png",
+    "XMUCampusMassing_LOD2_Normal.png": "XMUCampusMassing_Normal.png"
+  }
+}

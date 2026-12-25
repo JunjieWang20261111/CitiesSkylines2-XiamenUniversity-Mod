@@ -36,6 +36,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
 MAP_DIR = PROJECT_ROOT / "01_Reference_Design" / "Campus_Master_Map"
 SRC_SVG = MAP_DIR / "厦门大学思明校区.svg"
+SRC_OSM = MAP_DIR / "src" / "map.osm"
 OUT_JSON = MAP_DIR / "CS2_Campus_Blueprint_v4.json"
 OUT_SVG = MAP_DIR / "CS2_Campus_Blueprint_v4.svg"
 
@@ -138,12 +139,29 @@ NAMED_META = {
     "b-560033574":    ("南光楼", "U5_Jiannan", 1),
 }
 
-# Upgrade 1: 3 Gates (map SVG coordinates)
+# Upgrade 1: 3 Gates (map SVG coordinates + exact gate-lintel angle perpendicular to entering road!)
+# Verified from map.osm WAY 167145464 (Siming South Rd = +22.4 deg -> Danan Gate spans perpendicular at -67.6 deg)
+# and WAY 1362798450 (Xicun Gatehouse = -62.4 deg) and Huandao South Rd (+10.0 deg -> Baicheng Gate = +10.0 deg).
 GATES_SRC = [
-    ("gate_danan",    "大南校门",     572.0,  819.0, 24.0),
-    ("gate_xicun",    "厦大西村校门", 158.0, 1016.0, -78.0),
+    ("gate_danan",    "大南校门",     572.0,  819.0, -67.6),
+    ("gate_xicun",    "厦大西村校门", 158.0, 1016.0, -62.4),
     ("gate_baicheng", "厦大白城校门", 1035.0, 1484.0, 10.0),
 ]
+
+# Upgrade 6 (Fixed-Position Extension): Nanputuo Temple OSM ways (sourced directly from map.osm)
+NANPUTUO_OSM_META = {
+    "164548741":  ("南普陀放生池(_Wtr)", "water"),
+    "1520559236": ("西万寿塔",           "pagoda"),
+    "1520559235": ("东万寿塔",           "pagoda"),
+    "1520559242": ("南普陀山门亭",       "building"),
+    "164548745":  ("天王殿",             "building"),
+    "164548747":  ("大雄宝殿",           "building"),
+    "164548749":  ("大悲殿",             "building"),
+    "1593601205": ("东厢房/禅堂",        "building"),
+    "164548742":  ("西厢房/佛学院",      "building"),
+    "164548743":  ("藏经阁(西)",         "building"),
+    "164548744":  ("藏经阁(东)",         "building"),
+}
 
 STATUE_SRC = (331.6, 1100.4)  # Tan Kah Kee Statue in map SVG coords
 
@@ -289,6 +307,46 @@ def assign_kit_archetype(length: float, width: float, area: float, district: str
     return "Kit_CampusVilla_XS"
 
 
+def load_nanputuo_from_osm() -> list[dict]:
+    """Load exact WGS84 Nanputuo Temple halls, twin pagodas & Fangsheng Pond from map.osm."""
+    r = ET.parse(SRC_OSM)
+    lat0 = math.radians(24.439)
+    m_per_deg_lat = 111132.92 - 559.82 * math.cos(2 * lat0) + 1.175 * math.cos(4 * lat0)
+    m_per_deg_lon = 111412.84 * math.cos(lat0) - 93.5 * math.cos(3 * lat0)
+    ll = {w.get("id"): (float(w.get("lon")), float(w.get("lat"))) for w in r.findall("node")}
+    p = {nid: ((lon - 118.087) * m_per_deg_lon, (24.449 - lat) * m_per_deg_lat) for nid, (lon, lat) in ll.items()}
+    out = []
+    for w in r.findall("way"):
+        wid = w.get("id")
+        if wid not in NANPUTUO_OSM_META:
+            continue
+        nds = [n.get("ref") for n in w.findall("nd")]
+        mpts = [p[n] for n in nds if n in p]
+        if len(mpts) >= 2 and math.hypot(mpts[0][0] - mpts[-1][0], mpts[0][1] - mpts[-1][1]) < 1e-4:
+            mpts = mpts[:-1]
+        if len(mpts) < 3:
+            continue
+        mcx, mcy = poly_centroid(mpts)
+        rpts = [rot_map(x, y) for x, y in mpts]
+        rcx, rcy = rot_map(mcx, mcy)
+        cname, ckind = NANPUTUO_OSM_META[wid]
+        out.append({
+            "id": f"npt-{wid}",
+            "name": cname,
+            "pack": "U6_Nanputuo",
+            "tier": 1,
+            "kind": ckind,
+            "rigid_group": "GRP_NANPUTUO",
+            "district": "南普陀寺升级区",
+            "map_center": (mcx, mcy),
+            "rpts": rpts,
+            "rcx": rcx,
+            "rcy": rcy,
+            "orig_area": poly_area(rpts),
+        })
+    return out
+
+
 def main():
     doc = ET.fromstring(SRC_SVG.read_text(encoding="utf8"))
     els = {el.get("id"): el for el in doc.iter() if el.get("id")}
@@ -327,14 +385,19 @@ def main():
             "orig_area": poly_area(rpts),
         })
 
+    # Append Upgrade 6: Nanputuo Temple complex (sits cleanly in the Northwest corner of the 104x92 lot!)
+    npt_items = load_nanputuo_from_osm()
+    raw_items.extend(npt_items)
+
     # Compute rigid group centroids
     grp_centers = {}
     for g, ids in RIGID_GROUPS.items():
         gpts = [p for it in raw_items if it["rigid_group"] == g for p in it["rpts"]]
         grp_centers[g] = (sum(p[0] for p in gpts) / len(gpts), sum(p[1] for p in gpts) / len(gpts))
 
-    # Apply Scheme 2 warp
-    for it in raw_items:
+    # Apply Scheme 2 warp for XMU campus items first so shift_x/shift_z stays 100% locked to existing campus!
+    campus_items = [it for it in raw_items if it["pack"] != "U6_Nanputuo"]
+    for it in campus_items:
         is_locked_1to1 = (it["tier"] in (1, 2)) or (it["pack"] != "Base") or (it["rigid_group"] is not None)
         it["locked"] = is_locked_1to1
         if it["rigid_group"]:
@@ -350,14 +413,39 @@ def main():
         it["wpts"] = pts
         it["scale_used"] = sc
 
-    # Compute global centering shift so ALL locked buildings + stadiums + lake sit inside [-HALF_W+MARGIN, +HALF_W-MARGIN]
-    locked_xs = [p[0] for it in raw_items if it["locked"] for p in it["wpts"]]
-    locked_zs = [p[1] for it in raw_items if it["locked"] for p in it["wpts"]]
-    all_xs = [p[0] for it in raw_items for p in it["wpts"]]
-    all_zs = [p[1] for it in raw_items for p in it["wpts"]]
-
+    all_xs = [p[0] for it in campus_items for p in it["wpts"]]
+    all_zs = [p[1] for it in campus_items for p in it["wpts"]]
     shift_x = -(min(all_xs) + max(all_xs)) * 0.5
     shift_z = -(min(all_zs) + max(all_zs)) * 0.5
+
+    # Position Upgrade 6 Nanputuo Temple cleanly inside Northwest empty corner (X in [-360..-105], Z in [-358..-216])
+    # Strictly north of Siming South Rd & Library (Z <= -216), strictly inside North lot border (Z >= -358), 0 overlaps!
+    npt_anchor_rx, npt_anchor_rz = rot_map(465.0, 620.0)
+    npt_wcx, npt_wcz = warp_pt(npt_anchor_rx, npt_anchor_rz)
+    for it in npt_items:
+        it["locked"] = True
+        dx_local = (it["rcx"] - npt_anchor_rx) * 0.88
+        dz_local = (it["rcy"] - npt_anchor_rz) * 0.56
+        tx = npt_wcx + dx_local - 42.0  # sit cleanly in wide-open NW corner above Econ/Library
+        tz = npt_wcz + dz_local - 10.0  # keep entire temple strictly north of Siming South Rd & Library
+        if it["id"] in ("npt-164548743", "npt-164548744"):
+            tz += 30.0  # bring far-north back pavilions strictly inside Z >= -360m
+            tx += 10.0  # keep crisp clearance from West Wing (npt-164548742)
+        if it["id"] == "npt-164548742":
+            tx -= 12.0  # sit cleanly in open West space beside West Wing courtyard
+        if it["id"] == "npt-164548749":
+            tz += 8.0   # keep Dabei Hall comfortably clear of North curb line
+        if it["kind"] == "water":
+            sc = 0.58  # compact Fangsheng Pond so it stays cleanly between Twin Pagodas & Siming South Rd
+            tx -= 12.0
+            tz -= 2.0
+        elif it["kind"] == "pagoda":
+            sc = 0.78  # octagonal pagodas (16m diameter base) with generous plaza clearance from pond
+            tz -= 10.0
+        else:
+            sc = 0.88
+        it["wpts"] = [(tx + (x - it["rcx"]) * sc, tz + (y - it["rcy"]) * sc) for x, y in it["rpts"]]
+        it["scale_used"] = sc
 
     # Fine-tune shift so South coastal line (Shangxian Field & Baicheng Gate) sits cleanly near Z = +330..+344
     for it in raw_items:
@@ -642,10 +730,10 @@ def main():
             "cs2_z": round(st_cs2_z, 1),
         },
         "upgrade_1_gates": gates,
-        "upgrade_6_offlot": {
+        "upgrade_7_offlot": {
             "id": "XMUShimaoTwinTowers",
             "name": "厦门世茂海峡大厦 (世茂双子塔)",
-            "pack": "U6_Shimao",
+            "pack": "U7_Shimao",
             "cs2_type": "Sub-Building (Large-Radius Free Placement)",
             "recommended_relative_direction": "West-Southwest of Yanwu Field, approx. 450-650m off-lot across coastal road",
         },
@@ -721,15 +809,17 @@ def main():
         ("U3_Sports", 1):        ("#2b82c9", "#134a78", 2.0),  # Upgrade 3: Sports (Cobalt Blue)
         ("U4_Library", 1):       ("#d99a1e", "#875c08", 2.2),  # Upgrade 4: Library (Gold)
         ("U5_Jiannan", 1):       ("#c92a54", "#78102c", 2.2),  # Upgrade 5: Jiannan (Crimson)
+        ("U6_Nanputuo", 1):      ("#d96b1f", "#7d3507", 2.0),  # Upgrade 6: Nanputuo Temple (Temple Amber)
     }
 
-    # Draw Buildings & Stadiums & Furong Lake
-    # First draw stadiums & lake, then Base Tier3 -> Tier2 -> Tier1 -> Upgrades
-    order_key = lambda it: (0 if it["kind"] != "building" else (1 if it["tier"] == 3 else (2 if it["tier"] == 2 else 3)), 0 if it["pack"] == "Base" else 1)
+    # Draw Buildings & Stadiums & Furong Lake & Nanputuo Pond
+    order_key = lambda it: (0 if it["kind"] in ("water", "stadium") else (1 if it["tier"] == 3 else (2 if it["tier"] == 2 else 3)), 0 if it["pack"] == "Base" else 1)
     for it in sorted(accepted, key=order_key):
         dstr = "M" + " ".join(f"{x:.1f},{z:.1f}" for x, z in it["pts"]) + "Z"
         if it["id"] == "w177695044":  # Furong Lake
             add(f'<path d="{dstr}" fill="#7ecce0" stroke="#4d1f70" stroke-width="2.2" stroke-dasharray="6 3"/>')
+        elif it["id"] == "npt-164548741":  # Nanputuo Fangsheng Pond
+            add(f'<path d="{dstr}" fill="#7ecce0" stroke="#7d3507" stroke-width="2.0" stroke-dasharray="5 3"/>')
         elif it["id"] == "w1485989278":  # Yanwu Field (Blue Track!)
             add(f'<path d="{dstr}" fill="#3d8fd1" stroke="#134a78" stroke-width="2.2" stroke-dasharray="6 3"/>')
             # inner green pitch approximation
@@ -770,8 +860,9 @@ def main():
 
     draw_upg_frame_ids({"b-151338227","b-151338237","w1485989278"}, "升级3A: 明培/游泳馆/演武场", "#1d639e", badge_pos="bottom")
     draw_upg_frame_ids({"w1485932617"}, "升级3B: 上弦场", "#1d639e", badge_xy=(132, 275))
-    draw_upg_frame_ids({"b-409154036"}, "升级4: 图书馆", "#b87e0e", badge_pos="top")
+    draw_upg_frame_ids({"b-409154036"}, "升级4: 图书馆", "#b87e0e", badge_xy=(-224, -104))
     draw_upg_frame_ids({"b-560033570","b-560033572","b-560033573","b-560033574"}, "升级5: 建南大会堂楼群", "#a81c42", badge_xy=(-20, 152))
+    draw_upg_frame_ids({it["id"] for it in accepted if it["pack"] == "U6_Nanputuo"}, "升级6: 南普陀寺建筑群 (固定位)", "#b85512", badge_xy=(-404, -270))
 
     # Draw Tan Kah Kee Statue marker
     add(f'<circle cx="{st_cs2_x:.1f}" cy="{st_cs2_z:.1f}" r="5.5" fill="#d4af37" stroke="#5c4200" stroke-width="1.6"/>')
@@ -801,6 +892,7 @@ def main():
         "b-154987231": ("科学艺术中心", 10.5), "b-409154035": ("经济学院", 10.5), "b-156165997": ("化学楼", 10.5),
         "b-1345636219": ("南强楼群", 9.5), "b-459839526": ("国光楼群(1-3)", 10.0),
         "b-560035879": ("科学楼", 9.5), "sketch-qinye": ("勤业餐厅", 9.5), "b-560033614": ("芙蓉餐厅", 10.0), "b-154987224": ("南光餐厅", 9.5),
+        "npt-164548747": ("南普陀寺·大雄宝殿", 10.5), "npt-164548741": ("放生池", 10.0), "npt-1520559236": ("万寿塔", 8.5),
     }
     for it in accepted:
         if it["id"] in label_whitelist:
@@ -818,9 +910,9 @@ def main():
     ]:
         add(f'<text x="{dx}" y="{dz}" text-anchor="middle" font-size="11" font-weight="700" fill="#6b4d2e" style="paint-order:stroke fill;stroke:#fbfaf3;stroke-width:4">{escape(dtxt)}</text>')
 
-    # Upgrade 6: Off-lot Shimao Twin Towers Indicator (West-Southwest)
+    # Upgrade 7: Off-lot Shimao Twin Towers Indicator (West-Southwest)
     add(f'<rect x="-528" y="185" width="102" height="122" rx="8" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="6 4"/>')
-    add(f'<text x="-477" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">升级6 (自由摆放)</text>')
+    add(f'<text x="-477" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">升级7 (自由摆放)</text>')
     add(f'<text x="-477" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">世茂双子塔</text>')
     add(f'<text x="-477" y="250" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Sub-Building</text>')
     add(f'<text x="-477" y="266" text-anchor="middle" font-size="9.5" fill="#cbd5e1">大半径自由指定位置</text>')
@@ -829,8 +921,8 @@ def main():
 
     # Title Header Banner (Top)
     add(f'<rect x="{vx0 + 14}" y="{vy0 + 10}" width="{vw - 28}" height="68" rx="8" fill="#184c48"/>')
-    add(f'<text x="{vx0 + 32}" y="{vy0 + 40}" font-size="23" font-weight="700" fill="#ffffff">厦门大学思明校区 — CS2 全校复刻工程蓝图（v4.0 · 方案 2 紧凑定稿）</text>')
-    sub = f"主地块 {LOT_CELLS_W}×{LOT_CELLS_D} 格 ({int(LOT_W)}m × {int(LOT_D)}m)  |  南侧接驳大学路/环岛南路  |  共 {len(accepted)} 处地物 (初版基础包 {pack_counts.get('Base',0)} 栋 + 6 大升级包)  |  碰撞检测: {len(final_overlaps)} 冲突"
+    add(f'<text x="{vx0 + 32}" y="{vy0 + 40}" font-size="23" font-weight="700" fill="#ffffff">厦门大学思明校区 — CS2 全校复刻工程蓝图（v4.1 · 含南普陀寺升级）</text>')
+    sub = f"主地块 {LOT_CELLS_W}×{LOT_CELLS_D} 格 ({int(LOT_W)}m × {int(LOT_D)}m)  |  南侧接驳大学路/环岛南路  |  共 {len(accepted)} 处地物 (初版基础包 {pack_counts.get('Base',0)} 栋 + 7 大升级包)  |  碰撞检测: {len(final_overlaps)} 冲突"
     add(f'<text x="{vx0 + 32}" y="{vy0 + 64}" font-size="12.5" fill="#cce7df">{escape(sub)}</text>')
 
     # Compass (Top-Right)
@@ -847,10 +939,11 @@ def main():
     ly = HALF_D + 92
     add(f'<rect x="{vx0 + 14}" y="{ly}" width="{vw - 28}" height="62" rx="6" fill="#ffffff" stroke="#c5d1ca" stroke-width="1.2"/>')
     row1 = [
-        ("#c95b3c", "#7a2c17", "初版 Tier 1 精雕 (含M1群贤楼/铜像)"),
-        ("#e49d6f", "#9e5932", "初版 Tier 2 半定制代表楼"),
-        ("#efd2b1", "#b58b62", "初版 Tier 3 嘉庚模块化母版库"),
-        ("#1e3a5f", "#7dd3fc", "升级6 世茂双子塔 (校外自由摆放)"),
+        ("#c95b3c", "#7a2c17", "初版 Tier 1 精雕 (含M1)"),
+        ("#e49d6f", "#9e5932", "初版 Tier 2 半定制"),
+        ("#efd2b1", "#b58b62", "初版 Tier 3 嘉庚母版"),
+        ("#d96b1f", "#7d3507", "升级6 南普陀寺 (固定位)"),
+        ("#1e3a5f", "#7dd3fc", "升级7 世茂双子塔 (自由摆)"),
     ]
     row2 = [
         ("#0f7a5c", "#0f7a5c", "升级1 校门建筑 (3座·固定位)"),

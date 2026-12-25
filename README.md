@@ -2,19 +2,20 @@
 
 > 一套 100% 原创的《城市：天际线 2》（Cities: Skylines II）**厦门大学思明校区全校复刻教育建筑模组**（MIT 开源），基于 OpenStreetMap WGS84 实测校准底图与方案 2 紧凑工程蓝图（`104×92` 格 = `832m × 736m`，南侧接驳大学路/环岛南路），以**嘉庚建筑风格**还原百年名校风貌。
 
-## 架构设计与开发进度（v4.0 Roadmap）
+## 架构设计与开发进度（v4.1 Roadmap）
 
-采用 **骨架主建筑（`BuildingPrefab` + `ObjectSubObjects` 3 级资产库）+ 5 个固定位自动扩展（`BuildingExtensionPrefab`）+ 1 个大半径自由摆放地标（`Sub-Building`）** 架构，写实超大型大学数值定位（初版 **10,000** → 满级 **20,000** 学生）：
+采用 **骨架主建筑（`BuildingPrefab` + `ObjectSubObjects` 3 级资产库）+ 6 个固定位自动扩展（`BuildingExtensionPrefab`，含南普陀寺）+ 1 个大半径自由摆放地标（`Sub-Building`）** 架构，写实超大型大学数值定位（初版 **10,000** → 满级 **20,000** 学生）：
 
 - [x] **M1 先行验收模块（`v0.1.0-m1` 已实机通过，将 100% 复用至初版基础包）**：**群贤楼**（`XMUQunxianHall`，`78m×33m×21.8m`，现貌翠绿三川脊 + `_Win` 视差窗 + LOD1/2）+ 独立 Prop **陈嘉庚铜像及圆形花坛**（`XMUTanKahKeeStatue`）（详见 [M1 发布说明](./07_Build_Releases/M1_v0.1.0/RELEASE_NOTES.md)）
-- [x] **Phase 0 基准锁定（v4.0）**：并入思明校区 OSM 实测校准底图（V1.2），生成无碰撞 CS2 `104×92` 工程蓝图（[CS2_Campus_Blueprint_v4.svg](./01_Reference_Design/Campus_Master_Map/CS2_Campus_Blueprint_v4.svg) & `CS2_Campus_Blueprint_v4.json`）
-- [ ] **初版基础包（`XMUCampusBase`，`104×92` 格 · 容量 10,000）**：确定整座大学完整尺寸，以**群贤楼群 5 栋**为基础，涵盖除 6 大升级包外的全部 **167 栋**基本教学/学院/食堂/宿舍建筑（Tier 1 精雕 + Tier 2 半定制 + Tier 3 8 套嘉庚模块化母版库实例化）、全校路网与绿化骨架
+- [x] **Phase 0 基准与白模（v4.1）**：并入思明校区 OSM 实测校准底图（V1.2），生成无碰撞 CS2 `104×92` 工程蓝图（[CS2_Campus_Blueprint_v4.svg](./01_Reference_Design/Campus_Master_Map/CS2_Campus_Blueprint_v4.svg)）与 `XMUCampusMassing` 全校 3D 色块白模（含南普陀寺、已校准大南校门朝向与演武场东侧主席台）
+- [ ] **初版基础包（`XMUCampusBase`，`104×92` 格 · 容量 10,000）**：确定整座大学完整尺寸，以**群贤楼群 5 栋**为基础，涵盖除 7 大升级包外的全部 **167 栋**基本教学/学院/食堂/宿舍建筑（Tier 1 精雕 + Tier 2 半定制 + Tier 3 8 套嘉庚模块化母版库实例化）、全校路网与绿化骨架
 - [ ] **升级 1（`XMUGatesUpgrade` · 固定位）**：**校门建筑**（大南校门、厦大西村校门、厦大白城校门）
 - [ ] **升级 2（`XMUSongenCluster` · 固定位 · +4,500）**：**颂恩楼群**（嘉庚一~五号楼含 21 层颂恩楼 + `_Wtr` 芙蓉湖）
 - [ ] **升级 3（`XMUSportsComplex` · 固定位 · +1,000）**：**体育建筑**（明培体育馆、王清明游泳馆、蓝跑道演武场、上弦场）
 - [ ] **升级 4（`XMULibrary` · 固定位 · +2,500）**：**厦门大学图书馆**
 - [ ] **升级 5（`XMUJiannanComplex` · 固定位 · +2,000）**：**建南大会堂楼群**（建南大会堂、成义楼、南安楼、南光楼）
-- [ ] **升级 6（`XMUShimaoTwinTowers` · 自由指定放置位置）**：**厦门世茂海峡大厦（世茂双子塔）**（300m 校外海滨双风帆地标）
+- [ ] **升级 6（`XMUNanputuoTemple` · 固定位）**：**南普陀寺建筑群**（大南校门西北侧：放生池、双万寿塔、天王殿、大雄宝殿、大悲殿与藏经阁）
+- [ ] **升级 7（`XMUShimaoTwinTowers` · 自由指定放置位置）**：**厦门世茂海峡大厦（世茂双子塔）**（300m 校外海滨双风帆地标）
 
 ## 已验收 M1 渲染预览
 
