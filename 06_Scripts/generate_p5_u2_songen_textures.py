@@ -629,13 +629,32 @@ def build_songen_lake_atlas():
         gloss[y0:y1, x0:x1] = g_val
         snow[y0:y1, x0:x1] = s_val
 
-    # 1. SLATE_BASIN_FLOOR (py 0..512, px 0..1024 -> u 0..0.5, v 0.75..1.0): Deep jade-slate submerged lakebed
-    n1 = make_noise(512, 1024, 401, blur=3.0)
-    n2 = make_noise(512, 1024, 402, blur=12.0)
-    sr = np.clip(38 + (n1 - 0.5) * 14 + (n2 - 0.5) * 16, 0, 255)
-    sg = np.clip(66 + (n1 - 0.5) * 18 + (n2 - 0.5) * 20, 0, 255)
-    sb = np.clip(44 + (n1 - 0.5) * 12 + (n2 - 0.5) * 14, 0, 255)
-    put(0, 512, 0, 1024, np.stack([sr, sg, sb], axis=-1).astype(np.uint8), 0.45 + (n1 - 0.5) * 0.14, g_val=42, s_val=255)
+    # 1. FURONG_LAKE_WATER (py 0..512, px 0..1024 -> u 0..0.5, v 0.75..1.0):
+    #    Native CS2 High-Gloss PBR Specular Lake Water (replaces unsupported _Wtr submesh!).
+    #    Authentic XMU Furong Lake calm emerald-teal coastal lake tones + multi-scale wind-ripple normals!
+    n1 = make_noise(512, 1024, 401, blur=2.5)
+    n2 = make_noise(512, 1024, 402, blur=10.0)
+    n3 = make_noise(512, 1024, 403, blur=28.0)
+    yy_w, xx_w = np.mgrid[0:512, 0:1024].astype(np.float32)
+    u_rad = xx_w * (2.0 * math.pi / 1024.0)
+    v_rad = yy_w * (2.0 * math.pi / 512.0)
+    # Tileable multi-directional wind swells & capillary micro-ripples for crisp HDRP sun glints
+    rip = (
+        0.34 * np.sin(u_rad * 14.0 + v_rad * 4.0 + n2 * 3.8)
+        + 0.24 * np.sin(u_rad * 26.0 - v_rad * 11.0 + n1 * 2.6)
+        + 0.16 * np.sin(u_rad * 48.0 + v_rad * 22.0 + n1 * 4.2)
+        + 0.12 * np.cos(u_rad * 9.0 - v_rad * 17.0 + n3 * 3.0)
+    )
+    wr = np.clip(26.0 + (n3 - 0.5) * 16.0 + (n2 - 0.5) * 10.0 + rip * 7.0, 12, 95)
+    wg = np.clip(78.0 + (n3 - 0.5) * 20.0 + (n2 - 0.5) * 14.0 + rip * 10.0, 38, 138)
+    wb = np.clip(82.0 + (n3 - 0.5) * 22.0 + (n2 - 0.5) * 14.0 + rip * 11.0, 44, 148)
+    w_ht = np.clip(0.50 + rip * 0.16 + (n1 - 0.5) * 0.08, 0.0, 1.0)
+    put(
+        0, 512, 0, 1024,
+        np.stack([wr, wg, wb], axis=-1).astype(np.uint8),
+        w_ht,
+        m_val=20, c_val=248, g_val=246, s_val=255,
+    )
 
     # 2. SEAWALL_GRANITE (py 0..512, px 1024..2048 -> u 0.5..1.0, v 0.75..1.0)
     rgb, h = make_scored_stone(512, 1024, 410, (176, 173, 165), rows=8, cols=12, joint_w=4, joint_darken=32.0, stagger=True, speckle=11.0)

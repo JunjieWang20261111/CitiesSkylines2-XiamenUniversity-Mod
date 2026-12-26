@@ -1788,23 +1788,24 @@ def build_furong_lake_lod(bm, uv_layer, lake_item: dict, guard: CampusBaseGuard,
     else:
         pts = simplify_closed_poly_dp(raw_pts, 44)
 
-    # 1. Basin Floor, Sloped Seawall, Granite Coping & Outer Bank Skirt (within +1.15m!)
+    # 1. PBR Specular Lake Water Surface (Z = 0.300m directly on MAIN mesh across LOD0/1/2!),
+    #    Granite Seawall, Coping & Outer Bank Skirt (within +1.15m!)
+    #    (CS2 v1.7.0f1 Asset Importer lacks a _Wtr shader and falls back to opaque BaseColor,
+    #     so high-gloss PBR specular water on the main mesh is the 100% engine-native solution!)
     inner_floor = safe_offset_closed_poly(pts, -0.48, smooth_iters=0)
     cope_in = pts
     cope_out = safe_offset_closed_poly(pts, 0.72, smooth_iters=0)
     bank_out = safe_offset_closed_poly(pts, 1.15, smooth_iters=0)
 
-    # Deep jade-slate submerged lake basin floor (Z = 0.120m!)
-    add_tessellated_flat_poly_up(bm, uv_layer, inner_floor, Z_POND_FLOOR, UV_LAKE["SLATE_BASIN_FLOOR"], uv_world_scale=24.0)
+    # Water polygon tucked +0.22m into solid granite coping block (0.00..+0.72m) -> 0 hairline cracks!
+    water_pts = safe_offset_closed_poly(pts, 0.22, smooth_iters=0)
+    add_tessellated_flat_poly_up(bm, uv_layer, water_pts, Z_WATER, UV_LAKE["SLATE_BASIN_FLOOR"], uv_world_scale=28.0)
 
     # Inner seawall (Z=0.120 -> 0.460m), Coping top (Z=0.460m), Outer stone bank skirt (Z=0.460 -> 0.000m)
     add_ring_strip_up(bm, uv_layer, inner_floor, cope_in, Z_POND_FLOOR, Z_COPE_TOP, UV_LAKE["SEAWALL_GRANITE"])
     add_ring_strip_up(bm, uv_layer, cope_in, cope_out, Z_COPE_TOP, Z_COPE_TOP, UV_LAKE["SEAWALL_GRANITE"])
     if lod <= 1:
         add_ring_strip_up(bm, uv_layer, cope_out, bank_out, Z_COPE_TOP, Z_BASE, UV_LAKE["SEAWALL_GRANITE"])
-
-    # Water polygon tucked +0.22m into solid granite coping block (0.00..+0.72m) -> 0 hairline cracks!
-    water_pts = safe_offset_closed_poly(raw_pts, 0.22, smooth_iters=0)
 
     # 2. SE ICONIC CIRCULAR GRANITE VIEWING PLATFORM (03_航拍_圆形亲水平台.jpg!)
     # Centered at (165.5, -21.2), R = 7.2m — verified 0 overlap with XMUCampusBase.fbx!
@@ -2072,6 +2073,7 @@ def make_cs2_material(name: str, out_dir: Path):
     nt.links.new(nor_map.outputs["Normal"], bsdf.inputs["Normal"])
     nt.links.new(tex_mask.outputs["Color"], sep.inputs["Color"])
     nt.links.new(sep.outputs["Red"], bsdf.inputs["Metallic"])
+    nt.links.new(sep.outputs["Green"], bsdf.inputs["Coat Weight"])
     nt.links.new(tex_mask.outputs["Alpha"], inv_r.inputs[1])
     nt.links.new(inv_r.outputs["Value"], bsdf.inputs["Roughness"])
     nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
@@ -2194,14 +2196,14 @@ def write_settings_json(asset_name: str, out_dir: Path):
 
 def render_5_qa_previews(
     clu0, clu_w, clu1, clu2, mat_clu,
-    lak0, lak_wtr, lak1, lak2, mat_lak,
+    lak0, lak1, lak2, mat_lak,
 ):
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
     # Apply strict Backface-Culled shaders to BOTH main materials for Cycles QA!
     enable_backface_culling_shader(mat_clu)
     enable_backface_culling_shader(mat_lak)
 
-    # Preview-only glass & water shaders on _Win & _Wtr (applied AFTER clean FBX export & .blend save!)
+    # Preview-only glass shader on _Win (applied AFTER clean FBX export & .blend save!)
     mat_win = bpy.data.materials.new("QA_WinGlass")
     mat_win.use_nodes = True
     nt = mat_win.node_tree
@@ -2212,31 +2214,10 @@ def render_5_qa_previews(
     enable_backface_culling_shader(mat_win)
     clu_w.data.materials.append(mat_win)
 
-    mat_wtr = bpy.data.materials.new("QA_FurongWater")
-    mat_wtr.use_nodes = True
-    nt_w = mat_wtr.node_tree
-    nt_w.nodes.clear()
-    out_w = nt_w.nodes.new("ShaderNodeOutputMaterial")
-    bsdf_wt = nt_w.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf_wt.inputs["Base Color"].default_value = (0.14, 0.28, 0.16, 1.0)
-    bsdf_wt.inputs["Roughness"].default_value = 0.05
-    bsdf_wt.inputs["IOR"].default_value = 1.333
-    bsdf_wt.inputs["Alpha"].default_value = 0.72
-    noise_w = nt_w.nodes.new("ShaderNodeTexNoise")
-    noise_w.inputs["Scale"].default_value = 2.6
-    noise_w.inputs["Detail"].default_value = 4.0
-    bump_w = nt_w.nodes.new("ShaderNodeBump")
-    bump_w.inputs["Strength"].default_value = 0.05
-    nt_w.links.new(noise_w.outputs["Fac"], bump_w.inputs["Height"])
-    nt_w.links.new(bump_w.outputs["Normal"], bsdf_wt.inputs["Normal"])
-    nt_w.links.new(bsdf_wt.outputs["BSDF"], out_w.inputs["Surface"])
-    enable_backface_culling_shader(mat_wtr)
-    lak_wtr.data.materials.append(mat_wtr)
-
     # Hide LOD1/LOD2 for hero views
     for o in (clu1, clu2, lak1, lak2):
         o.hide_render = True
-    for o in (clu0, clu_w, lak0, lak_wtr):
+    for o in (clu0, clu_w, lak0):
         o.hide_render = False
 
     # Sky & Sunlight
@@ -2471,7 +2452,6 @@ def main():
     clu2 = make_obj_from_bm(f"{CLUSTER_NAME}_LOD2", clu_bms[2], mat_clu)
 
     lak0 = make_obj_from_bm(LAKE_NAME, lak_bms[0], mat_lak)
-    lak_wtr, wtr_v, wtr_f = build_water_mesh(water_pts, f"{LAKE_NAME}_Wtr")
     lak1 = make_obj_from_bm(f"{LAKE_NAME}_LOD1", lak_bms[1], mat_lak)
     lak2 = make_obj_from_bm(f"{LAKE_NAME}_LOD2", lak_bms[2], mat_lak)
 
@@ -2480,9 +2460,12 @@ def main():
                      (lak0, LAKE_NAME), (lak1, LAKE_NAME), (lak2, LAKE_NAME)]:
         assert len(o.data.materials) == 1 and o.data.materials[0].name == exp_m
     assert len(clu_w.data.materials) == 0, "XMUSongenCluster_Win MUST have 0 materials!"
-    assert len(lak_wtr.data.materials) == 0, "XMUSongenLake_Wtr MUST have 0 materials!"
 
-    # 4. Export ALL CS2 FBXs & settings.json
+    # 4. Export ALL CS2 FBXs & settings.json (no _Wtr.fbx — PBR specular water is baked on main mesh!)
+    stale_wtr = OUT_LAKE_DIR / f"{LAKE_NAME}_Wtr.fbx"
+    if stale_wtr.exists():
+        stale_wtr.unlink()
+        print(f"[REMOVED STALE] {stale_wtr.name}")
     export_cs2_fbx(clu0, OUT_CLUSTER_DIR / f"{CLUSTER_NAME}.fbx")
     export_cs2_fbx(clu_w, OUT_CLUSTER_DIR / f"{CLUSTER_NAME}_Win.fbx")
     export_cs2_fbx(clu1, OUT_CLUSTER_DIR / f"{CLUSTER_NAME}_LOD1.fbx")
@@ -2490,7 +2473,6 @@ def main():
     write_settings_json(CLUSTER_NAME, OUT_CLUSTER_DIR)
 
     export_cs2_fbx(lak0, OUT_LAKE_DIR / f"{LAKE_NAME}.fbx")
-    export_cs2_fbx(lak_wtr, OUT_LAKE_DIR / f"{LAKE_NAME}_Wtr.fbx")
     export_cs2_fbx(lak1, OUT_LAKE_DIR / f"{LAKE_NAME}_LOD1.fbx")
     export_cs2_fbx(lak2, OUT_LAKE_DIR / f"{LAKE_NAME}_LOD2.fbx")
     write_settings_json(LAKE_NAME, OUT_LAKE_DIR)
@@ -2511,7 +2493,7 @@ def main():
             "base_overlaps": clu_ov0,
         },
         "XMUSongenLake": {
-            "lod0": st_l0, "wtr_verts": wtr_v, "wtr_faces": wtr_f,
+            "lod0": st_l0, "wtr_mode": "main_mesh_pbr_specular",
             "lod1": st_l1, "lod2": st_l2,
             "lod1_pct": round(l_lod1_pct, 1),
             "emis_max": l_emis, "mask_B_max": l_maskb,
@@ -2523,7 +2505,7 @@ def main():
     print("=== METRICS_JSON_END ===")
 
     # 6. Render all 5 Backface-Culled Cycles QA Previews!
-    render_5_qa_previews(clu0, clu_w, clu1, clu2, mat_clu, lak0, lak_wtr, lak1, lak2, mat_lak)
+    render_5_qa_previews(clu0, clu_w, clu1, clu2, mat_clu, lak0, lak1, lak2, mat_lak)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,8 @@
-# 厦门大学 CS2 全校复刻模组 — 跨智能体协作交接与技术契约手册（HANDOFF · v4.2）
+# 厦门大学 CS2 全校复刻模组 — 跨智能体协作交接与技术契约手册（HANDOFF · v4.4 / v1.0.0 正式发版）
 
-> **最后更新**：2026-12-26（Phase 4–7 全部 7 大升级包 · 11 套资产已由 Antigravity + Astra 双线完工并通过总协调全校 193 处合装终审！）  
-> **当前阶段**：**M1（`v0.1.0-m1`）、Phase 0–3（`v0.2.0-base` 167 栋基础包实机验收 `6d5f586`）以及 Phase 4–7 全部 7 大升级包（11 套新 CS2 资产、48 个 FBX、55 张 2K PBR）均已 100% 建模完毕并通过总协调统一终审**（`pack_cs2_textures.py` 11/11 `0 error(s)`、全库 39/39 正式资产 `emis_max = 0`、全部固定升级 `lowUp=0 / lowDn=0 / OOB=False`、81 组中英双语本地化已合入）。  
-> **最后一步（`v1.0.0` 满级发布）**：待用户按 [XMU_v1_Upgrades_CS2_Assembly_Guide.md](./01_Reference_Design/XMU_v1_Upgrades_CS2_Assembly_Guide.md) 在 CS2 编辑器中导入这 11 套升级资产后，由总协调自动写入全部 7 升级包的 `ServiceUpgrade` 绑定、数值与 4 套配套子件 `(0,0,0)` 挂接，实机打包验收 **`v1.0.0`**！  
-> **适用读者**：**Astra**（Phase 4 & Phase 7 主力建造智能体）、**Antigravity**（总协调 + Phase 5 & Phase 6 主力建造智能体 + 终审与 Git 发布负责人）及项目负责人。
+> **最后更新**：2026-12-26（`v1.0.0` 全校满级正式版已完成 CS2 `v1.7.0f1` 实机验收与 `250.67 MB` 单一自包含 `.cok` 统一打包归档！新增 `UniqueObject` 唯一建造、7 升级专属矢量图标、230 棵原生 CS2 棕榈树绿化、逸夫楼 Z-fighting 清除及世茂双子塔 LOD0/1/2 玻璃色温统一！）  
+> **当前阶段**：✅ **全周期圆满完工（`v1.0.0` 已实机终验并归档 `07_Build_Releases/v1.0.0/XMU_Siming_Campus_v1.0.0.cok`，SHA-256 `E4894C2F6BAB89E36679C48C4691D9236E14918707CDC10B5F691142770A3408`，含 31 套顶层 Prefab、1,108 个包内条目、9 张 PNG 图标、44 份双语 `.loc`、`XMUCampusMassing` 已清退）**。  
+> **适用读者**：**Astra**（Phase 4 & Phase 7 主力建造智能体）、**Antigravity**（总协调 + Phase 5 & Phase 6 主力建造智能体 + 终审与 Git 发布负责人）及后续 `v1.x` 维护者。
 
 ---
 
@@ -92,9 +91,10 @@
    - CS2 单个 FBX 主网格顶点数**严格 `< 65,535`**（工程红线建议 **`< 50,000` 顶点**，留足 Unity 导入按 UV/法线裂点后的余量，实测 Unity 导入后顶点数约为 Blender 的 `1.3–1.8×`！）。
    - 若多栋精模升级包（如 U2 颂恩 5 楼+芙蓉湖、U5 建南 4 楼、U6 南普陀 11 处、U7 300m 世茂双子塔）合并成单个 FBX 预计 Blender 顶点超过 `38,000`：
      - **标准拆分方案**：拆为 1 个主扩展网格 + 1–2 个同源 `(0,0,0)` 静态子资产（均无下划线！例如 `XMUNanputuoTemple` 主殿群 + `XMUNanputuoPagodas` 双塔厢房与放生池，或 `XMUSongenCluster` + `XMUFurongLake`），每个子资产配齐独立 2K 5 贴图 + `_Win`/`_Wtr` + LOD1/2 + `settings.json`，由 Antigravity 在合装脚本里按 `(0,0,0)` 自动挂入该升级包的 `ObjectSubObjects`！
-5. **材质槽与特殊子网格（`_Win` / `_Gls` / `_Wtr`）铁律**：
+5. **材质槽与特殊子网格（`_Win` / `_Gls`）铁律（⚠️ `v1.7.0f1` 实测禁用 `_Wtr.fbx`！）**：
    - 主网格（含 `_LOD1`、`_LOD2`）**仅限 1 个与资产同名的材质**；
-   - `_Win.fbx`（视差发光窗）、`_Gls.fbx`（透明玻璃幕墙，如世茂双子塔大面积幕墙外皮/图书馆大厅玻璃）、`_Wtr.fbx`（静态水面，用于 U2 芙蓉湖与 U6 南普陀放生池）**绝对严禁挂载任何材质（`len(obj.data.materials) == 0`）**！
+   - `_Win.fbx`（视差发光窗）、`_Gls.fbx`（透明玻璃幕墙）**绝对严禁挂载任何材质（`len(obj.data.materials) == 0`）**；
+   - **⚠️ 严禁再导出 `_Wtr.fbx`（实机铁律 #11）**：经 CS2 `v1.7.0f1` 编辑器 `.Surface` 实机抓包证实，官方导入器**并无 `_Wtr` 水面着色器**，会将 `_Wtr.fbx` 回退为普通不透明 `Default` 材质并直接贴上父资产 `_BaseColor.png`（导致芙蓉湖变草绿、放生池贴满牌匾字！）。**全项目水体统一改在主网格（LOD0/1/2）上使用专用高光泽 PBR 波纹水面 UV 区域**（`Metallic=14–20, Coat=245–248, B=0, Glossiness=246–248`, `SnowRemove=255`, 多尺度波纹 OpenGL 法线）。
    - LOD1（面数 `< 48%` LOD0）与 LOD2（远景剪影，单体 `< 300` 面 / 大群组 `< 1,500` 面）统一通过 `settings.json` 的 `sharedAssets` 共享主贴图。
 6. **5 贴图 PBR 规范**：
    - 统一分辨率 **`2048 × 2048`**（严禁同资产内混用分辨率）：
@@ -127,6 +127,10 @@
    | 世茂双子塔银蓝灰玻璃幕墙 | 铝肋 `(206–218, 212–220, 218–226)` / 玻璃底 `(64–86, 98–118, 116–134)` | `180–220` | `80–120` | 配合 `_Gls.fbx` 外皮 + `_Win.fbx` 夜间亮窗 |
 10. **法线与单面背面剔除渲染硬门禁**：
     - Blender 建模禁止依赖双面渲染掩盖反面；**每个资产交付前必须用 Cycles 开启 `ShaderNodeNewGeometry.Backfacing -> Transparent BSDF` 渲染至少 4 张多视角 QA 图**（正立面、45° 斜角、背面/细节特写、顶视对齐图），并逐张人工目视确认 **0 破洞、0 黑面、0 牌匾遮挡/截字、0 浮空**！
+11. **⚠️ CS2 固定位扩展预制体模板与裁剪盒铁律（已反编译 `Game.dll` `BuildingInitializeSystem.OnUpdate` 证实！）**：
+    - U1–U6 全部 6 个固定位附着扩展升级在 CS2 编辑器导入时**必须选择 `University01 Extension Wing`（综合性大学扩建楼，`BuildingExtensionPrefab`）**，**严禁选择 `University01 Park` 或 `University01 Library`**（后两者是自由拖拽 `BuildingPrefab`）。
+    - **裁剪盒底层机制（`IL_06CF–09BE`）**：`BuildingInitializeSystem` 会强制覆写 `BuildingExtensionPrefab` 的 `ObjectGeometryData.m_Bounds.xz`——若 `m_OverrideLotSize > (0,0)` 则直接采用 `m_OverrideLotSize × 8m`；否则读取 `ServiceUpgrade.m_Buildings[0]` 的地块大小！刚从 `University01 Extension Wing` 克隆的扩展默认仍挂着原版小地块 `University01`，所以**必须将 `ServiceUpgrade.m_Buildings` 改指 `XMUCampusBase`（`104×92`）且/或将 `m_OverrideLotSize` 设为 `(104, 92)`**（并删除原版残留 `BuildingTerraformOverride`），方可将视锥与阴影裁剪盒扩展至全校 `832m × 736m`，彻底杜绝旋转/拉近消失与黑影！
+    - `University01 Park` 仅用于自由拖拽放置的 `Sub-Building`（如 U7 `XMUShimaoTwinTowers`，并需将地块设为 `20×14`）。
 
 ---
 
@@ -156,3 +160,4 @@
 | **Phase 1** | `037151b` | 2K 零自发光嘉庚共享 Trim Sheet + 8 套 Tier 3 标准化母版 `XMUKit*` 实机抽检保存 |
 | **Phase 2** | `c487372` | 9 栋 Tier 1 英雄建筑精雕（群贤四翼 + 科艺/人类博物馆/经院/化学/化学报告厅），全量 `emis_max = 0` + 原生 `_Win` 实机验收 |
 | **Phase 3** | `6d5f586` / **`v0.2.0-base`** | 无闪烁 `XMUCampusBase`（`104×92`，移除 `Z=0` 假草坪，铺装 `≥12cm` + 落地裙边 + 化学湖 `_Wtr`）+ 4 组 Tier 2（22 栋）+ 4 组 Tier 3（135 栋）+ 自动总装脚本 [apply_p3_campus_base_prefab.py](./06_Scripts/apply_p3_campus_base_prefab.py)，`XMUCampusBase.cok`（`155.76 MB`）实机验收通过 |
+| **Phase 4–7 & 终验** | **`v1.0.0`** | 7 大升级包（U1–U7，11 套新资产）+ 7 套定制升级矢量图标 + `UniqueObject` 全城限建 1 座 + 230 棵原生 CS2 棕榈树（225 棵全校 + 5 棵芙蓉湖半岛）+ PBR 水面替换 `_Wtr` + `BuildingExtensionPrefab` 裁剪修复 + 逸夫楼 Z-fighting & 世茂双子塔 LOD1/2 玻璃色温修复；统一构筑 **`XMU_Siming_Campus_v1.0.0.cok`**（`250.67 MB`，31 顶层 Prefab / 9 图标 / 44 `.loc`），实机终验通过！ |

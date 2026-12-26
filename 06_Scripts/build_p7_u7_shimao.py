@@ -121,17 +121,20 @@ def girder(a, b, width=.3, tile='silver', depth=None):
 
 
 def section(hand, z, t, side, delta=0):
-    """Intersection of two arcs with a sail cut toward the inboard edge."""
-    # Start the long leech well below the roof. Keep the inside seam almost vertical.
+    """Intersection of two arcs with PARALLEL same-direction sail cut toward left (-X) peak.
+    Freestanding slender towers (42m wide x 37.6m deep) at x = +/-52.5m (inner edge at +/-31.3m),
+    leaving a clean ~5.8m open pedestrian promenade gap on BOTH sides of the central Emall (x in [-25.5..+25.5])!
+    """
+    sail = 1  # Parallel sail orientation for both Conrad (hand=-1) and Shimao (hand=+1)!
     h = max(0, (z-132)/163)
     squeeze = 1-sqrt(max(0, 1-h*h))
-    half_x = 31-25*squeeze
-    half_y = 24.7-18*squeeze
+    half_x = 21.0-16.0*squeeze
+    half_y = 18.8-13.5*squeeze
     arc = 1.32*(2*t-1)
-    x = (half_x+delta)*sin(arc)/sin(1.32) - hand*24*squeeze
+    x = (half_x+delta)*sin(arc)/sin(1.32) - sail*15.5*squeeze
     y = side*(half_y+delta)*(cos(arc)-cos(1.32))/(1-cos(1.32))
-    r = hand*radians(-7)
-    return V((hand*41+cos(r)*x-sin(r)*y, sin(r)*x+cos(r)*y, z))
+    r = sail*radians(-7)
+    return V((hand*52.5+cos(r)*x-sin(r)*y, sin(r)*x+cos(r)*y, z))
 
 
 def mid(hand, z):
@@ -149,22 +152,22 @@ def inset(panel, lo, hi, base=.12, top=.86):
 
 def crown(hand, segments, height, lod):
     roof = mid(hand, height)
-    # Roof access, dark screened lift house and maintenance derrick.
-    for size, a, b, tile in [(14, 0, 2.4, 'slate'), (9, 2.4, 5, 'edge'), (4, 5, 9, 'white')]:
+    # Roof access, dark screened lift house and maintenance derrick sized cleanly inside slender tower crown.
+    for size, a, b, tile in [(10.5, 0, 2.4, 'slate'), (7.2, 2.4, 5, 'edge'), (3.4, 5, 9, 'white')]:
         block(roof.x, roof.y, size, size, height+a, height+b, tile)
     apex = mid(hand, height+16)
     apex.z += 2.5
-    block(apex.x, apex.y, 1.45, 1.45, height, height+22, 'edge')
-    block(apex.x, apex.y, 15, 1.35, height+21.6, height+23, 'silver')
+    block(apex.x, apex.y, 1.35, 1.35, height, height+22, 'edge')
+    block(apex.x, apex.y, 11.5, 1.25, height+21.6, height+23, 'silver')
     if lod == 0:
-        for dx in [-6.5, 5.5]:
-            block(apex.x+dx, apex.y, 1.6, 1.55, height+20.9, height+22.6, 'shadow')
+        for dx in [-4.9, 4.1]:
+            block(apex.x+dx, apex.y, 1.4, 1.35, height+20.9, height+22.6, 'shadow')
         for j in range(6):
-            block(roof.x, roof.y-4.53, 8.5, .3, height+2.7+j*.34, height+2.83+j*.34, 'shadow')
+            block(roof.x, roof.y-3.63, 6.8, .28, height+2.7+j*.34, height+2.83+j*.34, 'shadow')
     rise = [0, 4, 8, 12, 16] if not lod else [0, 8, 16]
     def node(h, t, side):
         p = section(hand, height+h, t, side)
-        p.z += h/16 * (1.25 - 3*hand*(t-.5))
+        p.z += h/16 * (1.25 - 3*(t-.5))
         return p
     for side in [-1, 1]:
         for i in range(segments):
@@ -204,8 +207,8 @@ def tower(hand, lod):
                 main.face(pane(z1, z2, 0), 'curtain', outward, uv, True)
                 if lod == 0:
                     gls.face(pane(z1, z2, .086), 'curtain', outward, uv, True)
-                    # Scattered hotel/office window groups, leaving the opaque plant levels dark.
-                    if j >= 6 and j not in [5, 21, 37, 53] and not (57 <= j <= 60 and 4 <= i <= 11):
+                    # Scattered hotel/office window groups down to ground lobby (exposed flanks!), leaving plant levels dark.
+                    if j >= 1 and j not in [5, 21, 37, 53] and not (57 <= j <= 60 and 4 <= i <= 11):
                         openings = pane(z1, z2, .157)
                         for k in range(3):
                             if rng.random() < (.39 if hand < 0 else .48):
@@ -231,8 +234,8 @@ def tower(hand, lod):
                             girder(section(hand,z1,t,side,.23), section(hand,z2,t,side,.23), .87)
                         elif not lod:
                             def fin(z):
-                                # Three diagonal sweeps in relief around the lower city facade.
-                                r = a if hand > 0 else 1-a
+                                # Three parallel diagonal sweeps in relief around both towers' lower city facades.
+                                r = a
                                 sweep = min(abs(z-92*r*r-offset) for offset in (12,51,90))
                                 wave = max(0., 1 - sweep/18)
                                 spread = .003 + .013*wave
@@ -246,55 +249,74 @@ def tower(hand, lod):
         ts = range(n) if side < 0 else range(n, 0, -1)
         perimeter.extend(section(hand, levels[-1], i/n, side, .086 if not lod else 0) for i in ts)
     cap(perimeter, 'slate', mid(hand, levels[-1]))
+    # Sleek ground-floor glass & steel entrance lobby canopy wrapping the exposed outer/front base of each flanking tower!
+    if lod == 0:
+        can_segs = 10
+        for side in (-1, 1):
+            i_lo, i_hi = (1, 6) if hand < 0 else (4, 9)
+            for i in range(i_lo, i_hi):
+                ta, tb = i/can_segs, (i+1)/can_segs
+                a0, a1 = section(hand, 5.25, ta, side, .25), section(hand, 5.25, tb, side, .25)
+                b0, b1 = section(hand, 5.25, ta, side, 3.1), section(hand, 5.25, tb, side, 3.1)
+                main.face([a0, a1, b1, b0], 'slate', UP)
+                girder(b0, b1, .20, 'silver', .42)
+                girder(a0, b0, .14, 'silver')
+                if i % 2 == 0:
+                    post = a0.lerp(b0, .72)
+                    block(post.x, post.y, .38, .38, .23, 5.25, 'silver')
+            girder(section(hand, 5.25, i_hi/can_segs, side, .25),
+                   section(hand, 5.25, i_hi/can_segs, side, 3.1), .14, 'silver')
     if lod < 2:
         crown(hand, 8 if not lod else 4, height, lod)
     else:
         hub = mid(hand, levels[-1])
         block(hub.x, hub.y, 1.8, 1.8, hub.z, height+22, 'edge')
-        block(hub.x, hub.y, 15, 1.4, height+21.6, height+23, 'silver')
+        block(hub.x, hub.y, 11.5, 1.3, height+21.6, height+23, 'silver')
 
 def podium(lod):
-    sections = 18 if lod == 0 else (12 if lod == 1 else 4)
-    half = sections + (6 if lod < 2 else 0)
+    """Central Shimao Emall podium sitting STRICTLY BETWEEN the two flanking towers with ~5.8m clear air gap
+    on BOTH left and right sides (Emall x in [-25.5..+25.5] vs Towers x in [-73.7..-31.3] and [+31.3..+73.7])!
+    ZERO overlap between the commercial mall and either office/hotel tower!
+    """
+    sections = 14 if lod == 0 else (10 if lod == 1 else 4)
+    half = sections + (4 if lod < 2 else 0)
+    mall_half_x = 23.0  # Rounded corner shoulder reaches +/-25.2m -> ~5.8m clean open plaza gap to +/-31.3m towers!
 
     def shape(z, d=0):
         edge = []
         for i in range(sections+1):
             t = i/sections
-            y = 34.2 + 5.0*sin(pi*t)**2 - 1.8*sin(2*pi*t) - .95*sin(4*pi*t)
-            edge.append(V(((t-.5)*114, -y-d, z)))
+            y = 22.0 + 4.8*sin(pi*t)**2 - 1.0*sin(2*pi*t)
+            edge.append(V(((t-.5)*(2*mall_half_x), -y-d, z)))
         if lod < 2:
-            for angle in [30, 60, 90]:
+            for angle in [35, 75]:
                 t = radians(angle)
-                edge.append(V((57+(11+d)*sin(t), -23.2-(11+d)*cos(t), z)))
-            for angle in [90, 60]:
+                edge.append(V((mall_half_x+(2.2+d)*sin(t), -18.5-(3.5+d)*cos(t), z)))
+            for angle in [75, 35]:
                 t = radians(angle)
-                edge.append(V((57+(11+d)*sin(t), 23.2+(11+d)*cos(t), z)))
+                edge.append(V((mall_half_x+(2.2+d)*sin(t), 18.5+(3.5+d)*cos(t), z)))
         return edge + [V((-v.x, -v.y, v.z)) for v in edge]
 
     if lod == 2:
-        # Simplified silhouette including bowed commercial centre.
         band(shape(.23), shape(24), 'facade')
         cap(shape(24), 'deck')
         return
-    # Arc ends join the opposite straight wall with the final short chord.
     storeys = [
-        (.23, 5.65, -1.3, 'shop'), (5.65,6.15,.35,'edge'),
+        (.23, 5.65, -1.2, 'shop'), (5.65,6.15,.30,'edge'),
         (6.15,7,.0,'facade'), (7,17.25,0,'facade'),
-        (17.25,18,0,'facade'), (18,22.5,-.7,'shop'), (22.5,24,.05,'facade'),
+        (17.25,18,0,'facade'), (18,22.5,-.65,'shop'), (22.5,24,.05,'facade'),
     ]
     if lod == 1:
-        storeys = [(.23,5.65,-1.3,'shop'), (5.65,18,0,'facade'), (18,22.5,-.7,'shop'),
+        storeys = [(.23,5.65,-1.2,'shop'), (5.65,18,0,'facade'), (18,22.5,-.65,'shop'),
                    (22.5,24,.05,'facade')]
     for start, end, off, tile in storeys:
         a, b = shape(start, off), shape(end, off)
-        # Join projecting steps with upward-only sills where the volume recedes.
         for i in range(len(a)):
             j = (i+1) % len(a)
             s = i % half
             mat = tile
             if tile == 'facade' and end <= 18:
-                if (2 <= s < 5) or (s >= sections+1 and s < sections+3):
+                if (1 <= s < 3) or (s >= sections+1 and s < sections+3):
                     mat = 'shop'
             panel = [a[i], a[j], b[j], b[i]]
             uv = ((s%3)/3, 0, (s%3+1)/3, 1) if mat == 'shop' else (0,0,1,1)
@@ -304,14 +326,13 @@ def podium(lod):
                 gls.face((p[i], p[j], q[j], q[i]), 'shop')
                 p, q = shape(start, off+.118), shape(end, off+.118)
                 glass = (p[i], p[j], q[j], q[i])
-                for k in range(4):
-                    win.face(inset(glass, (k+.08)/4, (k+.92)/4, .04, .93))
-                if start == .23 and s in [3, 9, 12]:
-                    # Three pairs of steel-framed glass lobby doors with transoms.
+                for k in range(3):
+                    win.face(inset(glass, (k+.08)/3, (k+.92)/3, .04, .93))
+                if start == .23 and s in [2, 6, 10]:
                     p, q = shape(start, off+.22), shape(4.28, off+.22)
                     for t in [.15, .5, .85]:
-                        girder(p[i].lerp(p[j],t), q[i].lerp(q[j],t), .16)
-                    girder(q[i].lerp(q[j],.15), q[i].lerp(q[j],.85), .2)
+                        girder(p[i].lerp(p[j],t), q[i].lerp(q[j],t), .15)
+                    girder(q[i].lerp(q[j],.15), q[i].lerp(q[j],.85), .19)
                     for t in [.443,.557]:
                         pt = p[i].lerp(p[j],t)
                         block(pt.x, pt.y, .07,.18, 1.18, 2.55, 'brass')
@@ -320,50 +341,50 @@ def podium(lod):
                     p, q = shape(low, depth), shape(high, depth)
                     main.face(inset([p[i],p[j],q[j],q[i]], left, right, 0, 1),
                               material, uv=(u,0,v,1))
-                if 11 <= s < 14:
-                    plaque(0,1,10.1,14.4,'mall',.09,(s-11)/3,(s-10)/3)
-                if 6 <= s <= 9:
-                    plaque(.11,.89,7.66,16.65,'shadow',.12)
-                    plaque(.13,.87,7.81,16.5,'white',.15)
-                    plaque(.17,.83,8.04,16.27,'banner'+str(s-6),.19)
-                if 15 <= s < 17:
-                    plaque(0,1,8,15,'shadow',.1)
-                    plaque(0,1,8.17,14.83,'slate',.145)
+                if 7 <= s < 10:
+                    plaque(0,1,10.2,14.5,'mall',.09,(s-7)/3,(s-6)/3)
+                if 3 <= s <= 6:
+                    plaque(.10,.90,7.66,16.65,'shadow',.12)
+                    plaque(.12,.88,7.81,16.5,'white',.15)
+                    plaque(.16,.84,8.04,16.27,'banner'+str(s-3),.19)
+                if 10 <= s < 13:
+                    plaque(0,1,8.0,15.4,'shadow',.10)
+                    plaque(0,1,8.18,15.22,'slate',.145)
         if off >= 0 and end in [6.15, 18]:
-            inner = shape(end, -.72)
+            inner = shape(end, -.68)
             for i in range(len(b)):
                 j = (i+1) % len(b)
                 main.face([b[i], b[j], inner[j], inner[i]], 'edge', UP)
     cap(shape(24, .05), 'deck')
     if lod == 1:
         return
-    # Covered pavement and structural outriggers along both curved shopping fronts.
+    # Covered pedestrian shopping canopy along both curved Emall fronts
     for side in [0, half]:
-        a, b = shape(5.15, 3.5), shape(5.15, -1.35)
+        a, b = shape(5.15, 3.2), shape(5.15, -1.25)
         for i in range(side+1, side+sections-1):
             j = i+1
             main.face([a[i], a[j], b[j], b[i]], 'slate', UP)
-            girder(a[i], a[j], .23, 'silver', .5)
-            girder(a[i], b[i], .16, 'silver')
-            girder(a[i].lerp(a[j],.5), b[i].lerp(b[j],.5), .13, 'silver')
+            girder(a[i], a[j], .22, 'silver', .48)
+            girder(a[i], b[i], .15, 'silver')
+            girder(a[i].lerp(a[j],.5), b[i].lerp(b[j],.5), .12, 'silver')
             post = a[i].lerp(b[i], .62)
-            block(post.x, post.y, .48, .52, .23, 6., 'silver')
-        girder(a[j], b[j], .16, 'silver')
+            block(post.x, post.y, .44, .46, .23, 5.9, 'silver')
+        girder(a[j], b[j], .15, 'silver')
     for i in range(len(a)):
         j = (i+1) % len(a)
         p, q = shape(24, -.14)[i], shape(24, -.14)[j]
-        girder(p+UP*.3, q+UP*.3, .45, 'white', .84)
-    # Rooftop service core, skylights and mechanical ventilation banks.
-    block(0, 0, 15, 23, 24, 26.25, 'shadow', 'edge')
+        girder(p+UP*.3, q+UP*.3, .42, 'white', .80)
+    # Rooftop service core, skylights & mechanical louvers strictly inside the central Emall roof!
+    block(0, 0, 12, 16, 24, 26.25, 'shadow', 'edge')
     for side in [-1, 1]:
-        block(0, side*22, 24, 10.3, 24, 24.42, 'white')
-        block(0, side*22, 23, 9.6, 24.42, 24.8, 'shop', 'slate')
-        for i in range(-5, 6):
-            block(i*2, side*22, .12, 9.7, 24.8, 24.94, 'silver')
+        block(0, side*14.5, 19, 6.2, 24, 24.42, 'white')
+        block(0, side*14.5, 18, 5.6, 24.42, 24.8, 'shop', 'slate')
+        for i in range(-4, 5):
+            block(i*2.0, side*14.5, .12, 5.7, 24.8, 24.94, 'silver')
         for i in range(-2, 3):
-            block(side*3.5, i*4.25, 5.4, 3.25, 26.25, 27.2, 'silver', 'shadow')
+            block(side*2.8, i*3.1, 4.2, 2.4, 26.25, 27.2, 'silver', 'shadow')
             for j in range(-1, 2):
-                block(side*3.5, i*4.25+j*.85, 5.34, .29, 27.2, 27.34, 'edge')
+                block(side*2.8, i*3.1+j*.65, 4.14, .24, 27.2, 27.34, 'edge')
 
 
 def plaza(lod):
@@ -522,9 +543,19 @@ stats = {}
 for lod in range(3):
     main = Surface(['','_LOD1','_LOD2'][lod])
     plaza(lod)
+    n0 = len(main.points)
     podium(lod)
-    for hand in [-1,1]:
-        tower(hand,lod)
+    pod_xs = [p[0] for p in list(main.points)[n0:]]
+    n1 = len(main.points)
+    tower(-1, lod)
+    lt_xs = [p[0] for p in list(main.points)[n1:]]
+    n2 = len(main.points)
+    tower(1, lod)
+    rt_xs = [p[0] for p in list(main.points)[n2:]]
+    gap_l = min(pod_xs) - max(lt_xs)
+    gap_r = min(rt_xs) - max(pod_xs)
+    print(f'LOD{lod} Tower-Emall clearance: left_gap={gap_l:.2f}m, right_gap={gap_r:.2f}m', flush=True)
+    assert gap_l >= 4.0 and gap_r >= 4.0, (gap_l, gap_r)
     obj = main.object(material)
     objects[obj.name] = obj
 for part in (gls, win):

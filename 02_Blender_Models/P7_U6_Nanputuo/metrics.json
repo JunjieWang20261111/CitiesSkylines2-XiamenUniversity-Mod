@@ -150,31 +150,6 @@
       "degenerate": 0,
       "south_margin": 78.9079
     },
-    "XMUNanputuoPagodas_Wtr": {
-      "vertices": 30,
-      "faces": 28,
-      "triangles": 28,
-      "split_est": 30,
-      "materials": 0,
-      "bounds": [
-        [
-          -270.58109,
-          -181.59816
-        ],
-        [
-          236.71987,
-          273.74
-        ],
-        [
-          0.3,
-          0.3
-        ]
-      ],
-      "low_horiz": 0,
-      "down_horiz": 0,
-      "degenerate": 0,
-      "south_margin": 2.9418
-    },
     "XMUNanputuoPagodas_LOD1": {
       "vertices": 3338,
       "faces": 2449,

@@ -28,7 +28,8 @@ from datetime import datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-BACKUP_DIR = PROJECT_ROOT / "07_Build_Releases" / "Base_v0.2.0" / "prefab_backups"
+BACKUP_DIR = PROJECT_ROOT / "07_Build_Releases" / "v1.0.0" / "prefab_backups"
+PALMS_JSON = PROJECT_ROOT / "01_Reference_Design" / "Campus_Master_Map" / "XMU_v1_Campus_Palms.json"
 
 CS2_IMPORTED_ROOT = (
     Path(os.environ["USERPROFILE"])
@@ -278,6 +279,7 @@ def validate_odin_output(odin_text: str, expected_cids: set[str]):
     assert parsed["m_LotWidth"] == 104 and parsed["m_LotDepth"] == 92
     comp_names = [c["name"] for c in parsed["components"]["$rcontent"]]
     assert "BuildingTerraformOverride" not in comp_names, "BuildingTerraformOverride must be removed!"
+    assert "UniqueObject" in comp_names, "UniqueObject must be present (build-once unique landmark)!"
     assert "ObjectSubObjects" in comp_names and "ObjectSubNets" in comp_names
     for cid in expected_cids:
         assert f'$fstrref:"CID:{cid}"' in odin_text, f"Missing expected CID:{cid}!"
@@ -315,7 +317,7 @@ def main():
     # Build clean CS2 v1.7.0f1 OdinSerializer Prefab tree with strict top-down $id & $type order!
     w = OdinWriter()
 
-    def make_subobject_info(ref_str: str, ux: float, uy: float, uz: float, ry: float, age: float = 0.0) -> dict:
+    def make_subobject_info(ref_str: str, ux: float, uy: float, uz: float, ry: float, age: float = 0.0, preserve_age: bool = False) -> dict:
         oid = w.ref_id()
         otype = w.type_tok("Game.Prefabs.ObjectSubObjectInfo, Game")
         return {
@@ -328,7 +330,7 @@ def main():
             "m_GroupIndex": 0,
             "m_Probability": 100,
             "m_Age": _clean_num(age),
-            "m_PreserveAge": False,
+            "m_PreserveAge": bool(preserve_age),
             "m_ColorVariation": 0,
         }
 
@@ -431,6 +433,11 @@ def main():
             "m_Icon": icon_uri,
             "m_IsDebugObject": False,
         }),
+        # Native CS2 UniqueObject component: enforces build-once unique landmark university per city!
+        w.obj("Game.Prefabs.UniqueObject, Game", {
+            "name": "UniqueObject",
+            "active": True,
+        }),
     ])
 
     # Unlockable (allocate parent $id before m_RequireAll/m_RequireAny lists)
@@ -446,6 +453,12 @@ def main():
         "m_IgnoreDependencies": False,
     })
 
+    # Load guaranteed collision-free native CS2 Palm Trees (RoyalPalm, CoconutPalm, SylvesterPalm, FloridaPalm)
+    palm_entries = []
+    if PALMS_JSON.is_file():
+        palm_entries = json.loads(PALMS_JSON.read_text(encoding="utf-8")).get("base_campus_palms", [])
+        print(f"[PALMS] Attaching {len(palm_entries)} native CS2 palm trees to XMUCampusBase!")
+
     # ObjectSubObjects (top-down $id: component -> array -> items)
     oso_id = w.ref_id()
     oso_type = w.type_tok("Game.Prefabs.ObjectSubObjects, Game")
@@ -456,6 +469,8 @@ def main():
          for _, cid, ux, uy, uz, ry in resolved_subobjects]
         + [make_subobject_info(GUID_PED_SPAWN_LOC, ux, uy, uz, ry, age=0.5)
            for ux, uy, uz, ry in PED_SPAWN_POINTS]
+        + [make_subobject_info(p["guid"], p["unity_x"], p["unity_y"], p["unity_z"], p["rot_y_deg"], age=p["age"], preserve_age=True)
+           for p in palm_entries]
     )
     components.append({
         "$id": oso_id,

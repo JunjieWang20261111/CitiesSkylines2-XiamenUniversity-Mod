@@ -499,8 +499,8 @@ def pool():
             for j,(r,t) in enumerate(pairs(q)):
                 if len({a,b,r,t})==4:
                     assert geometry.intersect_line_line_2d(Vector(a),Vector(b),Vector(r),Vector(t)) is None,(i,j)
-    cap(inner,.12,'slate')
-    if not L: cap(liquid,.30,None,True)
+    # Native CS2 PBR specular Fangsheng Pond water on main mesh across LOD0/1/2 (no unsupported _Wtr.fbx!)
+    cap(liquid,.30,'slate',False)
     wrap(ring(outside,0),ring(outside,.245),'stone')
     wrap(ring(outside,.245),ring(bank,.245),'paving')
     wrap(ring(bank,0),ring(bank,.46),'stone')
@@ -644,6 +644,9 @@ for name in [M,T]:
     assert stats[name+'_LOD1']['faces']<stats[name]['faces']*.48
     assert stats[name+'_LOD2']['triangles']<1500
 assert set(locations)==set(ITEMS)
+stale_wtr=ROOT/'04_ProjectFiles'/T/(T+'_Wtr.fbx')
+if stale_wtr.exists():
+    stale_wtr.unlink()
 for obj in objects:
     export(obj,ROOT/'04_ProjectFiles'/obj.name.split('_')[0]/(obj.name+'.fbx'))
 for obj in objects:

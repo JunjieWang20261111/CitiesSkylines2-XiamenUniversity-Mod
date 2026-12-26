@@ -1,0 +1,37 @@
+{
+  "XMUGatesUpgrade": {
+    "cid": "3e6b36dd2a67933b51a97fc195c5ab25",
+    "uri": "assetdb://global/3e6b36dd2a67933b51a97fc195c5ab25",
+    "file": "XMUGatesUpgrade_Icon_128_b5c75d82b9a340cde49d1e13d2ba0964.png"
+  },
+  "XMUSongenCluster": {
+    "cid": "f4a81ed80865c6e2a957f9a8ddd1cd1c",
+    "uri": "assetdb://global/f4a81ed80865c6e2a957f9a8ddd1cd1c",
+    "file": "XMUSongenCluster_Icon_128_37b496554fb965ff7dd2756094104f4b.png"
+  },
+  "XMUSportsComplex": {
+    "cid": "7ed272cde2beed7ff27f7e54b96cc89b",
+    "uri": "assetdb://global/7ed272cde2beed7ff27f7e54b96cc89b",
+    "file": "XMUSportsComplex_Icon_128_71853c317d9ae2491fc0e50c42c96d7a.png"
+  },
+  "XMULibrary": {
+    "cid": "78a5a5aeee007caf22a15e08cf2d24d9",
+    "uri": "assetdb://global/78a5a5aeee007caf22a15e08cf2d24d9",
+    "file": "XMULibrary_Icon_128_2b27ee176c5b379e31a8291f7dc73644.png"
+  },
+  "XMUJiannanComplex": {
+    "cid": "19033026764c1dd1121dff85f17e0918",
+    "uri": "assetdb://global/19033026764c1dd1121dff85f17e0918",
+    "file": "XMUJiannanComplex_Icon_128_600b18000befba692cbd7d235622d974.png"
+  },
+  "XMUNanputuoTemple": {
+    "cid": "ef8f3fea30cc4c220191ad76c8e7ee1c",
+    "uri": "assetdb://global/ef8f3fea30cc4c220191ad76c8e7ee1c",
+    "file": "XMUNanputuoTemple_Icon_128_9867521e68b9e1b92fc44a92aaf690d3.png"
+  },
+  "XMUShimaoTwinTowers": {
+    "cid": "4de423ad310b10bbd988818cd5086c5b",
+    "uri": "assetdb://global/4de423ad310b10bbd988818cd5086c5b",
+    "file": "XMUShimaoTwinTowers_Icon_128_cb60539ce964a6635e6cdadccfa03cb0.png"
+  }
+}

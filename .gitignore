@@ -11,6 +11,8 @@
 *.cok
 *.cok.cid
 *.Prefab.bak
+07_Build_Releases/**/prefab_backups/**
+07_Build_Releases/**/retired_massing_backup/**
 03_Texture_Sources/**/*.png
 03_Texture_Sources/**/*.tga
 03_Texture_Sources/**/*.tif

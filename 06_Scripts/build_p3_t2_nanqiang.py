@@ -1296,8 +1296,10 @@ def build_yifu_building(bm, uv, bm_win, uv_win, it: dict, lod: int) -> list[list
 
     if lod == 2:
         # Clean crisp West granite tower + Main crimson/granite wing + granite cornice & East frame + orange-red hipped roof
+        # Terminate crimson brick core 1.65m short of x_e so East face NEVER coplanarly Z-fights with East granite end wall!
+        x_core_e = x_e - 1.65
         add_box(l_bm, l_uv, x_tw_cx, by, 0.0, z_tower, tw_L, body_W, "GRANITE_SCORED", uv_top="ROOF_MEMBRANE_WALK")
-        add_box(l_bm, l_uv, 0.5 * (x_tw_e + x_e), by, 0.0, z_eave, x_e - x_tw_e, body_W, "CRIMSON_BRICK", skip_top=True)
+        add_box(l_bm, l_uv, 0.5 * (x_tw_e + x_core_e), by, 0.0, z_eave, x_core_e - x_tw_e, body_W, "CRIMSON_BRICK", skip_top=True)
         add_box(l_bm, l_uv, 0.5 * (x_tw_e + x_e), by, z_5f, z_5f + 0.85, x_e - x_tw_e + 0.25, body_W + 0.25, "GRANITE_SCORED")
         add_box(l_bm, l_uv, x_e - 0.85, by, 0.0, z_eave, 1.7, body_W + 0.15, "GRANITE_SCORED")
     else:
@@ -1345,18 +1347,22 @@ def build_yifu_building(bm, uv, bm_win, uv_win, it: dict, lod: int) -> list[list
         x_w1 = x_e - 1.6
         mw_cx = 0.5 * (x_w0 + x_e)
         mw_L = x_e - x_w0
+        # Terminate brick core & 6F clerestory cleanly inside East granite end wall (x_e - 1.65) -> ZERO East-wall Z-fighting!
+        x_core_e = x_e - 1.65
+        core_cx = 0.5 * (x_w0 + x_core_e)
+        core_L = x_core_e - x_w0
         # Core body up to 5F (crimson brick) + 6F recessed clerestory + East white granite end pier
-        add_box(l_bm, l_uv, mw_cx, by, z_plinth, z_5f, mw_L, body_W - 0.20, "CRIMSON_BRICK", skip_top=True)
+        add_box(l_bm, l_uv, core_cx, by, z_plinth, z_5f, core_L, body_W - 0.20, "CRIMSON_BRICK", skip_top=True)
         # 6F slightly recessed clerestory penthouse band (Z = 17.0 .. 20.0m)
-        add_box(l_bm, l_uv, mw_cx, by, z_5f, z_eave, mw_L, body_W - 1.10, "DARK_CURTAIN_WALL", skip_top=True)
+        add_box(l_bm, l_uv, core_cx, by, z_5f, z_eave, core_L, body_W - 1.10, "DARK_CURTAIN_WALL", skip_top=True)
         # White granite cornice fascia / eaves wrapping 5F top & 6F roof eave
         add_box(l_bm, l_uv, mw_cx, by, z_5f - 0.25, z_5f + 0.55, mw_L + 0.25, body_W + 0.25,
                 "GRANITE_SCORED", uv_top="ROOF_MEMBRANE_WALK", uv_bot="SHADED_CORRIDOR", skip_bot=False)
         add_box(l_bm, l_uv, mw_cx, by, z_eave - 0.35, z_eave + 0.18, mw_L + 0.25, body_W + 0.35,
                 "GRANITE_SCORED", uv_top="ROOF_MEMBRANE_WALK", uv_bot="SHADED_CORRIDOR", skip_bot=False)
-        # East granite end wall frame (flush on East so >2.4m clear of Furong 3!)
-        add_box(l_bm, l_uv, x_e - 0.85, by, z_plinth, z_eave + 0.2, 1.7, body_W + 0.10,
-                "GRANITE_SCORED", uv_top="ROOF_MEMBRANE_WALK")
+        # East granite end wall frame (flush on East so >2.4m clear of Furong 3, capped cleanly under 6F eave cornice!)
+        add_box(l_bm, l_uv, x_e - 0.85, by, z_plinth, z_eave - 0.35, 1.7, body_W + 0.10,
+                "GRANITE_SCORED", skip_top=True)
 
         # Rhythmic faceted bay windows & deep crimson brick spandrel bands on South & North facades!
         n_bays = 9 if lod == 0 else 5
@@ -1408,10 +1414,10 @@ def build_yifu_building(bm, uv, bm_win, uv_win, it: dict, lod: int) -> list[list
                 za = z_plinth + fl * fh + 1.05
                 zb = z_plinth + (fl + 1) * fh - 0.35
                 xa, xb = x_tw_e + 0.75, x_w0 - 0.75
-                add_quad(l_bm, l_uv, (xa, y_s - 0.09, za), (xb, y_s - 0.09, za),
-                         (xb, y_s - 0.09, zb), (xa, y_s - 0.09, zb), "DARK_CURTAIN_WALL")
-                add_win_quad(l_bmw, l_uvw, (xa + 0.06, y_s - 0.14, za + 0.05), (xb - 0.06, y_s - 0.14, za + 0.05),
-                             (xb - 0.06, y_s - 0.14, zb - 0.05), (xa + 0.06, y_s - 0.14, zb - 0.05))
+                add_quad(l_bm, l_uv, (xa, y_s - 0.13, za), (xb, y_s - 0.13, za),
+                         (xb, y_s - 0.13, zb), (xa, y_s - 0.13, zb), "DARK_CURTAIN_WALL")
+                add_win_quad(l_bmw, l_uvw, (xa + 0.06, y_s - 0.19, za + 0.05), (xb - 0.06, y_s - 0.19, za + 0.05),
+                             (xb - 0.06, y_s - 0.19, zb - 0.05), (xa + 0.06, y_s - 0.19, zb - 0.05))
 
     # -------------------------------------------------------------------------
     # C. ORANGE-RED CORRUGATED PITCHED HIPPED ROOF (confirmed in 05_芙蓉三_02!)
@@ -1465,13 +1471,13 @@ def build_yifu_building(bm, uv, bm_win, uv_win, it: dict, lod: int) -> list[list
             add_box(l_bm, l_uv, pc_cx, pc_y_back - 2.95, 0.0, 0.52, pc_w * 0.72, 0.55, "STONE_PLINTH")
             add_box(l_bm, l_uv, pc_cx, pc_y_back - 3.45, 0.0, 0.25, pc_w * 0.68, 0.50, "STONE_PLINTH")
 
-        # Recessed glazed hotel lobby entrance doors behind porte-cochère
-        add_box(l_bm, l_uv, pc_cx, pc_y_back - 0.15, 0.85, 4.4, pc_w * 0.62, 0.45, "DARK_CURTAIN_WALL")
+        # Recessed glazed hotel lobby entrance doors behind porte-cochère (cleanly forward of brick wall!)
+        add_box(l_bm, l_uv, pc_cx, y_s - 0.06, 0.85, 4.4, pc_w * 0.62, 0.30, "DARK_CURTAIN_WALL")
         if lod == 0 and l_bmw is not None:
-            add_win_quad(l_bmw, l_uvw, (pc_cx - 2.8, pc_y_back - 0.44, 0.95),
-                         (pc_cx + 2.8, pc_y_back - 0.44, 0.95),
-                         (pc_cx + 2.8, pc_y_back - 0.44, 4.25),
-                         (pc_cx - 2.8, pc_y_back - 0.44, 4.25))
+            add_win_quad(l_bmw, l_uvw, (pc_cx - 2.8, y_s - 0.27, 0.95),
+                         (pc_cx + 2.8, y_s - 0.27, 0.95),
+                         (pc_cx + 2.8, y_s - 0.27, 4.25),
+                         (pc_cx - 2.8, y_s - 0.27, 4.25))
 
         # Twin front fluted Ionic cream-stone columns + rear wall pilasters
         col_segs_pc = 16 if lod == 0 else 8
@@ -1485,8 +1491,9 @@ def build_yifu_building(bm, uv, bm_win, uv_win, it: dict, lod: int) -> list[list
                     uv_bot="SHADED_CORRIDOR", skip_bot=False)
             # Side granite abutment pier back at building face
             add_box(l_bm, l_uv, sx_c, pc_y_back - 0.55, 0.0, 5.65, 1.15, 1.15, "GRANITE_SCORED")
-            # Longitudinal side entablature beam linking front column to building!
-            add_box(l_bm, l_uv, sx_c, 0.5 * (pc_y_front + pc_y_back), 5.35, 6.75, 0.88, pc_depth,
+            # Longitudinal side entablature beam linking behind front pediment (yf_in = pc_y_front+0.92) to building!
+            beam_y0 = pc_y_front + 0.92
+            add_box(l_bm, l_uv, sx_c, 0.5 * (beam_y0 + pc_y_back), 5.35, 6.75, 0.88, pc_y_back - beam_y0,
                     "GRANITE_SCORED", uv_top="ROOF_MEMBRANE_WALK", uv_bot="SHADED_CORRIDOR", skip_bot=False)
 
         # TRUE SEMICIRCULAR ARCHED FRONT FASCIA / PEDIMENT (Z=4.2..7.7m, arch opening radius=3.95m!)

@@ -563,22 +563,9 @@ def build_yanwu_field(bm, uv_layer, bm_win, uv_win, bp_item: dict, lod: int):
         add_inner_infield=True,
     )
 
-    # 3. Athletic charcoal D-zone half-moon jump pads inside North & South curves (Z=0.162m, +1.4cm above infield)
-    if lod <= 1:
-        for sign_v in (+1.0, -1.0):
-            d_pts = []
-            n_d = 12 if lod == 0 else 6
-            for i in range(n_d + 1):
-                ang = (0.0 if sign_v > 0 else math.pi) + math.pi * i / n_d
-                u = -1.2 + 23.0 * math.cos(ang)
-                v = sign_v * (53.2 + 18.5 * abs(math.sin(ang)))
-                d_pts.append(fr.pt2(u, v))
-            add_skirted_polygon_pad(
-                bm, uv_layer, d_pts,
-                z_top=0.162, z_bot=0.148,
-                uv_top=UV_COMPLEX["DARK_STEEL_METAL"],
-                uv_skirt=UV_COMPLEX["DARK_STEEL_METAL"],
-            )
+    # 3. Clean continuous teal-green synthetic D-zone infields inside North & South curves
+    #    (Already rendered flush at Z=0.148m by add_oval_track_ribbon's inner infield — matching real Yanwu Field photos,
+    #     with ZERO dark metallic half-moon pads!)
 
     # 4. Mowed emerald soccer pitch (64m x 104m) at Z=0.178m (+3.0cm step above infield, skirted to 0.148m!)
     pu0, pu1 = -33.2, 30.8
@@ -1354,25 +1341,23 @@ def build_wang_qingming_pool(bm, uv_layer, bm_win, uv_win, bm_wtr, uv_wtr, bp_it
     add_box_local(bm, uv_layer, fr, pu0, pu1, pv1, v_max, z_pool_floor, z_deck,
                   UV_HALLS["RED_BRICK_FACADE"], uv_top=UV_HALLS["POOL_DECK_TILE"], top=True, bottom=False, south=False, east=False, west=False)
 
-    # C) Rooftop 50m x 23m Pool Basin Floor (Z=9.70m, 10 dark-navy T-end Olympic lanes on luminous turquoise mosaic!)
+    # C) Rooftop 50m x 23m Pool PBR Specular Water Surface at Z=11.02m across LOD0/1/2!
+    #    (Replaces unsupported _Wtr.fbx — crisp shimmering blue water + submerged 10-lane Olympic markings!)
     add_quad_uv(
         bm, uv_layer,
-        fr.pt(pu0, pv0, z_pool_floor), fr.pt(pu1, pv0, z_pool_floor),
-        fr.pt(pu1, pv1, z_pool_floor), fr.pt(pu0, pv1, z_pool_floor),
+        fr.pt(pu0, pv0, z_pool_wtr), fr.pt(pu1, pv0, z_pool_wtr),
+        fr.pt(pu1, pv1, z_pool_wtr), fr.pt(pu0, pv1, z_pool_wtr),
         UV_HALLS["POOL_FLOOR_10LANE"],
     )
-    # Four inward-facing tiled pool basin walls (Z=9.70..11.20m) so basin is 100% solid & watertight!
-    # West inner wall faces +U: (pu0, pv0, z_f) -> (pu0, pv1, z_f) -> (pu0, pv1, z_d) -> (pu0, pv0, z_d)
-    add_quad_uv(bm, uv_layer, fr.pt(pu0, pv0, z_pool_floor), fr.pt(pu0, pv1, z_pool_floor),
+    # Four inward-facing tiled upper pool coping-to-water rim walls (Z=10.96..11.20m) so basin is 100% solid!
+    z_rim_bot = z_pool_wtr - 0.06
+    add_quad_uv(bm, uv_layer, fr.pt(pu0, pv0, z_rim_bot), fr.pt(pu0, pv1, z_rim_bot),
                 fr.pt(pu0, pv1, z_deck), fr.pt(pu0, pv0, z_deck), UV_HALLS["POOL_FLOOR_10LANE"], ((0.02, 0.02), (0.02, 0.98), (0.06, 0.98), (0.06, 0.02)))
-    # East inner wall faces -U
-    add_quad_uv(bm, uv_layer, fr.pt(pu1, pv1, z_pool_floor), fr.pt(pu1, pv0, z_pool_floor),
+    add_quad_uv(bm, uv_layer, fr.pt(pu1, pv1, z_rim_bot), fr.pt(pu1, pv0, z_rim_bot),
                 fr.pt(pu1, pv0, z_deck), fr.pt(pu1, pv1, z_deck), UV_HALLS["POOL_FLOOR_10LANE"], ((0.02, 0.02), (0.02, 0.98), (0.06, 0.98), (0.06, 0.02)))
-    # South inner wall faces +V
-    add_quad_uv(bm, uv_layer, fr.pt(pu1, pv0, z_pool_floor), fr.pt(pu0, pv0, z_pool_floor),
+    add_quad_uv(bm, uv_layer, fr.pt(pu1, pv0, z_rim_bot), fr.pt(pu0, pv0, z_rim_bot),
                 fr.pt(pu0, pv0, z_deck), fr.pt(pu1, pv0, z_deck), UV_HALLS["POOL_FLOOR_10LANE"], ((0.02, 0.02), (0.02, 0.98), (0.06, 0.98), (0.06, 0.02)))
-    # North inner wall faces -V
-    add_quad_uv(bm, uv_layer, fr.pt(pu0, pv1, z_pool_floor), fr.pt(pu1, pv1, z_pool_floor),
+    add_quad_uv(bm, uv_layer, fr.pt(pu0, pv1, z_rim_bot), fr.pt(pu1, pv1, z_rim_bot),
                 fr.pt(pu1, pv1, z_deck), fr.pt(pu0, pv1, z_deck), UV_HALLS["POOL_FLOOR_10LANE"], ((0.02, 0.02), (0.02, 0.98), (0.06, 0.98), (0.06, 0.02)))
 
     # Raised white ceramic pool coping rim (Z=11.20..11.29m)
@@ -1381,20 +1366,6 @@ def build_wang_qingming_pool(bm, uv_layer, bm_win, uv_win, bm_wtr, uv_wtr, bp_it
     add_box_local(bm, uv_layer, fr, pu1, pu1 + cw, pv0 - cw, pv1 + cw, z_deck, z_deck + 0.09, UV_HALLS["WHITE_CONCRETE_ARCH"], top=True, bottom=False)
     add_box_local(bm, uv_layer, fr, pu0, pu1, pv0 - cw, pv0, z_deck, z_deck + 0.09, UV_HALLS["WHITE_CONCRETE_ARCH"], top=True, bottom=False)
     add_box_local(bm, uv_layer, fr, pu0, pu1, pv1, pv1 + cw, z_deck, z_deck + 0.09, UV_HALLS["WHITE_CONCRETE_ARCH"], top=True, bottom=False)
-
-    # ZERO-MATERIAL _Wtr WATER SURFACE at Z=11.02m, tucked 0.22m cleanly inside basin walls (LOD0 only!)
-    if lod == 0 and bm_wtr is not None:
-        wt_u0, wt_u1 = pu0 - 0.22, pu1 + 0.22
-        wt_v0, wt_v1 = pv0 - 0.22, pv1 + 0.22
-        nu_w, nv_w = 4, 8
-        for iu in range(nu_w):
-            ua = wt_u0 + (wt_u1 - wt_u0) * iu / nu_w
-            ub = wt_u0 + (wt_u1 - wt_u0) * (iu + 1) / nu_w
-            for iv in range(nv_w):
-                va = wt_v0 + (wt_v1 - wt_v0) * iv / nv_w
-                vb = wt_v0 + (wt_v1 - wt_v0) * (iv + 1) / nv_w
-                add_win_quad(bm_wtr, uv_wtr, fr.pt(ua, va, z_pool_wtr), fr.pt(ub, va, z_pool_wtr),
-                             fr.pt(ub, vb, z_pool_wtr), fr.pt(ua, vb, z_pool_wtr))
 
     # 20 crisp white Olympic starting blocks (10 North + 10 South) & 9 floating lane lines (LOD0)
     if lod == 0:
@@ -1728,6 +1699,7 @@ def create_cs2_material(asset_name: str, backface_cull_qa: bool = False):
     sep = nt.nodes.new("ShaderNodeSeparateColor")
     nt.links.new(mm_tex.outputs["Color"], sep.inputs["Color"])
     nt.links.new(sep.outputs["Red"], bsdf.inputs["Metallic"])
+    nt.links.new(sep.outputs["Green"], bsdf.inputs["Coat Weight"])
     inv = nt.nodes.new("ShaderNodeMath")
     inv.operation = "SUBTRACT"
     inv.inputs[0].default_value = 1.0
@@ -1839,15 +1811,13 @@ def build_asset_sports_halls(bp_by_id: dict) -> dict:
     objs = {}
     bm_win = bmesh.new()
     uv_win = bm_win.loops.layers.uv.new("UVMap")
-    bm_wtr = bmesh.new()
-    uv_wtr = bm_wtr.loops.layers.uv.new("UVMap")
 
     for lod, suffix in ((0, ""), (1, "_LOD1"), (2, "_LOD2")):
         bm = bmesh.new()
         uv_layer = bm.loops.layers.uv.new("UVMap")
         build_mingpei_gymnasium(bm, uv_layer, bm_win if lod == 0 else None, uv_win if lod == 0 else None, bp_by_id["b-151338227"], lod)
         build_wang_qingming_pool(bm, uv_layer, bm_win if lod == 0 else None, uv_win if lod == 0 else None,
-                                 bm_wtr if lod == 0 else None, uv_wtr if lod == 0 else None, bp_by_id["b-151338237"], lod)
+                                 None, None, bp_by_id["b-151338237"], lod)
         st = audit_bmesh(bm, f"{asset}{suffix}", max_verts=42000, check_low_horiz=True)
         stats[f"LOD{lod}"] = st
         obj = bmesh_to_obj(bm, f"{asset}{suffix}", mat)
@@ -1863,10 +1833,11 @@ def build_asset_sports_halls(bp_by_id: dict) -> dict:
     assert len(obj_win.data.materials) == 0, f"{asset}_Win MUST have 0 materials!"
     export_cs2_fbx(obj_win, out_dir / f"{asset}_Win.fbx")
 
-    stats["Wtr"] = audit_bmesh(bm_wtr, f"{asset}_Wtr", max_verts=42000, check_low_horiz=True)
-    obj_wtr = bmesh_to_obj(bm_wtr, f"{asset}_Wtr", mat=None)
-    assert len(obj_wtr.data.materials) == 0, f"{asset}_Wtr MUST have 0 materials!"
-    export_cs2_fbx(obj_wtr, out_dir / f"{asset}_Wtr.fbx")
+    stale_wtr = out_dir / f"{asset}_Wtr.fbx"
+    if stale_wtr.exists():
+        stale_wtr.unlink()
+        print(f"  [REMOVED STALE] {stale_wtr.name}")
+    stats["Wtr"] = {"mode": "main_mesh_pbr_specular"}
 
     write_settings_json(asset, out_dir)
 
@@ -1936,7 +1907,6 @@ def render_all_qa_views():
     import_fbx_with_mat(PROJ_ROOT / "XMUSportsComplex" / "XMUSportsComplex_Win.fbx", mat_win)
     import_fbx_with_mat(PROJ_ROOT / "XMUSportsHalls" / "XMUSportsHalls.fbx", mat_hall)
     import_fbx_with_mat(PROJ_ROOT / "XMUSportsHalls" / "XMUSportsHalls_Win.fbx", mat_win)
-    import_fbx_with_mat(PROJ_ROOT / "XMUSportsHalls" / "XMUSportsHalls_Wtr.fbx", mat_wtr)
 
     # Lighting & Sky
     world = bpy.data.worlds.new("QA_World")

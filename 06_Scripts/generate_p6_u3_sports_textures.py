@@ -624,26 +624,33 @@ def make_emerald_baluster_panel(w: int, h: int, seed: int = 165) -> tuple[np.nda
 
 
 def make_pool_floor_10lane(w: int, h: int, seed: int = 201) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Wang Qingming 50m x 23m rooftop open-air Olympic pool floor (`05_航拍_屋顶露天泳池.jpg`):
-    Luminous sky-blue / turquoise ceramic mosaic tiles + 10 dark-navy T-end lane centerlines!
+    """Wang Qingming 50m x 23m rooftop open-air Olympic pool PBR specular water + submerged 10-lane markings:
+    Luminous sky-blue / turquoise sunlit water with softly refracted dark-navy T-end lane lines,
+    bright aqua caustics, and multi-scale wind-ripple normals (replaces unsupported _Wtr submesh!).
     U (x) = across pool width (23m, 10 lanes); V (y) = along 50m pool length!
     """
     n_mac = fbm_noise(h, w, seed, ((10, 0.45), (28, 0.35), (84, 0.20)))
+    n_rip = fbm_noise(h, w, seed + 7, ((36, 0.50), (96, 0.35), (220, 0.15)))
+    yy_w, xx_w = np.mgrid[0:h, 0:w].astype(np.float32)
+    u_rad = xx_w * (2.0 * math.pi / w)
+    v_rad = yy_w * (2.0 * math.pi / h)
+    rip = (
+        0.38 * np.sin(u_rad * 16.0 + v_rad * 10.0 + n_rip * 3.4)
+        + 0.26 * np.sin(u_rad * 28.0 - v_rad * 18.0 + n_rip * 2.8)
+        + 0.16 * np.cos(u_rad * 44.0 + v_rad * 32.0 + n_mac * 3.2)
+    )
     rgb = np.zeros((h, w, 3), dtype=np.float32)
-    rgb[:, :, 0] = 36.0
-    rgb[:, :, 1] = 188.0
-    rgb[:, :, 2] = 232.0
-    rgb += (n_mac - 0.5)[:, :, None] * 18.0
+    rgb[:, :, 0] = 28.0
+    rgb[:, :, 1] = 172.0
+    rgb[:, :, 2] = 224.0
+    rgb += (n_mac - 0.5)[:, :, None] * 18.0 + rip[:, :, None] * 10.0
 
-    # Crisp mosaic ceramic tile grout grid
-    hmap = np.full((h, w), 0.72, dtype=np.float32)
+    # Subtle submerged ceramic mosaic tile grid + shimmering aqua caustics
     step = 16
-    rgb[::step, :, :] *= 0.90
-    rgb[:, ::step, :] *= 0.90
-    hmap[::step, :] = 0.42
-    hmap[:, ::step] = 0.42
+    rgb[::step, :, :] *= 0.95
+    rgb[:, ::step, :] *= 0.95
 
-    # 10 dark-navy Olympic T-end lane lines + subtle 25m mid-pool cross marker!
+    # 10 dark-navy Olympic T-end lane lines softly refracted beneath clear pool water!
     im_line = Image.new("L", (w, h), 0)
     dr = ImageDraw.Draw(im_line)
     lw = max(5, int(round(w * 0.0085)))
@@ -656,17 +663,18 @@ def make_pool_floor_10lane(w: int, h: int, seed: int = 201) -> tuple[np.ndarray,
         dr.line([xc, y_start, xc, y_end], fill=255, width=lw)
         dr.line([xc - t_half, y_start, xc + t_half, y_start], fill=255, width=lw)
         dr.line([xc - t_half, y_end, xc + t_half, y_end], fill=255, width=lw)
-        # Subtle 25m half-length cross tick
         ym = h // 2
         dr.line([xc - int(t_half * 0.55), ym, xc + int(t_half * 0.55), ym], fill=180, width=max(3, lw - 2))
 
-    # Perimeter light-aqua wall transition border
     dr.rectangle([0, 0, w - 1, h - 1], outline=90, width=10)
 
-    lm = np.asarray(im_line, dtype=np.float32) / 255.0
-    navy = np.array([16.0, 44.0, 74.0], dtype=np.float32)
+    lm = (np.asarray(im_line, dtype=np.float32) / 255.0) * 0.78
+    navy = np.array([18.0, 56.0, 92.0], dtype=np.float32)
     rgb = np.clip(rgb * (1.0 - lm[:, :, None]) + navy * lm[:, :, None], 10, 250)
-    gloss = np.full((h, w), 195, dtype=np.uint8)
+
+    # Pure water surface ripple heightmap for sparkling HDRP reflections!
+    hmap = np.clip(0.50 + rip * 0.22 + (n_rip - 0.5) * 0.08, 0.0, 1.0)
+    gloss = np.full((h, w), 248, dtype=np.uint8)
     return rgb, hmap, gloss
 
 
@@ -848,9 +856,9 @@ def build_sports_halls_atlas():
     print("\n=== Generating XMUSportsHalls 2048x2048 PBR Atlas ===")
     ab = AtlasBuilder("XMUSportsHalls", S)
 
-    # 1. POOL_FLOOR_10LANE (0.00..0.50, 0.50..1.00) -> 1024x1024 (SnowRemove=255 so pool never snows over!)
+    # 1. POOL_FLOOR_10LANE (0.00..0.50, 0.50..1.00) -> 1024x1024 (PBR specular water + submerged 10-lane markings, SnowRemove=255!)
     rgb, hm, gl = make_pool_floor_10lane(1024, 1024, seed=201)
-    ab.put_region(0.00, 0.50, 0.50, 1.00, rgb, hm, normal_strength=2.2, gloss=gl, snow_rm=255)
+    ab.put_region(0.00, 0.50, 0.50, 1.00, rgb, hm, normal_strength=2.6, metal=14, coat=248, gloss=gl, snow_rm=255)
 
     # 2. CRIMSON_METAL_ROOF (0.50..1.00, 0.50..1.00) -> 1024x1024 (Mingpei vibrant crimson-red pyramidal hip roof!)
     rgb, hm = make_standing_seam_roof(1024, 1024, seed=205, base=(192, 66, 56), n_ribs=64)

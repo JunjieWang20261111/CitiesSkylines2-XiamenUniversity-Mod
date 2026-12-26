@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="trackBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A8EC9"/>
+      <stop offset="100%" stop-color="#22689E"/>
+    </linearGradient>
+    <linearGradient id="pitchGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#55AE3C"/>
+      <stop offset="100%" stop-color="#357D28"/>
+    </linearGradient>
+    <linearGradient id="bronzeArch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B25144"/>
+      <stop offset="100%" stop-color="#7E332B"/>
+    </linearGradient>
+    <linearGradient id="crimsonHip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9493E"/>
+      <stop offset="100%" stop-color="#A62D25"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="64" cy="104" rx="57" ry="15" fill="#0B161B" opacity="0.28"/>
+  <!-- Upper Background: Mingpei Crimson Hip Roof (left) & Wang Qingming White Canopy (right) -->
+  <g transform="translate(0,-4)">
+    <!-- Mingpei Gym -->
+    <rect x="14" y="42" width="36" height="18" rx="1" fill="#ECEAE2" stroke="#9A968D" stroke-width="1"/>
+    <path d="M10 43 L25 27 L41 27 L54 43 Z" fill="url(#crimsonHip)" stroke="#7A1D17" stroke-width="1.1"/>
+    <!-- Wang Qingming Natatorium + Sail Canopy -->
+    <rect x="74" y="40" width="40" height="20" rx="1" fill="#C46B5A" stroke="#8A4235" stroke-width="1"/>
+    <rect x="78" y="43" width="32" height="8" rx="1" fill="#2CB5E4"/>
+    <path d="M72 39 Q94 24 116 39 Q94 34 72 39 Z" fill="#F6F9FC" stroke="#B6C0CA" stroke-width="1.1"/>
+    <line x1="76" y1="40" x2="76" y2="23" stroke="#E2E8EE" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="112" y1="40" x2="112" y2="23" stroke="#E2E8EE" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iconic Curved Bronze-Red Yanwu East Grandstand -->
+  <rect x="38" y="57" width="52" height="14" rx="1" fill="#E4DFD4" stroke="#9A9488" stroke-width="1"/>
+  <rect x="44" y="62" width="40" height="6" fill="#2B3D4B"/>
+  <path d="M32 59 Q64 44 96 59 Q64 53 32 59 Z" fill="url(#bronzeArch)" stroke="#5E221B" stroke-width="1.2"/>
+
+  <!-- Foreground Hero: Yanwu Sky-Blue 8-Lane Oval Track + Emerald Pitch -->
+  <rect x="10" y="67" width="108" height="44" rx="22" fill="#328B72" stroke="#8C9790" stroke-width="1.2"/>
+  <rect x="14" y="70" width="100" height="38" rx="19" fill="url(#trackBlue)" stroke="#DCEBF6" stroke-width="1.4"/>
+  <rect x="20" y="75" width="88" height="28" rx="14" fill="none" stroke="#DCEBF6" stroke-width="1" opacity="0.8"/>
+  <rect x="25" y="79" width="78" height="20" rx="10" fill="#328B72"/>
+  <!-- Mowed Emerald Soccer Pitch -->
+  <rect x="35" y="79.5" width="58" height="19" rx="1" fill="url(#pitchGreen)" stroke="#EFF5EE" stroke-width="1.2"/>
+  <line x1="64" y1="79.5" x2="64" y2="98.5" stroke="#EFF5EE" stroke-width="1.1"/>
+  <circle cx="64" cy="89" r="4.8" fill="none" stroke="#EFF5EE" stroke-width="1.1"/>
+  <rect x="35" y="84" width="7" height="10" fill="none" stroke="#EFF5EE" stroke-width="1"/>
+  <rect x="86" y="84" width="7" height="10" fill="none" stroke="#EFF5EE" stroke-width="1"/>
+</svg>

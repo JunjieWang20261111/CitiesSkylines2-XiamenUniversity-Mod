@@ -15,13 +15,14 @@ mask = np.zeros_like(color)
 control = np.zeros_like(color)
 height = np.zeros((2048,2048),np.float32)
 # sRGB, metallic / coat / gloss / snow remove, stone bond columns / rows
+# Unified warm pale sandstone-granite family for Xicun piers (0) & swept lintel (4) so no dark-brown vs cool-grey clash!
 stone = [
-    ((178,171,154),0,0,63,0,4,8), ((202,161,145),0,0,59,0,4,8),
+    ((198,191,180),0,0,63,0,4,8), ((202,161,145),0,0,59,0,4,8),
     ((230,225,212),0,0,73,0,0,0), ((224,219,207),0,0,71,0,3,6),
-    ((167,145,122),0,0,57,0,4,7), ((101,95,81),90,28,137,255,0,0),
-    ((111,121,115),0,0,81,255,0,0), ((56,78,101),121,89,145,255,0,0),
+    ((204,192,176),0,0,59,0,4,7), ((101,95,81),90,28,137,255,0,0),
+    ((154,150,142),0,0,76,255,0,0), ((56,78,101),121,89,145,255,0,0),
     ((216,211,197),0,0,52,0,8,8), ((214,208,191),0,0,60,0,3,5),
-    ((184,177,163),0,0,69,0,0,0), ((203,195,174),53,24,121,0,6,4)
+    ((194,187,176),0,0,67,0,0,0), ((208,199,184),42,20,115,0,6,4)
 ]
 for i,(rgb,metal,coat,gloss,snow,nx,ny) in enumerate(stone):
     y,x = np.mgrid[:512,:512]
@@ -42,7 +43,7 @@ for i,(rgb,metal,coat,gloss,snow,nx,ny) in enumerate(stone):
     control[reg][:,:,3] = snow
     height[reg] = field
 
-for i,(name,bg,ink) in enumerate([("Danan",1,(243,192,86)),("Xicun",4,(246,193,84)),
+for i,(name,bg,ink) in enumerate([("Danan",1,(243,192,86)),("Xicun",4,(238,182,58)),
                                   ("Danan",3,(83,83,76)),("Danan",3,(203,174,108))]):
     y0,x0 = 1536+i//2*256,i%2*1024
     reg = np.s_[y0:y0+256,x0:x0+1024]

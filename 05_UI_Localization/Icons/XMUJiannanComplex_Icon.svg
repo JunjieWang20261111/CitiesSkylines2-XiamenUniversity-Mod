@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="jnEmerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22996E"/>
+      <stop offset="100%" stop-color="#0E5A40"/>
+    </linearGradient>
+    <linearGradient id="jnRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DF6A45"/>
+      <stop offset="100%" stop-color="#B04425"/>
+    </linearGradient>
+    <linearGradient id="jnStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2EEE4"/>
+      <stop offset="100%" stop-color="#D4CEC0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="64" cy="107" rx="56" ry="12.5" fill="#0B161B" opacity="0.28"/>
+  <ellipse cx="64" cy="104.5" rx="55" ry="11.8" fill="#E5E1D8" stroke="#9E9789" stroke-width="1.2"/>
+  <!-- Foreground Terracotta Shangxian Crescent Edge -->
+  <path d="M18 106 Q64 116 110 106 Q64 111 18 106 Z" fill="#C45344" opacity="0.85"/>
+
+  <!-- Flanking Crescent Wing Halls (Chengyi / Nanan / Nanguang) -->
+  <rect x="10" y="68" width="24" height="30" rx="1" fill="url(#jnStone)" stroke="#9C9588" stroke-width="1"/>
+  <rect x="94" y="68" width="24" height="30" rx="1" fill="url(#jnStone)" stroke="#9C9588" stroke-width="1"/>
+  <path d="M7 69 L15 59 L31 59 L37 69 Z" fill="url(#jnRed)" stroke="#822F19" stroke-width="1"/>
+  <path d="M91 69 L97 59 L113 59 L121 69 Z" fill="url(#jnRed)" stroke="#822F19" stroke-width="1"/>
+  <g fill="#5B2020">
+    <rect x="14" y="84" width="4.5" height="14" rx="2"/>
+    <rect x="21" y="84" width="4.5" height="14" rx="2"/>
+    <rect x="102.5" y="84" width="4.5" height="14" rx="2"/>
+    <rect x="109.5" y="84" width="4.5" height="14" rx="2"/>
+  </g>
+
+  <!-- Central Grand Jiannan Auditorium Facade -->
+  <rect x="33" y="55" width="62" height="44" rx="1" fill="url(#jnStone)" stroke="#968F82" stroke-width="1.2"/>
+  <!-- 5 Classical Entrance Arches + Palace Lanterns -->
+  <g fill="#42181A">
+    <path d="M38 99 L38 80 A3.8 3.8 0 0 1 45.6 80 L45.6 99 Z"/>
+    <path d="M48.5 99 L48.5 80 A3.8 3.8 0 0 1 56.1 80 L56.1 99 Z"/>
+    <path d="M59.2 99 L59.2 78.5 A4.8 4.8 0 0 1 68.8 78.5 L68.8 99 Z"/>
+    <path d="M71.9 99 L71.9 80 A3.8 3.8 0 0 1 79.5 80 L79.5 99 Z"/>
+    <path d="M82.4 99 L82.4 80 A3.8 3.8 0 0 1 90.0 80 L90.0 99 Z"/>
+  </g>
+  <!-- Crimson Lanterns -->
+  <g fill="#D82B2B">
+    <circle cx="41.8" cy="81" r="2.1"/>
+    <circle cx="52.3" cy="81" r="2.1"/>
+    <circle cx="64.0" cy="79.5" r="2.4"/>
+    <circle cx="75.7" cy="81" r="2.1"/>
+    <circle cx="86.2" cy="81" r="2.1"/>
+  </g>
+  <!-- Golden Jiannan Plaque -->
+  <rect x="52" y="63" width="24" height="5.5" rx="0.8" fill="#8C2327" stroke="#E8BF52" stroke-width="1"/>
+  <line x1="56" y1="65.8" x2="72" y2="65.8" stroke="#F4CD60" stroke-width="2" stroke-dasharray="3,2"/>
+
+  <!-- 3-Tier Iconic Emerald-Trimmed Terracotta Swallowtail Roofs! -->
+  <!-- Tier 1 Lower Skirt -->
+  <path d="M24 58 Q36 53 42 46 L86 46 Q92 53 104 58 Z" fill="url(#jnRed)" stroke="#7F2C16" stroke-width="1.1"/>
+  <path d="M24 58 L104 58" stroke="#18845E" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tier 2 Mid Clerestory + Emerald Roof -->
+  <rect x="39" y="40" width="50" height="7" fill="#9E2528" stroke="#6B1618" stroke-width="0.9"/>
+  <path d="M30 42 Q42 36 48 28 L80 28 Q86 36 98 42 Z" fill="url(#jnEmerald)" stroke="#0A4530" stroke-width="1.1"/>
+  <path d="M30 42 L98 42" stroke="#E07D32" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Tier 3 Upper Grand Swallowtail Crown -->
+  <path d="M38 29 Q48 24 53 15.5 Q64 19.5 75 15.5 Q80 24 90 29 Z" fill="url(#jnRed)" stroke="#7F2C16" stroke-width="1.1"/>
+  <path d="M49 12.5 Q55 17 64 15.8 Q73 17 79 12.5" fill="none" stroke="#F4F8FB" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

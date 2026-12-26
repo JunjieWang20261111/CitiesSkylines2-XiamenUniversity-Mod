@@ -26,7 +26,7 @@ pal={
  'jade':((47,125,96),150,120,0), 'smoke':((79,105,100),148,120,0),
  'red':((181,81,53),97,32,0), 'celadon':((45,120,92),154,145,0),
  'stone':((219,210,196),58,0,0),'carved':((232,225,213),72,0,0),
- 'paving':((183,175,165),60,0,0),'slate':((40,83,81),54,0,255),
+ 'paving':((183,175,165),60,0,0),'slate':((26,76,78),246,248,255),
  'beam':((132,40,35),88,20,255),'column':((159,37,32),96,28,255),
  'gold':((231,175,77),170,90,0),'trim':((33,100,127),150,120,0),
  'window':((53,54,56),145,55,255),'door':((103,32,29),85,19,255),
@@ -45,7 +45,7 @@ for i,key in enumerate(names):
     y,x=np.mgrid[:h,:w]
     rgb=np.full((h,w,3),base,dtype=float)
     relief=rng.normal(0,.028,(h,w))
-    mask[area]=[185 if key=='gold' else 0,coat,0,gloss]
+    mask[area]=[185 if key=='gold' else (18 if key=='slate' else 0),coat,0,gloss]
     ctrl[area][...,3]=snow
     if i<4:
         rib=(1+np.cos(x*np.pi/(4 if key!='celadon' else 3)))/2
@@ -54,13 +54,23 @@ for i,key in enumerate(names):
         seam=(y%18)
         relief+=rib*2.8+seam/21
         rgb*= (.82+rib*.25+seam*.005-(seam<2)*.23)[...,None]
-    if key in ('paving','stone','brick','slate'):
-        a,b={'paving':(14,11),'brick':(36,16),'stone':(112,48),'slate':(64,64)}[key]
+    if key in ('paving','stone','brick'):
+        a,b={'paving':(14,11),'brick':(36,16),'stone':(112,48)}[key]
         u=(x+(y//b%2)*(a//2))
         mortar=(u%a<1)|(y%b<1)
         rgb+=rng.normal(0,4,(h//b+1,w//a+2))[y//b,u//a,None]
         rgb[mortar]=(196,188,174) if key=='brick' else rgb[mortar]*(.82 if key=='paving' else .62)
         relief[mortar]-=.8
+    if key=='slate':
+        # Serene Fangsheng Pond PBR specular water (replaces unsupported _Wtr submesh!).
+        u_r=x*(2*np.pi/w)
+        v_r=y*(2*np.pi/h)
+        rip=(.42*np.sin(u_r*12+v_r*5)+.28*np.sin(u_r*23-v_r*11)+.18*np.cos(u_r*37+v_r*19))
+        grad=np.sin(u_r*2+v_r)*5+np.cos(u_r*3-v_r*2)*4
+        rgb[:,:,0]+=grad*.5+rip*5.0
+        rgb[:,:,1]+=grad*.9+rip*8.5
+        rgb[:,:,2]+=grad*1.0+rip*9.5
+        relief+=rip*.55
     if key in ('column','beam','deep'):
         rgb+=np.sin(x*.5+np.sin(y/50))[...,None]*3.5
     im=Image.fromarray(np.clip(rgb,0,255).astype('uint8'))

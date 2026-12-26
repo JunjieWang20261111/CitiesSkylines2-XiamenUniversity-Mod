@@ -15,9 +15,9 @@ for folder in OUT, SRC:
 S = 2048
 rng = np.random.default_rng(709)
 atlas = {}
-base = np.full((S, S, 4), [80, 107, 127, 255], np.uint8)
+base = np.full((S, S, 4), [42, 54, 66, 255], np.uint8)
 height = np.zeros((S, S), 'f')
-mask = np.full_like(base, [46, 92, 0, 188])
+mask = np.full_like(base, [110, 156, 0, 224])
 ctl = np.full_like(base, [0, 0, 0, 255])
 
 
@@ -32,21 +32,26 @@ def patch(name, rect, color, metal, coat, gloss, snow=255):
 
 
 # Each full tower side samples one rectangle, with 3 vision panes per bay.
-glass, m, relief, (y, x) = patch('curtain', (16, 32, 960, 1984), (73, 106, 126), 58, 108, 213)
+# Deep reflective steel-slate curtain glass calibrated to match CS2's LOD0 _Gls shader so
+# zooming out to LOD1/LOD2 (where _Gls drops out) produces ZERO bright baby-blue color shift!
+glass, m, relief, (y, x) = patch('curtain', (16, 32, 960, 1984), (40, 54, 66), 118, 168, 234)
 ix, iy = x // 20, y // 31
 cx, cy = x % 20, y % 31
-reflected = 9*np.sin(x/82+y/940) + 6*np.sin(x/136 - y/145) + 7*np.cos(x/530 + y/310)
-shade = rng.normal(0, 5, (64, 48))[iy, ix] + rng.normal(0, 2.2, 48)[ix]
+reflected = 7*np.sin(x/82+y/940) + 5*np.sin(x/136 - y/145) + 6*np.cos(x/530 + y/310)
+shade = rng.normal(0, 4.0, (64, 48))[iy, ix] + rng.normal(0, 1.8, 48)[ix]
 spandrel = (cy < 7) | (cy >= 29)
 plant = np.isin(iy, [10, 26, 42, 58])
-variation = (shade + reflected + 6 - 12*y/1984 - 19*spandrel + 5*np.sin(cy*.23)
-             + np.where(plant, np.where(cx % 4 < 2, 37, -22), 0))
-glass[:] = np.clip(glass + variation[..., None], 15, 230)
-glass[cy == 0] = (33, 51, 62)
-glass[cy == 7] = (45, 69, 83)
-glass[cx == 1] = (37, 59, 74)
-glass[cx == 0] = (137, 156, 171)
-m[spandrel, 3] = 181
+variation = (shade + reflected + 3 - 7*y/1984 - 12*spandrel + 4*np.sin(cy*.23)
+             + np.where(plant, np.where(cx % 4 < 2, 22, -10), 0))
+glass[:] = np.clip(glass + variation[..., None], 16, 165)
+glass[cy == 0] = (62, 74, 84)
+glass[cy == 7] = (28, 40, 50)
+glass[cx == 1] = (26, 38, 48)
+glass[cx == 0] = (122, 134, 144)
+m[spandrel, 0] = 96
+m[spandrel, 3] = 192
+m[cx == 0, 0] = 165
+m[cx == 0, 3] = 208
 relief[spandrel] = .22
 relief[(cx == 0) | (cy == 0)] = .75
 
@@ -66,25 +71,26 @@ masonry('facade', (1552, 16, 480, 256), (226, 221, 209), 6, 5, 72, 255)
 masonry('deck', (1552, 288, 480, 240), (153, 161, 164), 9, 6, 55)
 
 for n, (label, rgb, metal, coat, gloss, snow) in enumerate([
-    ('silver', (211, 216, 224), 185, 93, 201, 255),
-    ('edge', (143, 160, 168), 165, 82, 186, 0),
-    ('shadow', (37, 51, 59), 82, 65, 152, 255),
+    ('silver', (228, 234, 242), 135, 96, 212, 255),
+    ('edge', (168, 186, 198), 115, 86, 194, 0),
+    ('shadow', (52, 68, 80), 52, 65, 152, 255),
     ('white', (228, 224, 212), 0, 0, 72, 0),
     ('inlay', (95, 105, 115), 0, 0, 64, 0),
     ('brass', (176, 138, 65), 172, 75, 181, 255),
     ('leaf', (65, 90, 61), 0, 0, 35, 0),
-    ('slate', (49, 70, 85), 68, 95, 162, 0),
+    ('slate', (64, 88, 106), 46, 95, 168, 0),
 ]):
     rgbmap, _, h, (yy, xx) = patch(label, (1024+n*128, 544, 112, 112), rgb, metal, coat, gloss, snow)
     noise = rng.normal(0, 9 if label == 'leaf' else 1.5, h.shape)
     rgbmap[:] = np.clip(rgbmap + noise[..., None], 0, 255)
     h[:] = noise*.008
 
-rgb, m, h, (yy, xx) = patch('shop', (1024, 672, 1008, 240), (68, 102, 124), 51, 100, 211)
-rgb[:] = np.clip(rgb + (7*np.sin(xx/41) + 13*np.sin(yy/47))[..., None], 0, 255)
-rgb[(yy % 120 < 5) | (xx % 84 < 4)] = (33, 47, 58)
+rgb, m, h, (yy, xx) = patch('shop', (1024, 672, 1008, 240), (44, 58, 70), 108, 158, 228)
+rgb[:] = np.clip(rgb + (5*np.sin(xx/41) + 9*np.sin(yy/47))[..., None], 16, 180)
+rgb[(yy % 120 < 5) | (xx % 84 < 4)] = (24, 34, 42)
 bars = (xx % 84 < 2) | (yy % 120 < 2)
-rgb[bars] = (185, 201, 207)
+rgb[bars] = (144, 156, 166)
+m[bars, 0] = 160
 h[bars] = .8
 
 
@@ -105,8 +111,8 @@ def title(name, rect, text, font, bg, fg, metal):
 
 
 title('mall', (1024, 928, 1008, 208), '世茂  |  Emall', 'msyhbd.ttc', (226, 221, 209), (147, 104, 36), 0)
-title('shimao', (1024, 1152, 1008, 168), 'SHIMAO  世茂', 'msyhbd.ttc', (52, 78, 98), (228, 223, 205), 51)
-title('hotel', (1024, 1336, 1008, 168), 'C O N R A D', 'arialbd.ttf', (52, 78, 98), (224, 215, 190), 51)
+title('shimao', (1024, 1152, 1008, 168), 'SHIMAO  世茂', 'msyhbd.ttc', (36, 48, 60), (236, 232, 216), 92)
+title('hotel', (1024, 1336, 1008, 168), 'C O N R A D', 'arialbd.ttf', (36, 48, 60), (236, 228, 208), 92)
 for i, (ink, accent) in enumerate([
     ((33, 83, 108), (207, 148, 95)), ((151, 62, 48), (236, 194, 139)),
     ((42, 73, 90), (115, 181, 172)), ((32, 50, 84), (200, 195, 164)),

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="roseStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7A796"/>
+      <stop offset="100%" stop-color="#B88373"/>
+    </linearGradient>
+    <linearGradient id="creamStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2EEE4"/>
+      <stop offset="100%" stop-color="#D6CFC0"/>
+    </linearGradient>
+    <linearGradient id="plazaG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E4E0D6"/>
+      <stop offset="100%" stop-color="#C4BEB0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="64" cy="107" rx="56" ry="12.5" fill="#0B161B" opacity="0.28"/>
+  <ellipse cx="64" cy="104.5" rx="55" ry="11.8" fill="url(#plazaG)" stroke="#9B9486" stroke-width="1.2"/>
+  <!-- Road passing through main arch -->
+  <path d="M46 115 L52 94 L76 94 L82 115 Z" fill="#525860"/>
+  <line x1="64" y1="96" x2="64" y2="114" stroke="#E5C86B" stroke-width="1.6" stroke-dasharray="3.5,3"/>
+
+  <!-- Left & Right Side Arch Wings -->
+  <rect x="13" y="54" width="26" height="47" rx="1" fill="url(#roseStone)" stroke="#8B5E51" stroke-width="1.2"/>
+  <rect x="89" y="54" width="26" height="47" rx="1" fill="url(#roseStone)" stroke="#8B5E51" stroke-width="1.2"/>
+  <!-- Side Arch Cutouts -->
+  <path d="M19 101 L19 77 A7 7 0 0 1 33 77 L33 101 Z" fill="#3B4954" opacity="0.88"/>
+  <path d="M19 101 L19 77 A7 7 0 0 1 33 77 L33 101" fill="none" stroke="#EFECE3" stroke-width="2"/>
+  <path d="M95 101 L95 77 A7 7 0 0 1 109 77 L109 101 Z" fill="#3B4954" opacity="0.88"/>
+  <path d="M95 101 L95 77 A7 7 0 0 1 109 77 L109 101" fill="none" stroke="#EFECE3" stroke-width="2"/>
+  <!-- Side Cornices -->
+  <rect x="11" y="51" width="30" height="4.5" rx="0.8" fill="url(#creamStone)" stroke="#9A9284" stroke-width="0.9"/>
+  <rect x="87" y="51" width="30" height="4.5" rx="0.8" fill="url(#creamStone)" stroke="#9A9284" stroke-width="0.9"/>
+
+  <!-- Central Grand Arch Block -->
+  <rect x="37" y="42" width="54" height="59" rx="1" fill="url(#roseStone)" stroke="#8B5E51" stroke-width="1.3"/>
+  <!-- Central Archway Cutout -->
+  <path d="M48 101 L48 73 A16 16 0 0 1 80 73 L80 101 Z" fill="#6D7A84" opacity="0.35"/>
+  <path d="M48 101 L48 73 A16 16 0 0 1 80 73 L80 101" fill="none" stroke="#F4F0E6" stroke-width="2.6"/>
+  <!-- Keystone -->
+  <rect x="61.5" y="53.5" width="5" height="6.5" rx="0.6" fill="#F4F0E6" stroke="#9A9284" stroke-width="0.7"/>
+
+  <!-- 4 Classical Paired Granite Columns -->
+  <g fill="url(#creamStone)" stroke="#9B9385" stroke-width="0.8">
+    <rect x="38.5" y="46" width="4.2" height="55" rx="0.6"/>
+    <rect x="43.8" y="46" width="4.2" height="55" rx="0.6"/>
+    <rect x="80.0" y="46" width="4.2" height="55" rx="0.6"/>
+    <rect x="85.3" y="46" width="4.2" height="55" rx="0.6"/>
+  </g>
+  <!-- Main Entablature Cornice -->
+  <rect x="33" y="40" width="62" height="5.5" rx="1" fill="url(#creamStone)" stroke="#8E8678" stroke-width="1"/>
+
+  <!-- Stepped Rose-Granite Pediment Gable -->
+  <path d="M41 40 L41 30 L49 30 L49 23 L64 14.5 L79 23 L79 30 L87 30 L87 40 Z" fill="url(#roseStone)" stroke="#8B5E51" stroke-width="1.2"/>
+  <path d="M40 30 L49 30 L49 23 L64 14.5 L79 23 L79 30 L88 30" fill="none" stroke="#F6F2E8" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Golden "廈門大學" Calligraphy Plaque -->
+  <rect x="47" y="30.5" width="34" height="7.5" rx="1" fill="#A56F5F" stroke="#F2EEE4" stroke-width="0.9"/>
+  <g fill="#F4C752">
+    <rect x="51" y="32.5" width="4.5" height="3.6" rx="0.6"/>
+    <rect x="58" y="32.5" width="4.5" height="3.6" rx="0.6"/>
+    <rect x="65.5" y="32.5" width="4.5" height="3.6" rx="0.6"/>
+    <rect x="72.5" y="32.5" width="4.5" height="3.6" rx="0.6"/>
+  </g>
+</svg>

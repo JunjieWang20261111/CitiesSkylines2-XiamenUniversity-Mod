@@ -270,12 +270,13 @@ def xicun():
                 box(s*a,-.68,1.48,2.76,.24,.54,10)
             for u in (-.51,.51):
                 box(s*16.46+u,-2.09,.126,.14,.24,1.09,5)
-    if L==0: booth(-16.51,1.51,1.64,1.38)
+    # Removed doorway-blocking _Win guard booth behind left small pedestrian arch so both
+    # left and right pedestrian passages are clean, symmetrical, and unobstructed in CS2.
     beam(0,0,28.54,2.15,7.35,10.55,4)
-    # Projecting bronze canopy, bearing struts, reveal and shadow line.
+    # Projecting sandstone-champagne canopy, bearing struts, reveal and shadow line.
     beam(0,-.44,28.58,1.4,5.8,6.63,11)
     for u in (-10.21,10.21):
-        box(u,-.23,1.8,1.26,6.57,7.9,6)
+        box(u,-.23,1.8,1.26,6.57,7.9,10)
     if L!=2:
         for k in (-1,1):
             band(-14.28,14.28,6.12,6.12,6.77,6.77,-.44+k*1.22,1.13,10,True)
@@ -456,6 +457,7 @@ def audit(base):
         for ob in objects:
             mesh=ob.data
             points=[v.co for v in mesh.vertices if hypot(v.co.x-X,v.co.y-Y)<32]
+            if not points and ob.name.endswith('_Win'): continue
             assert points
             lo,hi=map(min,zip(*[local(v) for v in points])),map(max,zip(*[local(v) for v in points]))
             xl,yl=lo

@@ -1,13 +1,13 @@
 {
   "XMUShimaoTwinTowers": {
-    "vertices": 18505,
-    "split": 36055,
-    "faces": 12131,
-    "triangles": 24150,
-    "loops": 48412,
+    "vertices": 18357,
+    "split": 35647,
+    "faces": 12020,
+    "triangles": 23938,
+    "loops": 47978,
     "low_horiz": 0,
     "down_horiz": 0,
-    "min_normal_z": -0.67153,
+    "min_normal_z": -0.67558,
     "min": [
       -80.0,
       -56.0,
@@ -21,14 +21,14 @@
     "materials": 1
   },
   "XMUShimaoTwinTowers_LOD1": {
-    "vertices": 2119,
-    "split": 3746,
-    "faces": 1547,
-    "triangles": 3010,
-    "loops": 6104,
+    "vertices": 2055,
+    "split": 3622,
+    "faces": 1507,
+    "triangles": 2936,
+    "loops": 5950,
     "low_horiz": 0,
     "down_horiz": 0,
-    "min_normal_z": -0.64006,
+    "min_normal_z": -0.63991,
     "min": [
       -80.0,
       -56.0,
@@ -49,7 +49,7 @@
     "loops": 538,
     "low_horiz": 0,
     "down_horiz": 0,
-    "min_normal_z": -0.02315,
+    "min_normal_z": -0.00642,
     "min": [
       -80.0,
       -56.0,
@@ -63,43 +63,43 @@
     "materials": 1
   },
   "XMUShimaoTwinTowers_Gls": {
-    "vertices": 4344,
-    "split": 4520,
-    "faces": 4186,
-    "triangles": 8372,
-    "loops": 16744,
+    "vertices": 4320,
+    "split": 4460,
+    "faces": 4171,
+    "triangles": 8342,
+    "loops": 16684,
     "low_horiz": 0,
     "down_horiz": 0,
-    "min_normal_z": 0.0,
+    "min_normal_z": -0.0,
     "min": [
-      -71.854,
-      -38.56,
+      -73.429,
+      -26.406,
       0.0
     ],
     "max": [
-      71.854,
-      38.56,
+      73.429,
+      26.406,
       277.0
     ],
     "materials": 0
   },
   "XMUShimaoTwinTowers_Win": {
-    "vertices": 18880,
-    "split": 18880,
-    "faces": 4720,
-    "triangles": 9440,
-    "loops": 18880,
+    "vertices": 19640,
+    "split": 19640,
+    "faces": 4910,
+    "triangles": 9820,
+    "loops": 19640,
     "low_horiz": 0,
     "down_horiz": 0,
     "min_normal_z": -1e-05,
     "min": [
-      -71.903,
-      -38.615,
+      -73.485,
+      -26.459,
       0.447
     ],
     "max": [
-      71.907,
-      38.615,
+      73.488,
+      26.459,
       275.788
     ],
     "materials": 0
