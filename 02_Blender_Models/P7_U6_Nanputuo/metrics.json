@@ -1,0 +1,286 @@
+{
+  "geometry": {
+    "XMUNanputuoTemple": {
+      "vertices": 19097,
+      "faces": 11758,
+      "triangles": 23338,
+      "split_est": 46720,
+      "materials": 1,
+      "bounds": [
+        [
+          -260.88029,
+          -163.82921
+        ],
+        [
+          295.65792,
+          367.43234
+        ],
+        [
+          0,
+          21.68
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 62.1711
+    },
+    "XMUNanputuoTemple_Win": {
+      "vertices": 396,
+      "faces": 99,
+      "triangles": 198,
+      "split_est": 396,
+      "materials": 0,
+      "bounds": [
+        [
+          -257.11243,
+          -176.86681
+        ],
+        [
+          300.36451,
+          363.52621
+        ],
+        [
+          2.0052,
+          12.21051
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 66.2479
+    },
+    "XMUNanputuoTemple_LOD1": {
+      "vertices": 2324,
+      "faces": 1425,
+      "triangles": 2768,
+      "split_est": 5484,
+      "materials": 1,
+      "bounds": [
+        [
+          -260.39205,
+          -164.21949
+        ],
+        [
+          296.13774,
+          366.9441
+        ],
+        [
+          0,
+          21.68
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 62.6098
+    },
+    "XMUNanputuoTemple_LOD2": {
+      "vertices": 320,
+      "faces": 228,
+      "triangles": 408,
+      "split_est": 784,
+      "materials": 1,
+      "bounds": [
+        [
+          -260.39205,
+          -164.21949
+        ],
+        [
+          296.13774,
+          366.9441
+        ],
+        [
+          0,
+          21.68
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 62.6098
+    },
+    "XMUNanputuoPagodas": {
+      "vertices": 15076,
+      "faces": 9324,
+      "triangles": 18480,
+      "split_est": 36894,
+      "materials": 1,
+      "bounds": [
+        [
+          -307,
+          -134
+        ],
+        [
+          234.14525,
+          362
+        ],
+        [
+          0,
+          27.2
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 0.55
+    },
+    "XMUNanputuoPagodas_Win": {
+      "vertices": 436,
+      "faces": 109,
+      "triangles": 218,
+      "split_est": 436,
+      "materials": 0,
+      "bounds": [
+        [
+          -302.34279,
+          -141.44366
+        ],
+        [
+          305.18413,
+          350.57627
+        ],
+        [
+          1.5932,
+          12.97735
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 78.9079
+    },
+    "XMUNanputuoPagodas_Wtr": {
+      "vertices": 30,
+      "faces": 28,
+      "triangles": 28,
+      "split_est": 30,
+      "materials": 0,
+      "bounds": [
+        [
+          -270.58109,
+          -181.59816
+        ],
+        [
+          236.71987,
+          273.74
+        ],
+        [
+          0.3,
+          0.3
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 2.9418
+    },
+    "XMUNanputuoPagodas_LOD1": {
+      "vertices": 3338,
+      "faces": 2449,
+      "triangles": 4802,
+      "split_est": 9546,
+      "materials": 1,
+      "bounds": [
+        [
+          -307,
+          -134
+        ],
+        [
+          234.14525,
+          362
+        ],
+        [
+          0,
+          27.2
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 0.55
+    },
+    "XMUNanputuoPagodas_LOD2": {
+      "vertices": 760,
+      "faces": 575,
+      "triangles": 1064,
+      "split_est": 2064,
+      "materials": 1,
+      "bounds": [
+        [
+          -307,
+          -134
+        ],
+        [
+          234.14525,
+          362
+        ],
+        [
+          0,
+          27.2
+        ]
+      ],
+      "low_horiz": 0,
+      "down_horiz": 0,
+      "degenerate": 0,
+      "south_margin": 0.55
+    }
+  },
+  "anchors": {
+    "164548745": [
+      -197.2,
+      305.6,
+      -17.5
+    ],
+    "164548747": [
+      -185.6,
+      328.3,
+      -17.299999999999997
+    ],
+    "164548749": [
+      -172.2,
+      346.5,
+      -18.5
+    ],
+    "164548743": [
+      -250.8,
+      357.9,
+      -19.5
+    ],
+    "164548744": [
+      -220.1,
+      350.6,
+      -24.1
+    ],
+    "1520559235": [
+      -178.1,
+      279.4,
+      -17.299999999999997
+    ],
+    "1520559236": [
+      -244.8,
+      293.9,
+      -17.299999999999997
+    ],
+    "164548742": [
+      -280.8,
+      339.5,
+      -17.9
+    ],
+    "1593601205": [
+      -152.3,
+      313.1,
+      -17.1
+    ],
+    "1520559242": [
+      -273.7,
+      273.8,
+      -13.4
+    ],
+    "164548741": [
+      -227.2,
+      249.4,
+      -12.9
+    ]
+  }
+}

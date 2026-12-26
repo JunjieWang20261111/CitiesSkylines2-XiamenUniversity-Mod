@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUNanputuoPagodas_LOD1_BaseColor.png": "XMUNanputuoPagodas_BaseColor.png",
+    "XMUNanputuoPagodas_LOD1_Normal.png": "XMUNanputuoPagodas_Normal.png",
+    "XMUNanputuoPagodas_LOD1_MaskMap.png": "XMUNanputuoPagodas_MaskMap.png",
+    "XMUNanputuoPagodas_LOD1_Emissive.png": "XMUNanputuoPagodas_Emissive.png",
+    "XMUNanputuoPagodas_LOD1_ControlMask.png": "XMUNanputuoPagodas_ControlMask.png",
+    "XMUNanputuoPagodas_LOD2_BaseColor.png": "XMUNanputuoPagodas_BaseColor.png",
+    "XMUNanputuoPagodas_LOD2_Normal.png": "XMUNanputuoPagodas_Normal.png",
+    "XMUNanputuoPagodas_LOD2_MaskMap.png": "XMUNanputuoPagodas_MaskMap.png",
+    "XMUNanputuoPagodas_LOD2_Emissive.png": "XMUNanputuoPagodas_Emissive.png",
+    "XMUNanputuoPagodas_LOD2_ControlMask.png": "XMUNanputuoPagodas_ControlMask.png"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUGatesUpgrade_LOD1_BaseColor.png": "XMUGatesUpgrade_BaseColor.png",
+    "XMUGatesUpgrade_LOD1_Normal.png": "XMUGatesUpgrade_Normal.png",
+    "XMUGatesUpgrade_LOD1_MaskMap.png": "XMUGatesUpgrade_MaskMap.png",
+    "XMUGatesUpgrade_LOD1_ControlMask.png": "XMUGatesUpgrade_ControlMask.png",
+    "XMUGatesUpgrade_LOD1_Emissive.png": "XMUGatesUpgrade_Emissive.png",
+    "XMUGatesUpgrade_LOD2_BaseColor.png": "XMUGatesUpgrade_BaseColor.png",
+    "XMUGatesUpgrade_LOD2_Normal.png": "XMUGatesUpgrade_Normal.png",
+    "XMUGatesUpgrade_LOD2_MaskMap.png": "XMUGatesUpgrade_MaskMap.png",
+    "XMUGatesUpgrade_LOD2_ControlMask.png": "XMUGatesUpgrade_ControlMask.png",
+    "XMUGatesUpgrade_LOD2_Emissive.png": "XMUGatesUpgrade_Emissive.png"
+  }
+}

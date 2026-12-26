@@ -1,0 +1,78 @@
+{
+  "lake_clearance_LOD0": 9.9694,
+  "lake_clearance_LOD1": 10.8542,
+  "lake_clearance_LOD2": 11.2099,
+  "XMUCampusBase_overlaps": 0,
+  "XMUCampusBase_LOD1_overlaps": 0,
+  "XMUCampusBase_LOD2_overlaps": 0,
+  "XMULibrary": {
+    "vertices": 24441,
+    "faces": 10789,
+    "triangles": 21329,
+    "loops": 42907,
+    "materials": 1,
+    "z": [
+      0.0,
+      23.95
+    ],
+    "low_horiz": 0,
+    "down_horiz": 0,
+    "degenerate": 0
+  },
+  "XMULibrary_LOD1": {
+    "vertices": 6345,
+    "faces": 2749,
+    "triangles": 5249,
+    "loops": 10747,
+    "materials": 1,
+    "z": [
+      0.0,
+      23.95
+    ],
+    "low_horiz": 0,
+    "down_horiz": 0,
+    "degenerate": 0
+  },
+  "XMULibrary_LOD2": {
+    "vertices": 224,
+    "faces": 145,
+    "triangles": 271,
+    "loops": 561,
+    "materials": 1,
+    "z": [
+      0.0,
+      23.4
+    ],
+    "low_horiz": 0,
+    "down_horiz": 0,
+    "degenerate": 0
+  },
+  "XMULibrary_Win": {
+    "vertices": 2420,
+    "faces": 605,
+    "triangles": 1210,
+    "loops": 2420,
+    "materials": 0,
+    "z": [
+      0.45,
+      18.09
+    ],
+    "low_horiz": 0,
+    "down_horiz": 0,
+    "degenerate": 0
+  },
+  "XMULibrary_Gls": {
+    "vertices": 60,
+    "faces": 15,
+    "triangles": 30,
+    "loops": 60,
+    "materials": 0,
+    "z": [
+      3.65,
+      14.07
+    ],
+    "low_horiz": 0,
+    "down_horiz": 0,
+    "degenerate": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUShimaoTwinTowers_LOD1_BaseColor.png": "XMUShimaoTwinTowers_BaseColor.png",
+    "XMUShimaoTwinTowers_LOD1_ControlMask.png": "XMUShimaoTwinTowers_ControlMask.png",
+    "XMUShimaoTwinTowers_LOD1_Emissive.png": "XMUShimaoTwinTowers_Emissive.png",
+    "XMUShimaoTwinTowers_LOD1_MaskMap.png": "XMUShimaoTwinTowers_MaskMap.png",
+    "XMUShimaoTwinTowers_LOD1_Normal.png": "XMUShimaoTwinTowers_Normal.png",
+    "XMUShimaoTwinTowers_LOD2_BaseColor.png": "XMUShimaoTwinTowers_BaseColor.png",
+    "XMUShimaoTwinTowers_LOD2_ControlMask.png": "XMUShimaoTwinTowers_ControlMask.png",
+    "XMUShimaoTwinTowers_LOD2_Emissive.png": "XMUShimaoTwinTowers_Emissive.png",
+    "XMUShimaoTwinTowers_LOD2_MaskMap.png": "XMUShimaoTwinTowers_MaskMap.png",
+    "XMUShimaoTwinTowers_LOD2_Normal.png": "XMUShimaoTwinTowers_Normal.png"
+  }
+}

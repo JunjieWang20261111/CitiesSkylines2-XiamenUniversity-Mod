@@ -11,13 +11,14 @@
 - [x] **Phase 1 共享嘉庚材质与 Tier 3 八大母版库（已实机抽检保存）**：生成 `2048×2048` 嘉庚共享 PBR Trim Sheet 与 8 套带 `_Win` 视差窗 + LOD1/2 的标准化校园建筑母版（`XMUKit*`，覆盖 135 栋宿舍与通用楼，详见 [P1_Tier3_Kits_Spec.md](./01_Reference_Design/P1_Tier3_Kits_Spec.md)）
 - [x] **Phase 2 初版基础包 9 栋 Tier 1 英雄建筑精雕（9/9 校验 `0 error(s)` + Cycles 背面剔除视觉 QA 通过）**：含群贤四翼（`XMUNangyingHall`、`XMUTonganHall`、`XMUJimeiHall`、`XMUYingxueHall`）及五大公共与学院地标（`XMUScienceArtCenter`、`XMUAnthropologyMuseum`、`XMUSchoolOfEconomics`、`XMUChemistryBuilding`、`XMUChemistryLectureHall`），均配 2K 5 贴图、`_Win`/`_Gls`、LOD1/2 与中英双语本地化
 - [x] **Phase 3 初版基础包已实机验收发布（`v0.2.0-base` · `XMUCampusBase`，`104×92` 格 · 容量 10,000）**：完成 `XMUCampusBase` 无闪烁校园骨架（移除 `Z=0` 假草坪、铺装抬升 `≥12cm` 配落地裙边 + 化学湖 `_Wtr`）、4 组 Tier 2 半定制片区群（22 栋）与 4 组 Tier 3 片区群（135 栋），全库 28 资产 `emis_max = 0`，经自动化总装脚本（[apply_p3_campus_base_prefab.py](./06_Scripts/apply_p3_campus_base_prefab.py)）合装导出 `155.76 MB` `XMUCampusBase.cok` 并通过 CS2 沙盒实机验收（详见 [Base_v0.2.0 发布说明](./07_Build_Releases/Base_v0.2.0/RELEASE_NOTES.md)）
-- [ ] **升级 1（`XMUGatesUpgrade` · 固定位）**：**校门建筑**（大南校门、厦大西村校门、厦大白城校门）
-- [ ] **升级 2（`XMUSongenCluster` · 固定位 · +4,500）**：**颂恩楼群**（嘉庚一~五号楼含 21 层颂恩楼 + `_Wtr` 芙蓉湖）
-- [ ] **升级 3（`XMUSportsComplex` · 固定位 · +1,000）**：**体育建筑**（明培体育馆、王清明游泳馆、蓝跑道演武场、上弦场）
-- [ ] **升级 4（`XMULibrary` · 固定位 · +2,500）**：**厦门大学图书馆**
-- [ ] **升级 5（`XMUJiannanComplex` · 固定位 · +2,000）**：**建南大会堂楼群**（建南大会堂、成义楼、南安楼、南光楼）
-- [ ] **升级 6（`XMUNanputuoTemple` · 固定位）**：**南普陀寺建筑群**（大南校门西北侧：放生池、双万寿塔、天王殿、大雄宝殿、大悲殿与藏经阁）
-- [ ] **升级 7（`XMUShimaoTwinTowers` · 自由指定放置位置）**：**厦门世茂海峡大厦（世茂双子塔）**（300m 校外海滨双风帆地标）
+- [x] **升级 1（`XMUGatesUpgrade` · 固定位）**：**校门建筑**（大南校门、厦大西村校门、厦大白城校门 — Astra 完成，总协调终审通过）
+- [x] **升级 2（`XMUSongenCluster` + `XMUSongenLake` · 固定位 · +4,500）**：**颂恩楼群与芙蓉湖**（嘉庚一~五号楼含 88.5m 21 层颂恩楼 + 173m `_Wtr` 芙蓉湖与圆形亲水平台 — Antigravity 完成）
+- [x] **升级 3（`XMUSportsComplex` + `XMUSportsHalls` · 固定位 · +1,000）**：**体育建筑群**（明培体育馆、王清明屋顶 50m 露天泳池 `_Wtr` 游泳馆、天蓝跑道演武场与东主席台、上弦场半圆石阶看台与 8 篮球场 — Antigravity 完成）
+- [x] **升级 4（`XMULibrary` · 固定位 · +2,500）**：**厦门大学图书馆**（红砖白石双塔、半圆拱玻璃中庭与绿化屋顶天井 — Astra 完成，总协调终审通过）
+- [x] **升级 5（`XMUJiannanComplex` + `XMUJiannanWings` · 固定位 · +2,000）**：**建南大会堂楼群**（建南大会堂翠绿暖红重檐燕尾脊 + 成义/南安/南光三翼嘉庚弧形楼群 — Antigravity 完成）
+- [x] **升级 6（`XMUNanputuoTemple` + `XMUNanputuoPagodas` · 固定位）**：**南普陀寺建筑群**（放生池 `_Wtr`、双十一级万寿塔、天王殿、大雄宝殿、八角大悲殿、藏经阁与东西厢房 — Astra 完成，总协调修正天王殿下匾「陀普南」终审通过）
+- [x] **升级 7（`XMUShimaoTwinTowers` · 自由指定放置位置）**：**厦门世茂海峡大厦（世茂双子塔）**（300m 滨海双风帆玻璃幕墙超高层 + 世茂 Emall 曲线裙楼 — Astra 完成，总协调终审通过）
+- [ ] **终极发版（`v1.0.0` 满级 `.cok` 实机终验）**：193 处全校+古刹+三校门+双子塔 Blender 合装预检已全部通过（0 穿模、39/39 正式资产 `emis_max = 0`、81 组双语词条已合入），待 CS2 编辑器一键挂接 7 大升级并打包实机验收（详见 [XMU_v1_Upgrades_CS2_Assembly_Guide.md](./01_Reference_Design/XMU_v1_Upgrades_CS2_Assembly_Guide.md)）
 
 ## 已验收 M1 渲染预览
 

@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUNanputuoTemple_LOD1_BaseColor.png": "XMUNanputuoTemple_BaseColor.png",
+    "XMUNanputuoTemple_LOD1_Normal.png": "XMUNanputuoTemple_Normal.png",
+    "XMUNanputuoTemple_LOD1_MaskMap.png": "XMUNanputuoTemple_MaskMap.png",
+    "XMUNanputuoTemple_LOD1_Emissive.png": "XMUNanputuoTemple_Emissive.png",
+    "XMUNanputuoTemple_LOD1_ControlMask.png": "XMUNanputuoTemple_ControlMask.png",
+    "XMUNanputuoTemple_LOD2_BaseColor.png": "XMUNanputuoTemple_BaseColor.png",
+    "XMUNanputuoTemple_LOD2_Normal.png": "XMUNanputuoTemple_Normal.png",
+    "XMUNanputuoTemple_LOD2_MaskMap.png": "XMUNanputuoTemple_MaskMap.png",
+    "XMUNanputuoTemple_LOD2_Emissive.png": "XMUNanputuoTemple_Emissive.png",
+    "XMUNanputuoTemple_LOD2_ControlMask.png": "XMUNanputuoTemple_ControlMask.png"
+  }
+}

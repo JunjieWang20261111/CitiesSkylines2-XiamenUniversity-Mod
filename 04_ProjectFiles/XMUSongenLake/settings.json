@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "XMUSongenLake_LOD1_BaseColor.png": "XMUSongenLake_BaseColor.png",
+    "XMUSongenLake_LOD1_ControlMask.png": "XMUSongenLake_ControlMask.png",
+    "XMUSongenLake_LOD1_Emissive.png": "XMUSongenLake_Emissive.png",
+    "XMUSongenLake_LOD1_MaskMap.png": "XMUSongenLake_MaskMap.png",
+    "XMUSongenLake_LOD1_Normal.png": "XMUSongenLake_Normal.png",
+    "XMUSongenLake_LOD2_BaseColor.png": "XMUSongenLake_BaseColor.png",
+    "XMUSongenLake_LOD2_ControlMask.png": "XMUSongenLake_ControlMask.png",
+    "XMUSongenLake_LOD2_Emissive.png": "XMUSongenLake_Emissive.png",
+    "XMUSongenLake_LOD2_MaskMap.png": "XMUSongenLake_MaskMap.png",
+    "XMUSongenLake_LOD2_Normal.png": "XMUSongenLake_Normal.png"
+  }
+}

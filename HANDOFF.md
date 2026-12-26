@@ -1,8 +1,8 @@
 # 厦门大学 CS2 全校复刻模组 — 跨智能体协作交接与技术契约手册（HANDOFF · v4.2）
 
-> **最后更新**：2026-12-25（`v0.2.0-base` 里程碑已提交 `6d5f586`）  
-> **当前阶段**：**M1（`v0.1.0-m1`）、Phase 0（全校白模）、Phase 1（嘉庚 2K 零自发光 Trim Sheet + 8 套母版）、Phase 2（9 栋 Tier 1 英雄建筑）及 Phase 3（`v0.2.0-base` 全校 167 栋初版基础包 `XMUCampusBase.cok` `155.76 MB` 实机验收通过）均已全部完成并提交 Git**。  
-> **下一里程碑（`v1.0.0`）**：待参考图按 [P4_to_P7_Reference_Checklist.md](./01_Reference_Design/P4_to_P7_Reference_Checklist.md) 采集核查完毕后，**Antigravity 与 Astra 在 `main` 同仓库按严格独占目录 2+2 并行推进 Phase 4–7 全部 7 大升级包**，最后由 Antigravity 统一终审、193 栋合装验证与提交发布！  
+> **最后更新**：2026-12-26（Phase 4–7 全部 7 大升级包 · 11 套资产已由 Antigravity + Astra 双线完工并通过总协调全校 193 处合装终审！）  
+> **当前阶段**：**M1（`v0.1.0-m1`）、Phase 0–3（`v0.2.0-base` 167 栋基础包实机验收 `6d5f586`）以及 Phase 4–7 全部 7 大升级包（11 套新 CS2 资产、48 个 FBX、55 张 2K PBR）均已 100% 建模完毕并通过总协调统一终审**（`pack_cs2_textures.py` 11/11 `0 error(s)`、全库 39/39 正式资产 `emis_max = 0`、全部固定升级 `lowUp=0 / lowDn=0 / OOB=False`、81 组中英双语本地化已合入）。  
+> **最后一步（`v1.0.0` 满级发布）**：待用户按 [XMU_v1_Upgrades_CS2_Assembly_Guide.md](./01_Reference_Design/XMU_v1_Upgrades_CS2_Assembly_Guide.md) 在 CS2 编辑器中导入这 11 套升级资产后，由总协调自动写入全部 7 升级包的 `ServiceUpgrade` 绑定、数值与 4 套配套子件 `(0,0,0)` 挂接，实机打包验收 **`v1.0.0`**！  
 > **适用读者**：**Astra**（Phase 4 & Phase 7 主力建造智能体）、**Antigravity**（总协调 + Phase 5 & Phase 6 主力建造智能体 + 终审与 Git 发布负责人）及项目负责人。
 
 ---
