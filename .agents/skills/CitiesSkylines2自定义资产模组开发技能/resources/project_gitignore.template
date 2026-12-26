@@ -1,0 +1,35 @@
+# Blender backups & temp files
+*.blend1
+*.blend2
+*.blend@
+*.tmp
+
+# Heavy binary release packages & local CS2 backups (publish .cok via GitHub Releases)
+*.psd
+*.arm
+*.pur
+*.cok
+*.cok.cid
+*.Prefab.bak
+07_Build_Releases/**/prefab_backups/**
+07_Build_Releases/**/retired_*_backup/**
+
+# Intermediate texture sources & copyrighted reference photos
+03_Texture_Sources/**/*.png
+03_Texture_Sources/**/*.tga
+03_Texture_Sources/**/*.tif
+01_Reference_Design/**/*Photos/**
+01_Reference_Design/**/raw_refs/**
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep lightweight configs, icons, localization & scripts
+!04_ProjectFiles/**/settings.json
+!05_UI_Localization/**/*.svg
+!05_UI_Localization/**/*.json
+!06_Scripts/**/*

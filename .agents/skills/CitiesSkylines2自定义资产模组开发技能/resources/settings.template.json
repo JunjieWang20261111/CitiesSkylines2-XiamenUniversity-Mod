@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "ASSETNAME_LOD1_BaseColor.png": "ASSETNAME_BaseColor.png",
+    "ASSETNAME_LOD1_ControlMask.png": "ASSETNAME_ControlMask.png",
+    "ASSETNAME_LOD1_Emissive.png": "ASSETNAME_Emissive.png",
+    "ASSETNAME_LOD1_MaskMap.png": "ASSETNAME_MaskMap.png",
+    "ASSETNAME_LOD1_Normal.png": "ASSETNAME_Normal.png",
+    "ASSETNAME_LOD2_BaseColor.png": "ASSETNAME_BaseColor.png",
+    "ASSETNAME_LOD2_ControlMask.png": "ASSETNAME_ControlMask.png",
+    "ASSETNAME_LOD2_Emissive.png": "ASSETNAME_Emissive.png",
+    "ASSETNAME_LOD2_MaskMap.png": "ASSETNAME_MaskMap.png",
+    "ASSETNAME_LOD2_Normal.png": "ASSETNAME_Normal.png"
+  }
+}
